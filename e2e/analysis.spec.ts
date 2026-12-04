@@ -132,10 +132,15 @@ test('chỉ ra chuỗi nước dẫn tới chiếu hết và xem từng nước 
   await expect(chain.locator('.mc-move')).toHaveCount(3);
   await expect(chain.locator('.mc-no')).toHaveText(['6.', '7.']);
   await expect(chain.locator('.mc-mate')).toContainText('chiếu hết');
+  // thanh đánh giá cạnh bàn cờ: Trắng chiếu hết sau 2 nước
+  const bar = page.locator('.an-page .board-wrap .evalbar');
+  await expect(bar).toHaveText('M2');
+  await expect(bar).toHaveAttribute('title', 'Trắng 100% – Đen 0%');
 
   // bấm nước cuối: bàn cờ hiện thế chiếu hết; ← lùi trong chuỗi; Esc quay lại ván
   await chain.locator('.mc-move').last().click();
   await expect(page.locator('.mc-bar')).toContainText('nước 3/3 · chiếu hết!');
+  await expect(bar).toHaveText('#');
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('.mc-bar')).toContainText('nước 2/3');
   await page.keyboard.press('Escape');

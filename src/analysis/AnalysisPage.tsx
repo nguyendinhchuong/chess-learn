@@ -16,7 +16,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { href } from '../lib/router';
-import { ClassSymbol, MoveMark, RichText } from '../components/common';
+import { ClassSymbol, EvalBar, MoveMark, RichText } from '../components/common';
 import type { BoardArrow, SquareBadge } from '../components/Board';
 import { CLASS_INFO, type MoveClass } from '../engine/coach';
 import type { AnalysisResult } from '../engine/protocol';
@@ -460,6 +460,15 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
     return () => window.removeEventListener('keydown', on);
   }, [N]);
 
+  // ---- thanh đánh giá: thế cờ đang xem (khi xem chuỗi chiếu hết: bên chiếu hết thắng chắc) ----
+  let evalWin = wins[ply];
+  let evalLabel = results[ply] ? engine.evalText(results[ply]!) : ply === N && final ? final.result.replace('1/2-1/2', '½') : '';
+  if (viewing) {
+    const attacker = colorOf(viewing.base);
+    evalWin = attacker === 0 ? 100 : 0;
+    evalLabel = step === viewing.sans.length && viewing.complete ? '#' : `${attacker === 0 ? '' : '-'}M${Math.max(1, viewing.mate - Math.ceil(step / 2))}`;
+  }
+
   const arrows: BoardArrow[] = [];
   let badge: SquareBadge | null = r ? { square: r.uci.slice(2, 4), text: <ClassSymbol cls={r.cls} />, color: CLASS_INFO[r.cls].color } : null;
   let boardFen = line.fens[ply];
@@ -592,6 +601,7 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
         <div className="play-board-col" ref={boardRef}>
           {strip((bottom ^ 1) as Side)}
           <div className="board-wrap">
+            <EvalBar win={evalWin} text={evalLabel} orientation={bottom === 0 ? 'white' : 'black'} labels={names} />
             <kit.Board fen={boardFen} bottom={bottom} lastMove={boardLast} arrows={arrows} badge={badge} />
           </div>
           {strip(bottom)}
