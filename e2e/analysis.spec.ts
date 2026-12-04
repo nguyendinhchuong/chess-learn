@@ -118,3 +118,30 @@ test('nhập biên bản: báo nước sai, biên bản cờ tướng dán ở t
   await expectNoHorizontalOverflow(page);
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+test('chỉ ra chuỗi nước dẫn tới chiếu hết và xem từng nước trên bàn cờ', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/#/phong/phan-tich');
+  // thế chiếu hết Légal: 5...Bxd1?? cho phép Trắng chiếu hết sau 2 nước (6. Bxf7+ Ke7 7. Nd5#)
+  await page.getByLabel('Nội dung biên bản PGN').fill('[White "An"]\n[Black "Bình"]\n\n1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0');
+  await page.getByRole('button', { name: 'Phân tích ván này' }).click();
+  await page.locator('.movelist .mv:not(.empty)').nth(9).click();
+
+  const chain = page.locator('.mate-chain.allowed');
+  await expect(chain).toContainText('An chiếu hết sau 2 nước', { timeout: 60_000 });
+  await expect(chain.locator('.mc-move')).toHaveCount(3);
+  await expect(chain.locator('.mc-no')).toHaveText(['6.', '7.']);
+  await expect(chain.locator('.mc-mate')).toContainText('chiếu hết');
+
+  // bấm nước cuối: bàn cờ hiện thế chiếu hết; ← lùi trong chuỗi; Esc quay lại ván
+  await chain.locator('.mc-move').last().click();
+  await expect(page.locator('.mc-bar')).toContainText('nước 3/3 · chiếu hết!');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('.mc-bar')).toContainText('nước 2/3');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.mc-bar')).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.coach-card h4').filter({ hasText: '6. An' })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  expect(errors, errors.join('\n')).toEqual([]);
+});

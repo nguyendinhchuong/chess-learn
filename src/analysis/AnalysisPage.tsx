@@ -13,10 +13,11 @@ import {
   SkipBack,
   SkipForward,
   Trash,
+  X,
 } from '@phosphor-icons/react';
 import { href } from '../lib/router';
 import { ClassSymbol, MoveMark, RichText } from '../components/common';
-import type { BoardArrow } from '../components/Board';
+import type { BoardArrow, SquareBadge } from '../components/Board';
 import { CLASS_INFO, type MoveClass } from '../engine/coach';
 import type { AnalysisResult } from '../engine/protocol';
 import type { Side } from '../online/protocol';
@@ -253,6 +254,30 @@ function AnalysisScreen({ kit, game, onImport }: { kit: AnalysisKit; game: Saved
   return <GameReview kit={kit} game={game} parsed={parsed} line={line} onImport={onImport} />;
 }
 
+/** Chuỗi nước dẫn tới chiếu hết theo diễn biến chính của máy */
+interface MateChain {
+  /** allowed: nước vừa đi cho phép đối thủ chiếu hết; missed: bỏ lỡ đòn chiếu hết */
+  kind: 'allowed' | 'missed';
+  mate: number;
+  /** Số nửa nước của ván đã đi trước thế cờ bắt đầu chuỗi */
+  base: number;
+  /** fens[0]: thế cờ bắt đầu chuỗi; fens[k]: thế cờ sau k nước của chuỗi */
+  fens: string[];
+  sans: string[];
+  ucis: string[];
+  /** Chuỗi đi tới tận thế chiếu hết (diễn biến của máy có thể bị cắt ngắn) */
+  complete: boolean;
+}
+
+function mateChain(engine: AnalysisKit['engine'], kind: MateChain['kind'], base: number, fen: string, line: AnalysisResult['lines'][number] | undefined, mate: number): MateChain | null {
+  if (!line || mate <= 0) return null;
+  // bên chiếu hết đi trước: chiếu hết sau N nước = 2N − 1 nửa nước
+  const r = engine.replay(line.pv.slice(0, 2 * mate - 1), fen);
+  if (!r.sans.length) return null;
+  const end = engine.terminal(r.fens[r.fens.length - 1]);
+  return { kind, mate, base, fens: r.fens, sans: r.sans, ucis: r.ucis, complete: !!end && end.result !== '1/2-1/2' };
+}
+
 interface Item {
   review: Review;
   insight: MoveInsight;
@@ -388,11 +413,45 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
       if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
+  const item = ply > 0 ? items[ply - 1] : null;
+  const r = item?.review ?? null;
+
+  // ---- chuỗi chiếu hết của nước đang xem ----
+  const chains = useMemo(() => {
+    if (!item) return [];
+    const i = ply - 1;
+    return [
+      item.insight.allowedMate ? mateChain(engine, 'allowed', ply, line.fens[ply], results[ply]?.lines[0], item.insight.allowedMate) : null,
+      item.insight.missedMate ? mateChain(engine, 'missed', i, line.fens[i], results[i]?.lines[0], item.insight.missedMate) : null,
+    ].filter((c): c is MateChain => !!c);
+  }, [item, ply, line, results, engine]);
+  /** Đang xem một chuỗi chiếu hết trên bàn cờ (chỉ còn hiệu lực khi vẫn ở nước đã mở nó) */
+  const [preview, setPreview] = useState<{ ply: number; kind: MateChain['kind']; step: number } | null>(null);
+  const viewing = preview && preview.ply === ply ? chains.find((c) => c.kind === preview.kind) ?? null : null;
+  const step = viewing ? Math.min(preview!.step, viewing.sans.length) : 0;
+  const viewLen = useRef(0);
+  viewLen.current = viewing ? viewing.sans.length : 0;
+  const showChain = (kind: MateChain['kind'], s: number) => {
+    setPreview({ ply, kind, step: s });
+    const el = boardRef.current;
+    if (el) {
+      const b = el.getBoundingClientRect();
+      if (b.top < 0 || b.bottom > window.innerHeight) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+  const stepChain = (d: number) => setPreview((p) => (p ? { ...p, step: Math.max(0, Math.min(viewLen.current, p.step + d)) } : p));
+
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (e.defaultPrevented || (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA'))) return;
-      if (e.key === 'ArrowLeft') setPly((p) => Math.max(0, p - 1));
+      if (viewLen.current) {
+        // đang xem chuỗi chiếu hết: ← → bước trong chuỗi, Esc quay lại ván
+        if (e.key === 'ArrowLeft') stepChain(-1);
+        else if (e.key === 'ArrowRight') stepChain(1);
+        else if (e.key === 'Escape') setPreview(null);
+        else return;
+      } else if (e.key === 'ArrowLeft') setPly((p) => Math.max(0, p - 1));
       else if (e.key === 'ArrowRight') setPly((p) => Math.min(N, p + 1));
       else return;
       e.preventDefault();
@@ -401,14 +460,25 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
     return () => window.removeEventListener('keydown', on);
   }, [N]);
 
-  const item = ply > 0 ? items[ply - 1] : null;
-  const r = item?.review ?? null;
   const arrows: BoardArrow[] = [];
-  if (r && r.cls !== 'book') {
+  let badge: SquareBadge | null = r ? { square: r.uci.slice(2, 4), text: <ClassSymbol cls={r.cls} />, color: CLASS_INFO[r.cls].color } : null;
+  let boardFen = line.fens[ply];
+  let boardLast = ply > 0 ? line.ucis[ply - 1] : null;
+  if (viewing) {
+    const tone = viewing.kind === 'allowed' ? 'red' : 'green';
+    boardFen = viewing.fens[step];
+    if (step > 0) boardLast = viewing.ucis[step - 1];
+    else if (viewing.kind === 'missed') boardLast = ply > 1 ? line.ucis[ply - 2] : null;
+    const next = viewing.ucis[step];
+    if (next) arrows.push({ from: next.slice(0, 2), to: next.slice(2, 4), color: tone });
+    badge =
+      step === viewing.sans.length && viewing.complete
+        ? { square: viewing.ucis[step - 1].slice(2, 4), text: '#', color: viewing.kind === 'allowed' ? CLASS_INFO.blunder.color : CLASS_INFO.best.color }
+        : null;
+  } else if (r && r.cls !== 'book') {
     if (r.best && r.best.uci !== r.uci && r.cls !== 'best') arrows.push({ from: r.best.uci.slice(0, 2), to: r.best.uci.slice(2, 4), color: 'green' });
     if (r.refutation && ['mistake', 'blunder', 'miss', 'inaccuracy'].includes(r.cls)) arrows.push({ from: r.refutation.uci.slice(0, 2), to: r.refutation.uci.slice(2, 4), color: 'red', opacity: 0.75 });
   }
-  const badge = r ? { square: r.uci.slice(2, 4), text: <ClassSymbol cls={r.cls} />, color: CLASS_INFO[r.cls].color } : null;
   const marks: (MoveMark | null)[] = reviews.map((x) =>
     x && x.cls !== 'good' && x.cls !== 'excellent' && x.cls !== 'best' ? { symbol: <ClassSymbol cls={x.cls} />, color: CLASS_INFO[x.cls].color, title: CLASS_INFO[x.cls].label } : null,
   );
@@ -522,7 +592,7 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
         <div className="play-board-col" ref={boardRef}>
           {strip((bottom ^ 1) as Side)}
           <div className="board-wrap">
-            <kit.Board fen={line.fens[ply]} bottom={bottom} lastMove={ply > 0 ? line.ucis[ply - 1] : null} arrows={arrows} badge={badge} />
+            <kit.Board fen={boardFen} bottom={bottom} lastMove={boardLast} arrows={arrows} badge={badge} />
           </div>
           {strip(bottom)}
           <div className="controls-bar">
@@ -543,14 +613,35 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
               Lật bàn
             </button>
           </div>
-          <div className="legend" style={{ justifyContent: 'center' }}>
-            <span>
-              <i style={{ background: '#15781b' }} /> Nước nên đi
-            </span>
-            <span>
-              <i style={{ background: '#c0262d' }} /> Đối thủ có thể đáp
-            </span>
-          </div>
+          {viewing ? (
+            <div className={`mc-bar ${viewing.kind}`} role="status" aria-live="polite">
+              <span className="mc-bar-text">
+                Chuỗi chiếu hết · {step === 0 ? 'thế cờ bắt đầu' : `nước ${step}/${viewing.sans.length}`}
+                {step === viewing.sans.length && viewing.complete ? ' · chiếu hết!' : ''}
+              </span>
+              <span className="mc-bar-btns">
+                <button className="btn small" onClick={() => stepChain(-1)} disabled={step === 0} title="Nước trước trong chuỗi (←)" aria-label="Nước trước trong chuỗi">
+                  <CaretLeft size={16} weight="fill" aria-hidden="true" />
+                </button>
+                <button className="btn small" onClick={() => stepChain(1)} disabled={step === viewing.sans.length} title="Nước sau trong chuỗi (→)" aria-label="Nước sau trong chuỗi">
+                  <CaretRight size={16} weight="fill" aria-hidden="true" />
+                </button>
+                <button className="btn small" onClick={() => setPreview(null)} title="Quay lại ván (Esc)">
+                  <X size={16} weight="bold" aria-hidden="true" />
+                  Quay lại ván
+                </button>
+              </span>
+            </div>
+          ) : (
+            <div className="legend" style={{ justifyContent: 'center' }}>
+              <span>
+                <i style={{ background: '#15781b' }} /> Nước nên đi
+              </span>
+              <span>
+                <i style={{ background: '#c0262d' }} /> Đối thủ có thể đáp
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="coach-panel">
@@ -568,7 +659,18 @@ function GameReview({ kit, game, parsed, line, onImport }: { kit: AnalysisKit; g
             />
           </div>
 
-          <MoveCard kit={kit} ply={ply} item={item} result={results[ply]} phase={ply > 0 ? phases[ply - 1] : null} players={players} />
+          <MoveCard
+            kit={kit}
+            ply={ply}
+            item={item}
+            result={results[ply]}
+            phase={ply > 0 ? phases[ply - 1] : null}
+            players={players}
+            colorOf={colorOf}
+            chains={chains}
+            viewing={viewing ? { kind: viewing.kind, step } : null}
+            onShow={showChain}
+          />
 
           <div className="coach-card">
             <h4>📜 Biên bản</h4>
@@ -601,7 +703,29 @@ function formatClock(ms: number): string {
 }
 
 /** Nhận xét nước đang xem */
-function MoveCard({ kit, ply, item, result, phase, players }: { kit: AnalysisKit; ply: number; item: Item | null; result: AnalysisResult | null; phase: string | null; players: [string, string] }) {
+function MoveCard({
+  kit,
+  ply,
+  item,
+  result,
+  phase,
+  players,
+  colorOf,
+  chains,
+  viewing,
+  onShow,
+}: {
+  kit: AnalysisKit;
+  ply: number;
+  item: Item | null;
+  result: AnalysisResult | null;
+  phase: string | null;
+  players: [string, string];
+  colorOf: (i: number) => Side;
+  chains: MateChain[];
+  viewing: { kind: MateChain['kind']; step: number } | null;
+  onShow: (kind: MateChain['kind'], step: number) => void;
+}) {
   if (ply === 0)
     return (
       <div className="coach-card">
@@ -666,17 +790,86 @@ function MoveCard({ kit, ply, item, result, phase, players }: { kit: AnalysisKit
             ))}
           </div>
         )}
-        {r.best && r.best.pvSan.length > 1 && ERROR_CLASSES.includes(r.cls) && (
+        {chains.map((c) => (
+          <MateChainView
+            key={c.kind}
+            kit={kit}
+            chain={c}
+            attacker={c.kind === 'allowed' ? players[side ^ 1] : players[side]}
+            colorOf={colorOf}
+            step={viewing?.kind === c.kind ? viewing.step : null}
+            onShow={(s) => onShow(c.kind, s)}
+          />
+        ))}
+        {r.best && r.best.pvSan.length > 1 && ERROR_CLASSES.includes(r.cls) && !chains.some((c) => c.kind === 'missed') && (
           <div className="small muted" style={{ marginTop: 8 }}>
             Diễn biến tốt hơn: {r.best.pvSan.join(' ')}
           </div>
         )}
-        {r.refutation && r.refutation.pvSan.length > 1 && (r.cls === 'mistake' || r.cls === 'blunder') && (
+        {r.refutation && r.refutation.pvSan.length > 1 && (r.cls === 'mistake' || r.cls === 'blunder') && !chains.some((c) => c.kind === 'allowed') && (
           <div className="small muted" style={{ marginTop: 4 }}>
             Đối thủ có thể đáp: {r.refutation.pvSan.join(' ')}
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Chuỗi nước dẫn tới chiếu hết: bấm một nước để xem thế cờ đó trên bàn cờ */
+function MateChainView({
+  kit,
+  chain,
+  attacker,
+  colorOf,
+  step,
+  onShow,
+}: {
+  kit: AnalysisKit;
+  chain: MateChain;
+  attacker: string;
+  colorOf: (i: number) => Side;
+  /** Nước đang xem trên bàn cờ (null: không xem chuỗi này) */
+  step: number | null;
+  onShow: (step: number) => void;
+}) {
+  const allowed = chain.kind === 'allowed';
+  const last = chain.sans.length - 1;
+  return (
+    <div className={`mate-chain ${chain.kind}`}>
+      <div className="mc-head">
+        <div>
+          <div className="mc-title">{allowed ? `${attacker} chiếu hết sau ${chain.mate} nước` : `${attacker} có thể chiếu hết sau ${chain.mate} nước`}</div>
+          <div className="mc-sub">{allowed ? 'Nếu đối thủ đáp chính xác, chuỗi nước sẽ là:' : 'Thay cho nước vừa đi, chuỗi chiếu hết là:'}</div>
+        </div>
+        <button className="btn small" onClick={() => onShow(step === null ? 0 : step)} aria-pressed={step !== null}>
+          <CaretRight size={14} weight="fill" aria-hidden="true" />
+          {step === null ? 'Xem trên bàn cờ' : 'Đang xem'}
+        </button>
+      </div>
+      <ol className="mc-moves">
+        {chain.sans.map((san, k) => {
+          const at = chain.base + k;
+          const side = colorOf(at);
+          // số nước: trước nước của bên đi trước, hoặc ở đầu chuỗi
+          const no = k === 0 || side === colorOf(0) ? moveNo(at) : null;
+          const mate = k === last && chain.complete;
+          return (
+            <li key={k} className={`${side === colorOf(chain.base) ? 'mc-attack' : 'mc-defend'}${mate ? ' mc-mate' : ''}`}>
+              {no && <span className="mc-no">{no}</span>}
+              <button className={`mc-move${step === k + 1 ? ' on' : ''}`} onClick={() => onShow(k + 1)} aria-current={step === k + 1 ? 'step' : undefined} title={mate ? 'Nước chiếu hết' : undefined}>
+                {kit.san(san, side)}
+              </button>
+              {mate && <span className={`tag ${allowed ? 'red' : 'green'}`}>chiếu hết</span>}
+            </li>
+          );
+        })}
+        {!chain.complete && (
+          <li className="mc-more" title="Máy chỉ ghi lại phần đầu của chuỗi">
+            …
+          </li>
+        )}
+      </ol>
     </div>
   );
 }
