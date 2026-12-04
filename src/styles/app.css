@@ -3812,3 +3812,109 @@ html.sheet-lock {
   padding: 0 4px 0 0;
   transform: translateX(-100%);
 }
+
+/* Trang phân tích: chuỗi nước dẫn tới chiếu hết (AnalysisPage › MateChainView) */
+.mate-chain {
+  --mc: var(--danger);
+  --mc-soft: var(--danger-soft);
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--mc) 40%, var(--border));
+  background: color-mix(in srgb, var(--mc-soft) 60%, var(--surface));
+}
+.mate-chain.missed {
+  --mc: var(--good);
+  --mc-soft: var(--good-soft);
+}
+.mc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mc-title {
+  font-weight: 700;
+  color: var(--mc);
+}
+.mc-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+}
+.mc-moves {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.mc-moves li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mc-no {
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.mc-move {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-3);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 2px 8px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.mc-attack .mc-move {
+  color: var(--mc);
+}
+.mc-move:hover {
+  background: var(--surface-4);
+}
+.mc-move:focus-visible {
+  outline: 2px solid var(--mc);
+  outline-offset: 1px;
+}
+.mc-move.on {
+  border-color: var(--mc);
+  background: var(--mc-soft);
+}
+.mc-mate .mc-move {
+  background: var(--mc);
+  color: var(--on-good);
+}
+.mate-chain.allowed .mc-mate .mc-move {
+  color: #fff;
+}
+.mc-more {
+  color: var(--text-3);
+}
+.mc-bar {
+  --mc: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--mc) 45%, var(--border));
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mc);
+}
+.mc-bar.missed {
+  --mc: var(--good);
+}
+.mc-bar-btns {
+  display: inline-flex;
+  gap: 4px;
+}

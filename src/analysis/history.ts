@@ -169,7 +169,15 @@ export function loadAnalysis(key: string, length: number): (AnalysisResult | nul
 
 /** Bỏ bớt phần không cần (diễn biến dài, đe dọa) để bộ nhớ đệm nhỏ gọn */
 export function slim(r: AnalysisResult): AnalysisResult {
-  return { ...r, threat: undefined, lines: r.lines.map((l) => ({ ...l, pv: l.pv.slice(0, 10), pvSan: l.pvSan.slice(0, 10) })) };
+  return {
+    ...r,
+    threat: undefined,
+    lines: r.lines.map((l) => {
+      // diễn biến chiếu hết được giữ trọn để trang phân tích chỉ ra cả chuỗi nước dẫn tới chiếu hết
+      const keep = Math.max(10, 2 * Math.abs(l.mate));
+      return { ...l, pv: l.pv.slice(0, keep), pvSan: l.pvSan.slice(0, keep) };
+    }),
+  };
 }
 
 export function saveAnalysis(key: string, results: (AnalysisResult | null)[]) {
