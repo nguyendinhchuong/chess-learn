@@ -1,6 +1,6 @@
 import { Board } from '../components/Board';
 import { MoveList } from '../components/common';
-import { PIECE_SVG } from '../assets/pieces';
+import { ChessPieceImage } from '../components/ChessAppearance';
 import { Position, START_FEN } from '../engine/board';
 import { playMoveSound } from '../lib/sound';
 import type { OnlineKit } from './kit';
@@ -10,7 +10,7 @@ export const CHESS_KIT: OnlineKit = {
   base: '',
   title: 'cờ vua',
   sideNames: ['Trắng', 'Đen'],
-  SideIcon: ({ side }) => <img src={side === 0 ? PIECE_SVG.wk : PIECE_SVG.bk} alt="" />,
+  SideIcon: ({ side }) => <ChessPieceImage code={side === 0 ? 'wk' : 'bk'} alt="" />,
   replay(moves) {
     const pos = new Position(START_FEN);
     const fens = [pos.fen()];

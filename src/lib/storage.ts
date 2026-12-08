@@ -1,5 +1,6 @@
 // Lưu tiến độ và cài đặt trên trình duyệt (bọc try/catch vì có thể bị chặn).
 import { useCallback, useEffect, useState } from 'react';
+import type { BoardTheme, ChessMotion, ChessSkin, PiecePalette } from './chessAppearance';
 
 const PREFIX = 'kydao:';
 
@@ -68,7 +69,12 @@ export interface PuzzleStats {
 export interface Settings {
   sound: boolean;
   theme: 'light' | 'dark';
-  boardTheme: 'wood' | 'green' | 'blue';
+  boardTheme: BoardTheme;
+  pieceSkin?: ChessSkin;
+  piecePalette?: PiecePalette;
+  chessMotion?: ChessMotion;
+  /** Preserve the legacy color when the user first changes either game's appearance. */
+  xqBoardTheme?: 'wood' | 'green' | 'blue';
   showCoords: boolean;
   /** Kiểu chữ trên quân cờ tướng: chữ Hán (mặc định) hoặc tên tiếng Việt */
   xqPieces?: 'han' | 'viet';

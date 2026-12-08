@@ -6,6 +6,7 @@ import { initSounds } from './lib/sound';
 import './styles/app.css';
 import './styles/xiangqi.css';
 import './styles/landing.css';
+import './styles/chess-appearance.css';
 
 initAnalytics();
 initSounds();

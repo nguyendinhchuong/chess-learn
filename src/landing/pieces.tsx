@@ -1,6 +1,7 @@
 // Hình quân cờ và cách theo dõi từng quân qua một chuỗi nước đi cho trang giới thiệu.
 // Mỗi quân giữ một mã riêng suốt ván nên khi cuộn trang, quân trượt từ ô này sang ô khác thay vì "nhảy" hình.
 import { PIECE_SVG } from '../assets/pieces';
+import { ChessPieceImage } from '../components/ChessAppearance';
 
 export type Kind = 'chess' | 'xq';
 
@@ -41,12 +42,12 @@ export function XqDisc({ k }: { k: string }) {
 
 export function PieceFace({ k, kind }: { k: string; kind: Kind }) {
   if (kind === 'xq') return <XqDisc k={k} />;
-  return <img className={'ld-sprite ' + (k[0] === 'b' ? 'dark' : 'light')} src={PIECE_SVG[k]} alt="" draggable={false} />;
+  return <ChessPieceImage className={'ld-sprite ' + (k[0] === 'b' ? 'dark' : 'light')} code={k} alt="" />;
 }
 
 /** HTML của một quân (dùng cho màn chuyển cảnh, nằm ngoài cây React) */
 export function pieceHtml(k: string, kind: Kind) {
-  if (kind === 'chess') return `<img class="ld-sprite" src="${PIECE_SVG[k]}" alt="" />`;
+  if (kind === 'chess') return `<span class="ld-sprite" style='background-image:var(--piece-${k},url("${PIECE_SVG[k]}"));background-size:100% 100%' aria-hidden="true"></span>`;
   const red = k[0] === 'r';
   return `<span class="ld-disc ${red ? 'red' : 'black'}"><span class="ld-disc-face"><span class="ld-disc-han">${HAN[Number(k.slice(1))][red ? 0 : 1]}</span></span></span>`;
 }

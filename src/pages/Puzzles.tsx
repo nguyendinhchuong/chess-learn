@@ -8,7 +8,7 @@ import type { Puzzle } from '../data/types';
 import { Position, PlayedLine } from '../engine/board';
 import { isMateMove } from '../engine/mate';
 import { cancelAnalysis, requestAnalysis } from '../engine/client';
-import { PIECE_SVG } from '../assets/pieces';
+import { ChessPieceImage } from '../components/ChessAppearance';
 import { href } from '../lib/router';
 import { useStored, PuzzleRecord, PuzzleStats } from '../lib/storage';
 import { playMoveSound, sounds } from '../lib/sound';
@@ -142,7 +142,7 @@ export function Puzzles({ level: levelParam }: { level?: string }) {
                 </div>
                 <h3>{p.title}</h3>
                 <div className="pc-task">
-                  <img src={solverWhite(p) ? PIECE_SVG.wk : PIECE_SVG.bk} alt="" />
+                  <ChessPieceImage code={solverWhite(p) ? 'wk' : 'bk'} alt="" />
                   {taskText(p)}
                 </div>
               </div>
@@ -532,7 +532,7 @@ function PuzzleSolver({ puzzle: p }: { puzzle: Puzzle }) {
         </div>
         <div className="stage-panel">
           <div className="puzzle-task">
-            <img src={white ? PIECE_SVG.wk : PIECE_SVG.bk} alt="" />
+            <ChessPieceImage code={white ? 'wk' : 'bk'} alt="" />
             <div>
               <b>{taskText(p)}</b>
               <div className="small muted">

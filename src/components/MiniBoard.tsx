@@ -9,7 +9,7 @@ function injectStyle() {
   if (styleInjected || typeof document === 'undefined') return;
   styleInjected = true;
   const css = Object.entries(PIECE_SVG)
-    .map(([code, uri]) => `.mini-board .mp.${code}{background-image:url("${uri}")}`)
+    .map(([code, uri]) => `.mini-board .mp.${code}{background-image:var(--piece-${code},url("${uri}"))}`)
     .join('\n');
   const el = document.createElement('style');
   el.dataset.mini = 'pieces';

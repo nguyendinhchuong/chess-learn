@@ -1,4 +1,4 @@
-import { lazy, ReactNode, Suspense, useEffect } from 'react';
+import { lazy, ReactNode, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { BookOpenText, House, Moon, Palette, PuzzlePiece, Robot, Scroll, SpeakerHigh, SpeakerSlash, Strategy, Sun, Trophy, UsersThree } from '@phosphor-icons/react';
 import { useRoute, href } from './lib/router';
 import { trackPageView } from './lib/analytics';
@@ -15,6 +15,9 @@ import { OnlineLobby, OnlineRoom } from './online/OnlinePages';
 import { CHESS_KIT } from './online/chessKit';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LandingNotFound, LandingSkeleton, WelcomeSkeleton } from './landing/Skeleton';
+import { BOARD_THEMES, getChessPieces, normalizeChessAppearance } from './lib/chessAppearance';
+import { ChessAppearanceContext } from './components/ChessAppearance';
+import { ChessAppearancePicker } from './components/ChessAppearancePicker';
 
 // phần cờ tướng và hai trang giới thiệu được tải riêng khi cần
 const XqRoutes = lazy(() => import('./xiangqi/XqRoutes'));
@@ -53,6 +56,8 @@ const BASE: Record<Game, string> = { chess: '', xq: XQ };
 const SECTIONS = ['hoc', 'khai-cuoc', 'van-co', 'co-the', 'luyen-tap', 'phong'];
 /** Trang giới thiệu của từng môn là trang chủ: mục "Trang chủ" và logo trên thanh điều hướng dẫn về đây */
 const LANDING: Record<Game, string> = { chess: '/gioi-thieu/co-vua', xq: '/gioi-thieu/co-tuong' };
+const XQ_BOARDS = ['wood', 'green', 'blue'] as const;
+const xiangqiBoard = (settings: Settings) => settings.xqBoardTheme ?? (settings.boardTheme === 'green' || settings.boardTheme === 'blue' ? settings.boardTheme : 'wood');
 
 function chessPage(section: string, id: string | undefined, query: URLSearchParams) {
   switch (section) {
@@ -82,6 +87,10 @@ function chessPage(section: string, id: string | undefined, query: URLSearchPara
 export function App() {
   const route = useRoute();
   const [settings, setSettings] = useStored<Settings>('settings', DEFAULT_SETTINGS);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const appearance = useMemo(() => normalizeChessAppearance(settings), [settings.pieceSkin, settings.piecePalette, settings.boardTheme, settings.chessMotion]);
+  const closeAppearance = useCallback(() => setAppearanceOpen(false), []);
+  const changeAppearance = useCallback((patch: Partial<Settings>) => setSettings(old => ({ ...old, xqBoardTheme: xiangqiBoard(old), ...patch })), [setSettings]);
   const game: Game = route.path[0] === 'co-tuong' ? 'xq' : 'chess';
   const rest = game === 'xq' || route.path[0] === 'co-vua' ? route.path.slice(1) : route.path;
   const section = rest[0] ?? '';
@@ -101,11 +110,21 @@ export function App() {
             ? null
             : 'khong-co';
 
-  useEffect(() => {
+  const xqBoard = xiangqiBoard(settings);
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = settings.theme;
-    document.documentElement.dataset.board = settings.boardTheme;
+    document.documentElement.dataset.board = game === 'xq' || intro === 'co-tuong' ? xqBoard : appearance.board;
     document.documentElement.dataset.xqpieces = settings.xqPieces ?? 'han';
-  }, [settings.theme, settings.boardTheme, settings.xqPieces]);
+    document.documentElement.dataset.chessSkin = appearance.skin;
+    const board = BOARD_THEMES.find(item => item.id === appearance.board)!;
+    const root = document.documentElement.style;
+    root.setProperty('--sq-light', board.light);
+    root.setProperty('--sq-dark', board.dark);
+    root.setProperty('--chess-frame', board.frame);
+    for (const [code, uri] of Object.entries(getChessPieces(appearance.skin, appearance.palette))) root.setProperty('--piece-' + code, `url("${uri}")`);
+  }, [settings.theme, settings.xqPieces, xqBoard, game, intro, appearance]);
+
+  useEffect(() => { setAppearanceOpen(false); }, [game, intro]);
 
   // bản giao diện mới lấy giao diện tối của trang giới thiệu làm mặc định (đổi một lần, sau đó tôn trọng lựa chọn)
   useEffect(() => {
@@ -143,7 +162,7 @@ export function App() {
       ) : (
         <LandingNotFound />
       );
-    return <ErrorBoundary key={route.path.join('/')}>{landing}</ErrorBoundary>;
+    return <ChessAppearanceContext.Provider value={appearance}><ErrorBoundary key={route.path.join('/')}>{landing}</ErrorBoundary></ChessAppearanceContext.Provider>;
   }
 
   const page =
@@ -154,11 +173,11 @@ export function App() {
     ) : (
       chessPage(section, id, route.query)
     );
-  const boards: Settings['boardTheme'][] = ['wood', 'green', 'blue'];
   /** Chuyển môn cờ: giữ nguyên mục đang xem (bài học, khai cuộc…), về trang danh sách của mục đó */
   const switchTo = (g: Game) => BASE[g] + '/' + section;
 
   return (
+    <ChessAppearanceContext.Provider value={appearance}>
     <div className={'app' + (game === 'xq' ? ' xq-mode' : '')}>
       <header className="topbar">
         <div className="topbar-inner">
@@ -203,9 +222,10 @@ export function App() {
             )}
             <button
               className="icon-btn"
-              title="Đổi màu bàn cờ"
-              aria-label="Đổi màu bàn cờ"
-              onClick={() => setSettings({ ...settings, boardTheme: boards[(boards.indexOf(settings.boardTheme) + 1) % boards.length] })}
+              title={game === 'xq' ? 'Đổi màu bàn cờ' : 'Giao diện bàn và quân cờ'}
+              aria-label={game === 'xq' ? 'Đổi màu bàn cờ' : 'Giao diện bàn và quân cờ'}
+              aria-haspopup={game === 'chess' ? 'dialog' : undefined}
+              onClick={() => game === 'xq' ? setSettings(old => ({ ...old, xqBoardTheme: XQ_BOARDS[(XQ_BOARDS.indexOf(xqBoard) + 1) % XQ_BOARDS.length] })) : setAppearanceOpen(true)}
             >
               <Palette size={18} />
             </button>
@@ -239,6 +259,8 @@ export function App() {
           ? 'Kỳ Đạo – ứng dụng học cờ tướng bằng tiếng Việt. Máy đấu, phân tích và gợi ý dùng bộ máy cờ tướng viết riêng (alpha-beta, bảng chuyển vị, tìm kiếm tĩnh, luật chiếu dai); mọi bài cờ thế được bộ giải sát cục chính xác kiểm chứng.'
           : 'Kỳ Đạo – ứng dụng học cờ vua bằng tiếng Việt. Các cấp độ máy dùng bộ máy cờ viết riêng (alpha-beta, bảng chuyển vị, tìm kiếm tĩnh); phân tích và gợi ý dùng Stockfish 18 (GPLv3). Hình quân cờ “cburnett” © Colin M.L. Burnett (GPLv2+).'}
       </footer>
+      {appearanceOpen && game === 'chess' && <ChessAppearancePicker onChange={changeAppearance} onClose={closeAppearance} />}
     </div>
+    </ChessAppearanceContext.Provider>
   );
 }

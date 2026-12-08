@@ -26,6 +26,7 @@ Bộ e2e (`e2e/`) mở từng bài học, xem đến nước cuối của mọi 
 
 ## Tính năng
 
+- **Bàn và quân cờ**: nút bảng màu trên thanh tiêu đề cờ vua mở bộ chọn **Cổ điển / Mộc Mây**, có bàn xem trước và nút thử chuyển động. Mộc Mây gồm Đất nung, Matcha, Đại Dương, Oải Hương và Đào Hồng; có thể phối màu bàn riêng. Chuyển động theo skin gồm nhún mềm khi đi quân, Mã bật nhẹ và bụi mây khi ăn quân; người chơi có thể chọn lướt nhẹ hoặc tắt, đồng thời tôn trọng cài đặt giảm chuyển động của thiết bị. Lựa chọn được lưu trên trình duyệt, đồng bộ các bàn cờ và hình quân trong ứng dụng; màu bàn cờ tướng được lưu riêng.
 - **Bài học** (`#/hoc`): Nhập môn, Chiến thuật, Chiến lược trung cuộc, Tàn cuộc. Mỗi phần có bàn cờ minh họa, bấm ◀ ▶ (hoặc phím mũi tên) để xem từng nước kèm lời giảng.
 - **Khai cuộc** (`#/khai-cuoc`): diễn biến chính có lời giảng cho từng nửa nước, ý tưởng hai bên, kế hoạch trung cuộc, các biến và bẫy khai cuộc. Có nút luyện khai cuộc với máy.
 - **Ván cờ kinh điển** (`#/van-co`): 106 ván từ Greco (1623) đến Ding – Gukesh (2024), chia theo 6 thời kỳ, có tìm kiếm không dấu và lọc theo chủ đề/kết quả. **Mọi nước đi đều có lời giải thích mục đích** (lời bình gốc cho các nước then chốt, ghi chú từng nước trong `src/data/games/notes/`); mỗi ván còn có bối cảnh, khoảnh khắc then chốt, bài học rút ra, máy phân tích tùy chọn và đường dẫn nguồn đã dùng để đối chiếu biên bản (`src/data/games/<thời-kỳ>.ts`).

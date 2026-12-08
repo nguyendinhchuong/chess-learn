@@ -1,6 +1,6 @@
 import { Fragment, ReactNode, useEffect, useRef, useState } from 'react';
 import { BookOpen, CaretDown, Check, Play, Star, ThumbsUp, X, type Icon } from '@phosphor-icons/react';
-import { PIECE_SVG } from '../assets/pieces';
+import { ChessPieceImage } from './ChessAppearance';
 import { CLASS_INFO, type MoveClass } from '../engine/coach';
 import { COMPACT } from '../lib/media';
 import type { BotStats } from '../lib/storage';
@@ -12,7 +12,7 @@ export function San({ san, white = true }: { san: string; white?: boolean }) {
   const code = (white ? 'w' : 'b') + m[1].toLowerCase();
   return (
     <span className="san">
-      <img className="fig" src={PIECE_SVG[code]} alt={m[1]} />
+      <ChessPieceImage className="fig" code={code} alt={m[1]} />
       {m[2]}
     </span>
   );

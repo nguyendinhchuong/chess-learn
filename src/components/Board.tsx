@@ -1,6 +1,9 @@
 import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Position, moveFrom, moveTo, movePromo, sqName, parseSq } from '../engine/board';
-import { PIECE_SVG } from '../assets/pieces';
+import { getChessPieces } from '../lib/chessAppearance';
+import { useMedia } from '../lib/media';
+import { useChessAppearance } from './ChessAppearance';
+import { animateChessTransition, describeChessTransition } from './chessMotion';
 
 export interface BoardArrow {
   from: string;
@@ -62,7 +65,12 @@ function piecesFromFen(fen: string): PieceInfo[] {
 }
 
 export function Board({ fen, orientation = 'white', movable = 'none', onMove, lastMove, arrows = [], highlights = {}, badge, showCoords = true, animate = true }: Props) {
+  const appearance = useChessAppearance();
+  const images = getChessPieces(appearance.skin, appearance.palette);
+  const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const boardRef = useRef<HTMLDivElement>(null);
+  const cancelMotion = useRef<() => void>(() => {});
+  const droppedMove = useRef<{ from: string; to: string } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [drag, setDrag] = useState<{ from: string; x: number; y: number; started: boolean } | null>(null);
   const [promo, setPromo] = useState<{ from: string; to: string } | null>(null);
@@ -103,34 +111,25 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
     setDrag(null);
   }, [fen]);
 
-  // Hiệu ứng trượt quân cho nước đi cuối
-  const prevFen = useRef(fen);
+  // Chỉ hoạt họa một nước tiến hợp lệ. Đổi sơ đồ, hoàn tác và xoay bàn hủy hiệu ứng cũ.
+  const previous = useRef({ fen, orientation });
   useLayoutEffect(() => {
-    const changed = prevFen.current !== fen;
-    prevFen.current = fen;
-    if (!changed || !animate || !lastMove || !boardRef.current) return;
-    const from = lastMove.slice(0, 2),
-      to = lastMove.slice(2, 4);
-    const run = (fromSq: string, toSq: string) => {
-      const el = boardRef.current!.querySelector<HTMLElement>(`.piece[data-sq="${toSq}"]`);
-      if (!el || typeof el.animate !== 'function') return;
-      const [fx, fy] = coords(fromSq);
-      const [tx, ty] = coords(toSq);
-      el.animate([{ transform: `translate(${(fx - tx) * 100}%, ${(fy - ty) * 100}%)` }, { transform: 'translate(0,0)' }], {
-        duration: 200,
-        easing: 'cubic-bezier(.2,.7,.3,1)',
-      });
-    };
-    run(from, to);
-    // nhập thành: trượt cả Xe
-    const piece = pieces.find((p) => p.sq === to);
-    if (piece?.code[1] === 'k' && Math.abs(from.charCodeAt(0) - to.charCodeAt(0)) === 2) {
-      const rank = to[1];
-      if (to[0] === 'g') run('h' + rank, 'f' + rank);
-      else run('a' + rank, 'd' + rank);
-    }
+    cancelMotion.current();
+    const before = previous.current;
+    previous.current = { fen, orientation };
+    const drop = droppedMove.current;
+    droppedMove.current = null;
+    if (!animate || appearance.motion === 'none' || before.orientation !== orientation || !boardRef.current) return;
+    const transition = describeChessTransition(before.fen, fen, lastMove ?? null);
+    if (!transition) return;
+    cancelMotion.current = animateChessTransition(boardRef.current, transition, {
+      coords, images, reduced,
+      soft: appearance.skin === 'moc-may' && appearance.motion === 'soft' && !reduced,
+      dropped: drop?.from === transition.moves[0].from && drop.to === transition.moves[0].to,
+    });
+    return () => cancelMotion.current();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fen]);
+  }, [fen, orientation, lastMove, animate, appearance.skin, appearance.palette, appearance.board, appearance.motion, images, reduced]);
 
   function coords(sq: string): [number, number] {
     const f = sq.charCodeAt(0) - 97;
@@ -173,6 +172,7 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
   function onPointerDown(e: React.PointerEvent) {
     if (promo) return;
     if (e.button !== 0) return;
+    cancelMotion.current();
     const sq = squareAt(e.clientX, e.clientY);
     if (!sq || !canMove) return;
     if (selected && sq !== selected && tryMove(selected, sq)) return;
@@ -211,7 +211,11 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
       if (!drag.started && wasSelected.current) setSelected(null);
       return;
     }
-    if (!tryMove(from, sq)) setSelected(drag.started ? null : selected);
+    droppedMove.current = drag.started ? { from, to: sq } : null;
+    if (!tryMove(from, sq)) {
+      droppedMove.current = null;
+      setSelected(drag.started ? null : selected);
+    }
   }
 
   const targets = selected ? legal.get(selected) ?? [] : [];
@@ -243,16 +247,17 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
   }
 
   return (
-    <div className={'board' + (canMove ? ' interactive' : '')} ref={boardRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onContextMenu={(e) => e.preventDefault()}>
+    <div className={'board' + (canMove ? ' interactive' : '') + (appearance.skin === 'moc-may' ? ' moc-may-board' : '')} ref={boardRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={() => { setDrag(null); droppedMove.current = null; }} onContextMenu={(e) => e.preventDefault()}>
       <div className="squares">{squares}</div>
+      <div className="chess-motion-layer" aria-hidden="true" />
       <div className="pieces">
         {pieces.map((p) => {
           const [cx, cy] = coords(p.sq);
           const dragging = drag?.started && drag.from === p.sq;
           const style: React.CSSProperties = dragging
-            ? { left: `calc(${drag!.x}px - 6.25%)`, top: `calc(${drag!.y}px - 6.25%)`, zIndex: 10, transform: 'scale(1.12)' }
+            ? { left: `calc(${drag!.x}px - 6.25%)`, top: `calc(${drag!.y}px - 6.25%)`, zIndex: 10, transform: `scale(${appearance.skin === 'moc-may' ? 1.06 : 1.12})` }
             : { left: `${cx * 12.5}%`, top: `${cy * 12.5}%` };
-          return <div key={p.sq + p.code} className={'piece' + (dragging ? ' dragging' : '')} data-sq={p.sq} style={{ ...style, backgroundImage: `url("${PIECE_SVG[p.code]}")` }} />;
+          return <div key={p.sq + p.code} className={'piece' + (dragging ? ' dragging' : '')} data-sq={p.sq} data-piece={p.code} style={style}><span className="piece-shadow" /><span className="piece-face" style={{ backgroundImage: `url("${images[p.code]}")` }} /></div>;
         })}
       </div>
       <svg className="arrows" viewBox="0 0 100 100">
@@ -348,6 +353,8 @@ function Badge({ badge, coords }: { badge: SquareBadge; coords: (s: string) => [
 }
 
 function PromotionPicker({ color, square, coords, onPick, onCancel }: { color: string; square: string; coords: (s: string) => [number, number]; onPick: (p: string) => void; onCancel: () => void }) {
+  const appearance = useChessAppearance();
+  const images = getChessPieces(appearance.skin, appearance.palette);
   const [x, y] = coords(square);
   const down = y === 0;
   const list = ['q', 'n', 'r', 'b'];
@@ -357,7 +364,7 @@ function PromotionPicker({ color, square, coords, onPick, onCancel }: { color: s
         <button
           key={p}
           className="promo-choice"
-          style={{ left: `${x * 12.5}%`, top: `${(down ? y + i : y - i) * 12.5}%`, backgroundImage: `url("${PIECE_SVG[color + p]}")` }}
+          style={{ left: `${x * 12.5}%`, top: `${(down ? y + i : y - i) * 12.5}%`, backgroundImage: `url("${images[color + p]}")` }}
           onPointerDown={(e) => {
             e.stopPropagation();
             onPick(p);

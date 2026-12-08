@@ -11,7 +11,7 @@ import { analyzeMove, describeMove, piece } from '../engine/explain';
 import { deepHintAnalysis, explainHint, HintDeep } from '../engine/hint';
 import { isCaptureAt } from '../engine/purpose';
 import { isBookMove, openingNameAt, pickBookMove } from '../engine/book';
-import { PIECE_SVG } from '../assets/pieces';
+import { ChessPieceImage } from '../components/ChessAppearance';
 import { load, useStored, BotStats } from '../lib/storage';
 import { playMoveSound, sounds } from '../lib/sound';
 import { navigate } from '../lib/router';
@@ -182,13 +182,13 @@ function SetupScreen({
           <div className="choice-row">
             {(
               [
-                ['w', 'Trắng', PIECE_SVG.wk],
+                ['w', 'Trắng', 'wk'],
                 ['random', 'Ngẫu nhiên', null],
-                ['b', 'Đen', PIECE_SVG.bk],
+                ['b', 'Đen', 'bk'],
               ] as const
             ).map(([k, label, img]) => (
               <button key={k} className={'choice' + (color === k ? ' active' : '')} aria-pressed={color === k} onClick={() => setColor(k)}>
-                {img ? <img src={img} alt="" /> : <span className="choice-ic" style={{ fontSize: 26 }}>🎲</span>}
+                {img ? <ChessPieceImage code={img} alt="" /> : <span className="choice-ic" style={{ fontSize: 26 }}>🎲</span>}
                 {label}
               </button>
             ))}
@@ -688,7 +688,7 @@ function GameScreen({ setup, onNew, onRestart }: { setup: GameSetup; onNew: () =
         </div>
         <div className="captured">
           {lost.map((code, i) => (
-            <img key={i} src={PIECE_SVG[code]} alt="" />
+            <ChessPieceImage key={i} code={code} alt="" />
           ))}
           {adv > 0 && <span className="adv">+{adv}</span>}
         </div>
