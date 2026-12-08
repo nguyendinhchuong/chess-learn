@@ -4,7 +4,7 @@ import { KING, ADVISOR, ELEPHANT, HORSE, ROOK, CANNON, PAWN, PlayedLine, Positio
 import { explainPurpose, isCaptureAt } from '../engine/explain';
 import { XqPieceFace } from './XqBoard';
 import { MoveList, MoveMark } from '../../components/common';
-import { sounds } from '../../lib/sound';
+import { xiangqiSounds as sounds } from '../../lib/sound';
 
 const LETTER_TYPE: [string, number][] = [
   ['Tg', KING],

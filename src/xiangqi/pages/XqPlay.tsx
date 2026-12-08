@@ -14,7 +14,7 @@ import { deepHintAnalysis, explainHint, HintDeep } from '../engine/hint';
 import { isCaptureAt } from '../engine/explain';
 import { isBookMove, openingNameAt, pickBookMove } from '../engine/book';
 import { load, useStored, BotStats } from '../../lib/storage';
-import { sounds } from '../../lib/sound';
+import { xiangqiSounds as sounds } from '../../lib/sound';
 import { navigate } from '../../lib/router';
 import { XQ_KIT } from '../components/xqOnlineKit';
 import { LocalGame, LocalSetupScreen, OpponentSwitch, type LocalStart, type Opponent } from '../../online/LocalPlay';
