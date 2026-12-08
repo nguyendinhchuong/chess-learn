@@ -11,7 +11,7 @@ import { isMateMove } from '../engine/mate';
 import { cancelAnalysis, requestAnalysis } from '../engine/client';
 import { href } from '../../lib/router';
 import { useStored, PuzzleRecord, PuzzleStats } from '../../lib/storage';
-import { sounds } from '../../lib/sound';
+import { xiangqiSounds as sounds } from '../../lib/sound';
 import { XQ } from './XqLessons';
 
 const NO_STATS: PuzzleStats = { streak: 0, best: 0 };

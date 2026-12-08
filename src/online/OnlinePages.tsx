@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { ChartLineUp, ClipboardText, Copy, DownloadSimple, ShareNetwork, SignIn, UsersThree, X } from '@phosphor-icons/react';
 import { href, navigate } from '../lib/router';
 import { useStored } from '../lib/storage';
-import { sounds } from '../lib/sound';
+import { soundsFor } from '../lib/sound';
 import { createRoom, playerToken, roomLink, useRoom } from './client';
 import type { OnlineKit } from './kit';
 import { CODE_RE, ErrorCode, NAME_MAX, normalizeCode, PublicRoom, RoomStatus, Side, TIME_PRESETS, timeLabel } from './protocol';
@@ -233,6 +233,7 @@ interface Pending {
 }
 
 function RoomScreen({ kit, code }: { kit: OnlineKit; code: string }) {
+  const sounds = soundsFor(kit.variant);
   const { room, you, conn, receivedAt, error, send } = useRoom(code);
   const [pending, setPending] = useState<Pending | null>(null);
   const [viewPly, setViewPly] = useState<number | null>(null);

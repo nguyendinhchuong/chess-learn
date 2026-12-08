@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowsLeftRight, ChartLineUp, Play, X } from '@phosphor-icons/react';
 import { save, useStored } from '../lib/storage';
-import { sounds } from '../lib/sound';
+import { soundsFor } from '../lib/sound';
 import { endDetail, openAnalysis, practiceGame, rememberGame, type SavedGame } from '../analysis/history';
 import { Clock, formatClock, SheetActions, useModalLock } from './OnlinePages';
 import type { OnlineKit } from './kit';
@@ -228,6 +228,7 @@ function localSheet(kit: OnlineKit, setup: LocalSetup, moves: string[], sans: st
 const winnerOf = (end: LocalEnd): Side | null => (end.result === '1-0' ? 0 : end.result === '0-1' ? 1 : null);
 
 export function LocalGame({ kit, store, start, onNew, onRestart }: { kit: OnlineKit; store: string; start: LocalStart; onNew: () => void; onRestart: (s: LocalStart) => void }) {
+  const sounds = soundsFor(kit.variant);
   const { resume } = start;
   const setup: LocalSetup = { id: start.id, startedAt: start.startedAt, names: start.names, time: start.time, autoFlip: start.autoFlip };
   const [moves, setMoves] = useState<string[]>(resume?.moves ?? []);
