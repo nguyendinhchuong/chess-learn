@@ -83,7 +83,7 @@ export function ChessAppearancePicker({ onChange, onClose }: Props) {
             </div></fieldset>
             <fieldset><legend>Chuyển động</legend><div className="appearance-motions">
               {MOTIONS.map(motion => <button key={motion.id} className="btn small" aria-pressed={appearance.motion === motion.id} onClick={() => onChange({ chessMotion: motion.id })}>{motion.label}</button>)}
-            </div><p className="appearance-hint">{appearance.motion === 'soft' ? appearance.skin === 'moc-may' ? 'Nhún mềm khi đi quân, bụi mây nhỏ khi ăn quân.' : 'Lướt nhẹ theo bộ Cổ điển.' : appearance.motion === 'simple' ? 'Chuyển ô gọn nhẹ, không nhún hay bụi mây.' : 'Quân cờ đổi vị trí ngay lập tức.'} Tự giảm hiệu ứng theo cài đặt thiết bị.</p></fieldset>
+            </div><p className="appearance-hint">{appearance.motion === 'soft' ? appearance.skin === 'moc-may' ? 'Nhún mềm khi đi quân; kéo ngang thì nghiêng, kéo dọc thì ngả trước/sau, dừng thì hồi nhẹ. Bụi mây nhỏ khi ăn quân.' : 'Lướt nhẹ theo bộ Cổ điển.' : appearance.motion === 'simple' ? 'Chuyển ô gọn nhẹ, không nhún hay bụi mây.' : 'Quân cờ đổi vị trí ngay lập tức.'} Tự giảm hiệu ứng theo cài đặt thiết bị.</p></fieldset>
           </div>
         </div>
       </div>

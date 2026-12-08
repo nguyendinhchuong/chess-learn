@@ -11,6 +11,10 @@
   transform-origin: 50% 88%;
 }
 .piece-shadow { display: none; }
+.piece.dragging .piece-face.drag-wobble {
+  transform-origin: 50% 82%;
+  will-change: transform;
+}
 .moc-may-board .piece-shadow {
   display: block;
   position: absolute;

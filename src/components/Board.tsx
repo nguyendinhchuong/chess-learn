@@ -1,9 +1,10 @@
-import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Position, moveFrom, moveTo, movePromo, sqName, parseSq } from '../engine/board';
 import { getChessPieces } from '../lib/chessAppearance';
 import { useMedia } from '../lib/media';
 import { useChessAppearance } from './ChessAppearance';
 import { animateChessTransition, describeChessTransition } from './chessMotion';
+import { startDragWobble, type DragPoint, type DragWobble } from './chessDragMotion';
 
 export interface BoardArrow {
   from: string;
@@ -46,6 +47,12 @@ interface PieceInfo {
   code: string;
 }
 
+interface PieceDrag extends DragPoint {
+  from: string;
+  origin: DragPoint;
+  started: boolean;
+}
+
 function piecesFromFen(fen: string): PieceInfo[] {
   const res: PieceInfo[] = [];
   const rows = fen.split(' ')[0].split('/');
@@ -70,9 +77,10 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const boardRef = useRef<HTMLDivElement>(null);
   const cancelMotion = useRef<() => void>(() => {});
+  const dragWobble = useRef<DragWobble | null>(null);
   const droppedMove = useRef<{ from: string; to: string } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [drag, setDrag] = useState<{ from: string; x: number; y: number; started: boolean } | null>(null);
+  const [drag, setDrag] = useState<PieceDrag | null>(null);
   const [promo, setPromo] = useState<{ from: string; to: string } | null>(null);
   const wasSelected = useRef(false);
   const flipped = orientation === 'black';
@@ -104,12 +112,43 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
     return sqName(pos.kingSq[pos.side]);
   }, [pos]);
 
-  // Bỏ chọn khi vị trí thay đổi
+  // Bỏ chọn và dừng kéo khi đổi thế cờ, xoay bàn hoặc đổi giao diện.
   useLayoutEffect(() => {
     setSelected(null);
     setPromo(null);
     setDrag(null);
-  }, [fen]);
+  }, [fen, orientation, appearance.skin, appearance.palette, appearance.board, appearance.motion]);
+
+  const wobbleEnabled = animate && appearance.skin === 'moc-may' && appearance.motion === 'soft' && !reduced;
+  useLayoutEffect(() => {
+    if (!drag?.started || !wobbleEnabled) {
+      dragWobble.current?.stop();
+      dragWobble.current = null;
+      return;
+    }
+    if (!dragWobble.current) {
+      const board = boardRef.current;
+      const face = board?.querySelector<HTMLElement>(`.piece[data-sq="${drag.from}"] .piece-face`);
+      if (!board || !face) return;
+      dragWobble.current = startDragWobble(face, drag.origin, board.getBoundingClientRect().width / 8);
+    }
+    dragWobble.current.move(drag);
+  }, [drag, wobbleEnabled]);
+
+  useEffect(() => {
+    const cancel = () => {
+      dragWobble.current?.stop();
+      dragWobble.current = null;
+      droppedMove.current = null;
+      setDrag(null);
+    };
+    window.addEventListener('blur', cancel);
+    return () => {
+      window.removeEventListener('blur', cancel);
+      dragWobble.current?.stop();
+      dragWobble.current = null;
+    };
+  }, []);
 
   // Chỉ hoạt họa một nước tiến hợp lệ. Đổi sơ đồ, hoàn tác và xoay bàn hủy hiệu ứng cũ.
   const previous = useRef({ fen, orientation });
@@ -180,7 +219,8 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
       wasSelected.current = selected === sq;
       setSelected(sq);
       const rect = boardRef.current!.getBoundingClientRect();
-      setDrag({ from: sq, x: e.clientX - rect.left, y: e.clientY - rect.top, started: false });
+      const point = { x: e.clientX - rect.left, y: e.clientY - rect.top, time: performance.now() };
+      setDrag({ from: sq, ...point, origin: point, started: false });
       try {
         (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
       } catch {
@@ -197,8 +237,8 @@ export function Board({ fen, orientation = 'white', movable = 'none', onMove, la
     const rect = boardRef.current!.getBoundingClientRect();
     const x = e.clientX - rect.left,
       y = e.clientY - rect.top;
-    const started = drag.started || Math.hypot(x - drag.x, y - drag.y) > 4;
-    setDrag({ ...drag, x, y, started });
+    const started = drag.started || Math.hypot(x - drag.origin.x, y - drag.origin.y) > 4;
+    setDrag({ ...drag, x, y, time: performance.now(), started });
   }
 
   function onPointerUp(e: React.PointerEvent) {
