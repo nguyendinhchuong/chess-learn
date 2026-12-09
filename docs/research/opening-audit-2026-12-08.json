@@ -1,0 +1,1656 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "status": "implemented",
+  "scope": {
+    "file": "src/data/openings.ts",
+    "baselineSha256": "5f5bf61329a05f7b2779d7325d65c184efb1c76b8285416711aa1b8ed2e4b9f9",
+    "originalOpeningCount": 19,
+    "mainLines": 19,
+    "variations": 59,
+    "traps": 12,
+    "excludedApprovedStudies": [
+      "Alien Gambit",
+      "Martian Gambit",
+      "Halloween Gambit",
+      "Vienna Game/Gambit",
+      "Smith-Morra Gambit",
+      "Portuguese Gambit",
+      "Nakhmanson Gambit",
+      "Stafford Gambit"
+    ],
+    "uiPolicy": "Approved variations are attached to their parent opening. Learner UI shows lessons and exercises only; research sources and verification metadata remain internal.",
+    "correctionsApplied": 26,
+    "approvedExpansionCount": 19,
+    "implementedExerciseCount": 38
+  },
+  "methodology": {
+    "primarySources": "Official lichess-org/chess-openings CC0 dataset, plus selected official Chess.com explanatory pages and a GM-authored Chess.com article.",
+    "datasetSnapshot": {
+      "a": {
+        "url": "https://raw.githubusercontent.com/lichess-org/chess-openings/master/a.tsv",
+        "sha256": "3282e4c9155289a29224f9a85fba0decb46efa35c2fa5e39662d2ac48fb0f793"
+      },
+      "b": {
+        "url": "https://raw.githubusercontent.com/lichess-org/chess-openings/master/b.tsv",
+        "sha256": "2744a3890879bd9dce79093147fe5b6c3a9d9d42a3388af698e67b6829be1c48"
+      },
+      "c": {
+        "url": "https://raw.githubusercontent.com/lichess-org/chess-openings/master/c.tsv",
+        "sha256": "447bbd4b15d68067b150faf12bf66aa14b18582cf80d736aaa7c0081131806ef"
+      },
+      "d": {
+        "url": "https://raw.githubusercontent.com/lichess-org/chess-openings/master/d.tsv",
+        "sha256": "1cf4057a8aece94f27bb3f278ad410ee2844831a642364eeceaafa091dbcceda"
+      },
+      "e": {
+        "url": "https://raw.githubusercontent.com/lichess-org/chess-openings/master/e.tsv",
+        "sha256": "48c6f6645b031a5937c8386839debab0e2e48837251687ba1afb6369677f8546"
+      }
+    },
+    "legalMoveTool": "Project src/engine/board.ts playLine and Position, executed with /opt/homebrew/bin/node node_modules/vite-node/vite-node.mjs.",
+    "theoryLimit": "Legal moves, canonical SAN and explicit terminal mate claims were checked. This audit does not claim comprehensive theoretical correctness, exhaustive defenses or engine-verified evaluations. Strategic plans are editorial synthesis. A named opening record establishes nomenclature and a known sequence, not a best-play verdict.",
+    "illustrativeContinuations": [
+      "italian",
+      "pirc",
+      "slav"
+    ],
+    "duplicationScope": "Compared all existing lines by complete UCI sequence and final position (first four FEN fields), then compared each recommendation with existing lines. Shared prefixes and possible later transpositions are expected and are not duplicates."
+  },
+  "verification": {
+    "existingLinesChecked": 90,
+    "existingIllegalLines": 0,
+    "existingNoncanonicalSan": 0,
+    "duplicatePairs": [],
+    "recommendationsChecked": 19,
+    "recommendationIllegalLines": 0,
+    "recommendationExactOrFinalPositionDuplicates": 0,
+    "findingsCount": 26,
+    "expansionEngineEvidence": "tests/fixtures/opening-expansions-stockfish.json",
+    "expansionExerciseRootsChecked": 38,
+    "expansionCandidatesChecked": 114,
+    "expansionEngineDepth": 18,
+    "expansionExerciseDuplicatePositions": 0
+  },
+  "entries": [
+    {
+      "openingId": "italian",
+      "currentCoverage": {
+        "name": "Khai cuộc Ý (Giuoco Piano)",
+        "nameEn": "Italian Game",
+        "mainLine": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O a6 7.a4 O-O 8.Re1 Ba7 9.h3 h6 10.Nbd2 Re8 11.Nf1 Be6 12.Bxe6 Rxe6",
+        "variationCount": 3,
+        "variationNames": [
+          "Phòng thủ Hai Mã (Two Knights)",
+          "Gambit Evans",
+          "Giuoco Piano cổ điển với 5.d4"
+        ],
+        "trapCount": 2,
+        "trapNames": [
+          "Tấn công 'Gan rán' (Fried Liver)",
+          "Bẫy Blackburne Shilling"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "eco",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 9
+          },
+          "kind": "coverage-metadata",
+          "severity": "low",
+          "originalText": "C50–C54",
+          "suggestedText": "C50–C59",
+          "rationale": "The entry also covers the Two Knights Defense and Fried Liver, classified in C55–C59, so the displayed range is narrower than its current contents.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L959",
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L988"
+          ],
+          "status": "applied",
+          "resolution": "Đã mở rộng mã ECO để khớp các nhánh đang có."
+        },
+        {
+          "field": "traps[0].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 85
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Cách phòng thủ đúng là 5...Na5!, đuổi Tượng c4 ngay.",
+          "suggestedText": "Một cách phòng thủ tiêu chuẩn là 5...Na5, đuổi Tượng c4 và lấy hoạt động quân bù cho tốt thí.",
+          "rationale": "5...Na5 is the standard recommendation here, but wording as the unique correct defense hides other named options such as Fritz 5...Nd4 and Ulvestad 5...b5. No new variation is being proposed for immediate UI insertion.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L988",
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L1001"
+          ],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Phòng thủ Hungary (3...Be7)",
+          "moves": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Be7 4.d4 d6 5.Nc3 Nf6 6.O-O O-O",
+          "whyUseful": "Bổ sung cách phòng thủ chặt chẽ ở nước 3, khác cả ...Bc5 và Hai Mã ...Nf6 hiện có.",
+          "whitePlan": "Chiếm thêm không gian với d4, phát triển Mã c3 và nhập thành; giữ căng thẳng trung tâm nếu đổi tốt không có lợi.",
+          "blackPlan": "Đưa Tượng vào e7, bảo vệ e5 bằng ...d6, nhập thành rồi tìm ...exd4 hoặc ...d5 khi có đủ hỗ trợ.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L845",
+            "https://www.chess.com/openings/Italian-Game-Hungarian-Defense"
+          ],
+          "sourceRecord": {
+            "name": "Italian Game: Hungarian Defense",
+            "eco": "C50",
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7"
+          },
+          "sourceScope": "The source confirms the defining opening position. Later moves are an illustrative legal continuation assembled for this audit, not a claim of best play.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 12,
+            "finalFen": "r1bq1rk1/ppp1bppp/2np1n2/4p3/2BPP3/2N2N2/PPP2PPP/R1BQ1RK1 w - - 4 7"
+          },
+          "implementation": {
+            "studyId": "italian-hungarian",
+            "file": "src/data/openingExpansions/italian-hungarian.ts",
+            "route": "#/khai-cuoc/italian?bien=italian-hungarian",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "ruy-lopez",
+      "currentCoverage": {
+        "name": "Khai cuộc Tây Ban Nha (Ruy Lopez)",
+        "nameEn": "Ruy Lopez (Spanish Game)",
+        "mainLine": "1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Na5 10.Bc2 c5 11.d4 Qc7 12.Nbd2 cxd4 13.cxd4 Nc6",
+        "variationCount": 4,
+        "variationNames": [
+          "Phòng thủ Berlin ('Bức tường Berlin')",
+          "Biến Đổi quân (Exchange)",
+          "Tấn công Marshall",
+          "Biến Mở (Open)"
+        ],
+        "trapCount": 2,
+        "trapNames": [
+          "Bẫy Con thuyền Noah (Noah's Ark)",
+          "Bẫy Mortimer"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "traps[1].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 190
+          },
+          "kind": "missing-defensive-caution",
+          "severity": "low",
+          "originalText": "Đen thắng quân.",
+          "suggestedText": "Trong nhánh 6.Ba4, Đen thắng quân bằng đòn chĩa đôi. Nếu Trắng chọn 6.Nc4, Đen phải tránh 6...cxb5? vì 7.Nd6#; điều này không có nghĩa 5.Nxe5 là nước tốt.",
+          "rationale": "The shown 6.Ba4 line is legal. A useful warning for Black is the countertrap after 6.Nc4. This audit does not claim that 6.Nc4 equalizes or refutes the Mortimer trap.",
+          "evidenceBasis": "Local legal-move/position verification; tactical evaluation is not implied.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L1068"
+          ],
+          "verification": {
+            "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Ne7 Nxe5 c6 Nc4 cxb5 Nd6#",
+            "legal": true,
+            "finalFen": "r1bqkb1r/pp1pnppp/3N1n2/1p6/4P3/3P4/PPP2PPP/RNBQK2R b KQkq - 1 7",
+            "status": {
+              "over": true,
+              "result": "1-0",
+              "reason": "checkmate"
+            }
+          },
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Phản công Schliemann–Jaenisch (3...f5)",
+          "moves": "1.e4 e5 2.Nf3 Nc6 3.Bb5 f5 4.Nc3 fxe4 5.Nxe4 d5 6.Nxe5 dxe4 7.Nxc6 Qg5",
+          "whyUseful": "Bổ sung phản công sớm bằng tốt f, trước khi ván cờ vào các cấu trúc Morphy, Berlin hoặc Marshall đã có.",
+          "whitePlan": "Đối phó đòn trung tâm bằng phát triển và tính toán cụ thể; kiểm tra các đe dọa lên g2, e4 và Vua trước khi ăn thêm quân.",
+          "blackPlan": "Dùng ...f5 và ...d5 tranh thế chủ động; Hậu g5 tạo đe dọa để bù cho việc phát triển chưa hoàn tất.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L1044"
+          ],
+          "sourceRecord": {
+            "name": "Ruy Lopez: Schliemann Defense, Classical Variation",
+            "eco": "C63",
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Bb5 f5 4. Nc3 fxe4 5. Nxe4 d5 6. Nxe5 dxe4 7. Nxc6 Qg5"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 14,
+            "finalFen": "r1b1kbnr/ppp3pp/2N5/1B4q1/4p3/8/PPPP1PPP/R1BQK2R w KQkq - 1 8"
+          },
+          "implementation": {
+            "studyId": "ruy-lopez-schliemann",
+            "file": "src/data/openingExpansions/ruy-lopez-schliemann.ts",
+            "route": "#/khai-cuoc/ruy-lopez?bien=ruy-lopez-schliemann",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "scotch",
+      "currentCoverage": {
+        "name": "Khai cuộc Scotland (Scotch)",
+        "nameEn": "Scotch Game",
+        "mainLine": "1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 g6 10.g3 Bg7 11.Bb2 O-O 12.Bg2",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Cổ điển 4...Bc5",
+          "Gambit Scotland",
+          "Gambit Göring"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "moveNotes[16]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 221
+          },
+          "kind": "position-description",
+          "severity": "medium",
+          "originalText": "Bảo vệ c4, giải ghim.",
+          "suggestedText": "Bảo vệ tốt c4 bằng tốt b3; đường chéo a6–e2 vẫn ghim tốt c4 vào Hậu.",
+          "rationale": "9.b3 does not move the c4-pawn, queen e2 or bishop a6, nor block a6–b5–c4–d3–e2. It reinforces c4 but does not remove the relative pin.",
+          "evidenceBasis": "Local legal-move/position verification; tactical evaluation is not implied.",
+          "sourceUrls": [],
+          "verification": {
+            "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3 Nb6 c5 Bxe2",
+            "legal": true,
+            "finalFen": "r3kb1r/p1ppqppp/1np5/2P1P3/8/1P6/P3bPPP/RNB1KB1R w KQkq - 0 11",
+            "status": {
+              "over": false,
+              "check": false
+            }
+          },
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "ideasBlack[1]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 239
+          },
+          "kind": "terminology",
+          "severity": "low",
+          "originalText": "Dùng cột b mở và cặp Tượng sau khi bị đổi Mã.",
+          "suggestedText": "Dùng cột b nửa mở và cặp Tượng sau khi bị đổi Mã.",
+          "rationale": "After ...bxc6 Black has no b-pawn but White still has b2; the b-file is half-open for Black.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Scotland Bốn Mã",
+          "moves": "1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 O-O 9.O-O",
+          "whyUseful": "Bổ sung cách đưa Mã b1 ra c3 trước khi đổi trung tâm; đây là nhánh Scotland Bốn Mã, khác Mieses, 4...Bc5 và hai gambit hiện có.",
+          "whitePlan": "Hoàn tất phát triển, nhập thành và dùng các cột trung tâm; kiểm tra áp lực ghim lên Mã c3 trước mỗi lần đổi tốt.",
+          "blackPlan": "Phản công bằng ...d5 và nhập thành; dùng hoạt động quân và cột b nửa mở thay cho việc chỉ phòng thủ tốt chồng.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L794"
+          ],
+          "sourceRecord": {
+            "name": "Four Knights Game: Scotch Variation Accepted, Main Line",
+            "eco": "C47",
+            "moves": "1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 exd4 5. Nxd4 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 O-O 9. O-O"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 17,
+            "finalFen": "r1bq1rk1/p1p2ppp/2p2n2/3P4/1b6/2NB4/PPP2PPP/R1BQ1RK1 b - - 2 9"
+          },
+          "implementation": {
+            "studyId": "scotch-four-knights",
+            "file": "src/data/openingExpansions/scotch-four-knights.ts",
+            "route": "#/khai-cuoc/scotch?bien=scotch-four-knights",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "kings-gambit",
+      "currentCoverage": {
+        "name": "Gambit Vua",
+        "nameEn": "King's Gambit",
+        "mainLine": "1.e4 e5 2.f4 exf4 3.Nf3 g5 4.h4 g4 5.Ne5 Nf6 6.Bc4 d5 7.exd5 Bd6 8.d4 Nh5",
+        "variationCount": 3,
+        "variationNames": [
+          "Phòng thủ Fischer",
+          "Phản gambit Falkbeer",
+          "Gambit Vua bị từ chối – biến Cổ điển"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy ăn tốt e5 vội vàng"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "variations[0].comment",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 324
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Mã trắng phải lui về g1",
+          "suggestedText": "trong nhánh này, Trắng chọn lui Mã về g1",
+          "rationale": "6.Ng1 is the displayed theoretical choice. The rules do not force this unique knight move; avoid presenting the variation as a forced sequence.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv"
+          ],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Gambit Tượng (3.Bc4), phòng thủ Cổ điển",
+          "moves": "1.e4 e5 2.f4 exf4 3.Bc4 Qh4+ 4.Kf1 Ne7 5.Nc3 g5 6.d4 Bg7",
+          "whyUseful": "Bổ sung họ 3.Bc4: Trắng phát triển Tượng trước Mã và phải tính đến việc mất quyền nhập thành.",
+          "whitePlan": "Giữ trung tâm d4–e4, phát triển các quân còn lại và cân nhắc Nf3 đuổi Hậu; bảo vệ Vua f1 trước khi mở thêm đường.",
+          "blackPlan": "Giữ tốt f4 khi có thể, phát triển bằng ...Ne7 và ...Bg7; chọn thời điểm đánh vào trung tâm và tránh để Hậu bị đuổi liên tục.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L434",
+            "https://www.chess.com/openings/Kings-Gambit"
+          ],
+          "sourceRecord": {
+            "name": "King's Gambit Accepted: Bishop's Gambit, Classical Defense",
+            "eco": "C33",
+            "moves": "1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 Ne7 5. Nc3 g5 6. d4 Bg7"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 12,
+            "finalFen": "rnb1k2r/ppppnpbp/8/6p1/2BPPp1q/2N5/PPP3PP/R1BQ1KNR w kq - 1 7"
+          },
+          "implementation": {
+            "studyId": "kings-gambit-bishop",
+            "file": "src/data/openingExpansions/kings-gambit-bishop.ts",
+            "route": "#/khai-cuoc/kings-gambit?bien=kings-gambit-bishop",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "philidor",
+      "currentCoverage": {
+        "name": "Phòng thủ Philidor",
+        "nameEn": "Philidor Defense",
+        "mainLine": "1.e4 e5 2.Nf3 d6 3.d4 Nf6 4.Nc3 Nbd7 5.Bc4 Be7 6.O-O O-O 7.Re1 c6 8.a4",
+        "variationCount": 2,
+        "variationNames": [
+          "Biến nhường trung tâm 3...exd4",
+          "Khai cuộc của 'Ván cờ Opera' (Morphy, 1858)"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy Légal (chiếu hết Légal)"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "moveNotes[5]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 364
+          },
+          "kind": "missing-relevant-response",
+          "severity": "medium",
+          "originalText": "Phát triển Mã và phản công e4 — trình tự hiện đại, tránh những biến bất lợi.",
+          "suggestedText": "Phát triển Mã và phản công e4. Sau 4.Nc3, Đen có thể vào bố trí Hanham; Trắng còn có lựa chọn trực tiếp 4.dxe5.",
+          "rationale": "3...Nf6 does not force 4.Nc3 or avoid every challenging line. Chess.com explicitly discusses 4.dxe5. This is not a claim that 3...Nf6 is refuted.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://www.chess.com/openings/Philidor-Defense",
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L631"
+          ],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Nimzowitsch: 4.dxe5 và 5.Qd5 (Rellstab)",
+          "moves": "1.e4 e5 2.Nf3 d6 3.d4 Nf6 4.dxe5 Nxe4 5.Qd5",
+          "whyUseful": "Bổ sung đáp án trực tiếp với trình tự 3...Nf6; Trắng không bắt buộc đi 4.Nc3 để vào Hanham.",
+          "whitePlan": "Dùng Qd5 gây sức ép lên Mã e4 và f7, sau đó tiếp tục phát triển; tránh dành quá nhiều nhịp cho Hậu.",
+          "blackPlan": "Xử lý áp lực lên Mã e4 và điểm f7, tìm cách đổi bớt quân hoặc lấy lại tốt e5; không mặc định sẽ đạt bố trí Hanham.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L631",
+            "https://www.chess.com/openings/Philidor-Defense"
+          ],
+          "sourceRecord": {
+            "name": "Philidor Defense: Nimzowitsch Variation, Rellstab Variation",
+            "eco": "C41",
+            "moves": "1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. dxe5 Nxe4 5. Qd5"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 9,
+            "finalFen": "rnbqkb1r/ppp2ppp/3p4/3QP3/4n3/5N2/PPP2PPP/RNB1KB1R b KQkq - 1 5"
+          },
+          "implementation": {
+            "studyId": "philidor-rellstab",
+            "file": "src/data/openingExpansions/philidor-rellstab.ts",
+            "route": "#/khai-cuoc/philidor?bien=philidor-rellstab",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "sicilian",
+      "currentCoverage": {
+        "name": "Phòng thủ Sicilia (biến Najdorf)",
+        "nameEn": "Sicilian Defense – Najdorf",
+        "mainLine": "1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4 b5 12.g5 b4",
+        "variationCount": 4,
+        "variationNames": [
+          "Biến Rồng – Tấn công Nam Tư",
+          "Najdorf với 6.Bg5",
+          "Biến Sveshnikov",
+          "Biến Alapin 2.c3"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy Siberia (Gambit Smith-Morra)"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "traps[0].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 506
+          },
+          "kind": "tactical-mechanism",
+          "severity": "high",
+          "originalText": "Đen dọa ...Qh2# (Hậu c7 nhắm h2, Mã g4 hỗ trợ).",
+          "suggestedText": "Hậu c7 và Mã g4 tạo mô típ chiếu hết ở h2, nhưng Mã f3 hiện vẫn bảo vệ ô này. Đòn ...Nd4 nhằm đánh lạc hướng Mã f3 hoặc ăn Hậu e2.",
+          "rationale": "The immediate queen capture on h2 is met by Nxh2 while Nf3 stays in place. The deflection, not merely the queen-knight battery, makes the mating pattern work. GM Serper explicitly states this mechanism.",
+          "evidenceBasis": "Local legal-move/position verification; tactical evaluation is not implied.",
+          "sourceUrls": [
+            "https://www.chess.com/article/view/tactical-patterns-everyone-should-know-the-siberian-trap"
+          ],
+          "verification": {
+            "moves": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 a3 Qxh2+ Nxh2",
+            "legal": true,
+            "finalFen": "r1b1kb1r/pp1p1ppp/2n1p3/8/2B1P1n1/P1N5/1P2QPPN/R1B2RK1 b kq - 0 10",
+            "status": {
+              "over": false,
+              "check": false
+            }
+          },
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "moveNotes[23] and typicalPlans[0]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 453
+          },
+          "kind": "over-absolute-wording",
+          "severity": "medium",
+          "originalText": "Bên nào tấn công nhanh hơn sẽ thắng!",
+          "suggestedText": "Tốc độ rất quan trọng, nhưng mỗi bên vẫn phải kiểm tra an toàn Vua và các đòn phản công bắt buộc.",
+          "rationale": "An opposite-side attack is not decided solely by who advances pawns faster. Keep urgency without promising a result.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Moscow với 5.c4 (Sokolsky)",
+          "moves": "1.e4 c5 2.Nf3 d6 3.Bb5+ Bd7 4.Bxd7+ Qxd7 5.c4",
+          "whyUseful": "Bổ sung một lựa chọn trước ...a6 của Najdorf: đổi Tượng rồi kiểm soát d5 bằng tốt c4–e4.",
+          "whitePlan": "Phát triển Nc3 và nhập thành, giữ d5 dưới sự kiểm soát; chỉ đẩy d4 khi cấu trúc và nhịp phát triển cho phép.",
+          "blackPlan": "Phát triển các quân còn lại, tìm ...d5 hoặc ...b5 đúng lúc để thách thức sự khống chế của Trắng; tránh tự tạo điểm yếu không cần thiết.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/b.tsv#L640"
+          ],
+          "sourceRecord": {
+            "name": "Sicilian Defense: Moscow Variation, Sokolsky Variation",
+            "eco": "B52",
+            "moves": "1. e4 c5 2. Nf3 d6 3. Bb5+ Bd7 4. Bxd7+ Qxd7 5. c4"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 9,
+            "finalFen": "rn2kbnr/pp1qpppp/3p4/2p5/2P1P3/5N2/PP1P1PPP/RNBQK2R b KQkq - 0 5"
+          },
+          "implementation": {
+            "studyId": "sicilian-moscow",
+            "file": "src/data/openingExpansions/sicilian-moscow.ts",
+            "route": "#/khai-cuoc/sicilian?bien=sicilian-moscow",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "french",
+      "currentCoverage": {
+        "name": "Phòng thủ Pháp",
+        "nameEn": "French Defense",
+        "mainLine": "1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 5.f4 c5 6.Nf3 Nc6 7.Be3 cxd4 8.Nxd4 Bc5 9.Qd2 O-O 10.O-O-O a6 11.h4",
+        "variationCount": 4,
+        "variationNames": [
+          "Winawer – biến 'Tốt độc'",
+          "Biến Tiến (Advance)",
+          "Biến Tarrasch",
+          "Biến Đổi quân (Exchange)"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy mất Hậu trong biến Tiến"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "ideasBlack[0]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 552
+          },
+          "kind": "pawn-chain-terminology",
+          "severity": "medium",
+          "originalText": "Tấn công gốc chuỗi tốt bằng ...c5 (vào d4) và ...f6 (vào e5).",
+          "suggestedText": "Tấn công gốc chuỗi tốt d4 bằng ...c5, hoặc phá đầu chuỗi e5 bằng ...f6.",
+          "rationale": "In the white d4–e5 chain, d4 is the base and e5 is the head. Apply this distinction consistently in the summary and the note to ...Nfd7.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Rubinstein – hệ thống Fort Knox",
+          "moves": "1.e4 e6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bd7 5.Nf3 Bc6",
+          "whyUseful": "Bổ sung phương án đổi e4 sớm và giải phóng Tượng c8 qua d7–c6, thay cho chuỗi tốt đóng của các nhánh hiện có.",
+          "whitePlan": "Giữ không gian với d4, phát triển nhanh và khai thác các nhịp di chuyển của Tượng đen; cân nhắc đổi quân theo cấu trúc còn lại.",
+          "blackPlan": "Đưa Tượng ra c6, tranh trung tâm bằng quân và chuẩn bị ...Nd7, ...Ngf6; tìm ...c5 để giảm áp lực lên thế trận chật.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/c.tsv#L104"
+          ],
+          "sourceRecord": {
+            "name": "French Defense: Rubinstein Variation, Fort Knox Variation",
+            "eco": "C10",
+            "moves": "1. e4 e6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bd7 5. Nf3 Bc6"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 10,
+            "finalFen": "rn1qkbnr/ppp2ppp/2b1p3/8/3PN3/5N2/PPP2PPP/R1BQKB1R w KQkq - 3 6"
+          },
+          "implementation": {
+            "studyId": "french-fort-knox",
+            "file": "src/data/openingExpansions/french-fort-knox.ts",
+            "route": "#/khai-cuoc/french?bien=french-fort-knox",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "caro-kann",
+      "currentCoverage": {
+        "name": "Phòng thủ Caro-Kann",
+        "nameEn": "Caro-Kann Defense",
+        "mainLine": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O Be7",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Tiến (Advance)",
+          "Tấn công Panov–Botvinnik",
+          "Biến Đổi quân (Exchange)"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Chiếu hết ngạt thở 6.Nd6#"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "typicalPlans[3]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 652
+          },
+          "kind": "position-description",
+          "severity": "medium",
+          "originalText": "Kế hoạch dài hạn của Đen: đổi quân và khai thác đa số tốt cánh Hậu.",
+          "suggestedText": "Đen có thể tìm tàn cuộc thuận lợi nhờ cấu trúc tốt chắc và hoạt động quân; cần đánh giá cấu trúc cụ thể sau mỗi lần đổi tốt.",
+          "rationale": "In the displayed Classical line both sides still have a-, b- and c-pawns: three queenside pawns each. No generic Black queenside majority exists.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "moveNotes[23]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 632
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Đen vững chắc và không có điểm yếu.",
+          "suggestedText": "Đen có cấu trúc tốt vững chắc nhưng vẫn phải hoàn tất nhập thành và đối phó ưu thế không gian của Trắng.",
+          "rationale": "A solid structure is not a guarantee that the position has no weaknesses or defensive responsibilities.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Tartakower với 4...Nf6 và ...exf6",
+          "moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Nxf6+ exf6 6.c3 Bd6 7.Bd3 O-O 8.Qc2 h6",
+          "whyUseful": "Bổ sung phương án Đen phát triển Mã ngay và chấp nhận tốt chồng f; cấu trúc khác rõ với ...Bf5 hiện tại.",
+          "whitePlan": "Phát triển, chọn cánh nhập thành phù hợp và khai thác các ô trung tâm; không xem tốt chồng f là điểm yếu có thể thắng tự động.",
+          "blackPlan": "Dùng hoạt động Tượng, cột e nửa mở và ...c5 đúng lúc để bù cho cấu trúc tốt; chăm sóc các ô quanh Vua.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/b.tsv#L353",
+            "https://www.chess.com/openings/Caro-Kann-Defense"
+          ],
+          "sourceRecord": {
+            "name": "Caro-Kann Defense: Tartakower Variation, Perlis Line",
+            "eco": "B15",
+            "moves": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nf6 5. Nxf6+ exf6 6. c3 Bd6 7. Bd3 O-O 8. Qc2 h6"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 16,
+            "finalFen": "rnbq1rk1/pp3pp1/2pb1p1p/8/3P4/2PB4/PPQ2PPP/R1B1K1NR w KQ - 0 9"
+          },
+          "implementation": {
+            "studyId": "caro-kann-tartakower",
+            "file": "src/data/openingExpansions/caro-kann-tartakower.ts",
+            "route": "#/khai-cuoc/caro-kann?bien=caro-kann-tartakower",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "scandinavian",
+      "currentCoverage": {
+        "name": "Phòng thủ Scandinavia",
+        "nameEn": "Scandinavian Defense",
+        "mainLine": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 c6 6.Bc4 Bf5 7.Bd2 e6 8.Qe2 Bb4 9.O-O-O Nbd7",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Hậu d6 hiện đại",
+          "Biến 2...Nf6",
+          "Gambit Iceland"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "moveNotes[17]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 711
+          },
+          "kind": "position-description",
+          "severity": "low",
+          "originalText": "Đen hoàn thành phát triển: thế trận vững chắc kiểu Caro-Kann, Trắng có ưu thế không gian nhỏ.",
+          "suggestedText": "Đen đã phát triển các quân nhẹ, nhưng còn phải đưa Vua vào an toàn. Cấu trúc giống Caro-Kann; Trắng có thêm không gian trung tâm.",
+          "rationale": "After 9...Nbd7 Black has developed all minor pieces but the king remains on e8 and the rooks are not connected.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "variations[0].comment",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 738
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Hậu lui về d6 — vị trí trung tâm, an toàn, khó bị tấn công. Phổ biến ở đỉnh cao những năm gần đây.",
+          "suggestedText": "Hậu lui về d6 để giữ thế trận linh hoạt. Đen cần tính trước các nước phát triển đuổi Hậu như Bf4 hoặc Nb5.",
+          "rationale": "The queen on d6 can be attacked by ordinary development. The unbounded recent-elite-popularity claim lacks a dated dataset; omit it rather than assert a changing trend.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://www.chess.com/openings/Scandinavian-Defense"
+          ],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Hậu trở về d8 (Valencian)",
+          "moves": "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4 Nf6 5.Nf3 Bg4",
+          "whyUseful": "Bổ sung ô lui Hậu thứ ba ngoài a5 và d6, với bài học đánh đổi nhịp phát triển để tránh bị săn Hậu.",
+          "whitePlan": "Dùng d4 và phát triển nhanh để tận dụng thời gian; nhập thành trước khi bắt đầu tấn công.",
+          "blackPlan": "Phát triển Tượng trước ...e6 khi thích hợp, dựng cấu trúc ...c6–...e6 hoặc cân nhắc fianchetto; hoàn tất phát triển rồi phá trung tâm.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/b.tsv#L128",
+            "https://www.chess.com/openings/Scandinavian-Defense"
+          ],
+          "sourceRecord": {
+            "name": "Scandinavian Defense: Valencian Variation, Main Line",
+            "eco": "B01",
+            "moves": "1. e4 d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 Nf6 5. Nf3 Bg4"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 10,
+            "finalFen": "rn1qkb1r/ppp1pppp/5n2/8/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6"
+          },
+          "implementation": {
+            "studyId": "scandinavian-qd8",
+            "file": "src/data/openingExpansions/scandinavian-qd8.ts",
+            "route": "#/khai-cuoc/scandinavian?bien=scandinavian-qd8",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "pirc",
+      "currentCoverage": {
+        "name": "Phòng thủ Pirc",
+        "nameEn": "Pirc Defense",
+        "mainLine": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.f4 Bg7 5.Nf3 c5 6.dxc5 Qa5 7.Bd3 Qxc5 8.Qe2 O-O 9.Be3 Qa5 10.O-O",
+        "variationCount": 3,
+        "variationNames": [
+          "Hệ thống Cổ điển",
+          "Tấn công 150",
+          "Tấn công Áo với 6.Bb5+"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [],
+      "recommendedVariations": [
+        {
+          "name": "Hệ thống Sveshnikov với 4.g3",
+          "moves": "1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.g3 Bg7 5.Bg2 O-O 6.Nge2 e5 7.O-O",
+          "whyUseful": "Bổ sung cách fianchetto Tượng trắng và phát triển Mã e2, khác Tấn công Áo, Cổ điển và 150.",
+          "whitePlan": "Củng cố trung tâm bằng Tượng g2 và Mã e2, nhập thành; giữ lựa chọn d5 hoặc các đòn tốt cánh Vua tùy cách Đen phản công.",
+          "blackPlan": "Dùng ...e5 hoặc ...c5 thách thức d4, phối hợp Tượng g7 và các Mã; chọn cấu trúc trung tâm trước khi mở rộng ở cánh.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/b.tsv#L248",
+            "https://www.chess.com/openings/Pirc-Defense"
+          ],
+          "sourceRecord": {
+            "name": "Pirc Defense: Sveshnikov System",
+            "eco": "B07",
+            "moves": "1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. g3"
+          },
+          "sourceScope": "The source confirms the defining opening position. Later moves are an illustrative legal continuation assembled for this audit, not a claim of best play.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 13,
+            "finalFen": "rnbq1rk1/ppp2pbp/3p1np1/4p3/3PP3/2N3P1/PPP1NPBP/R1BQ1RK1 b - - 1 7"
+          },
+          "implementation": {
+            "studyId": "pirc-sveshnikov",
+            "file": "src/data/openingExpansions/pirc-sveshnikov.ts",
+            "route": "#/khai-cuoc/pirc?bien=pirc-sveshnikov",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "london",
+      "currentCoverage": {
+        "name": "Hệ thống London",
+        "nameEn": "London System",
+        "mainLine": "1.d4 d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 5.c3 Nc6 6.Nbd2 Bd6 7.Bg3 O-O 8.Bd3 b6 9.Ne5 Bb7 10.f4",
+        "variationCount": 3,
+        "variationNames": [
+          "London chống thế fianchetto",
+          "Đen phản công với ...Qb6",
+          "Jobava London"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "summary",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 861
+          },
+          "kind": "over-absolute-wording",
+          "severity": "medium",
+          "originalText": "gần như bất kể Đen đi gì",
+          "suggestedText": "nhưng vẫn điều chỉnh thứ tự nước đi theo ...c5, ...Qb6, ...Bf5 hoặc bố trí fianchetto của Đen",
+          "rationale": "The currently included ...Qb6 branch itself demonstrates why the same automatic setup is unsafe. Present London as a flexible family rather than permission to ignore the opponent.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "typicalPlans[2]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 877
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Đen: ...Qb6 tấn công b2, buộc Trắng chơi Qb3 hoặc Qc2.",
+          "suggestedText": "Đen: ...Qb6 tấn công b2; Trắng thường cân nhắc Qb3 hoặc Qc2, tùy thế cờ có thể chọn cách bảo vệ hay phản công khác.",
+          "rationale": "Qb3 and Qc2 are examples, not an exhaustive forced choice.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "eco",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 834
+          },
+          "kind": "coverage-metadata",
+          "severity": "low",
+          "originalText": "D02 / A46",
+          "suggestedText": "D00–D02 / A46 / A48",
+          "rationale": "The accelerated London main line starts 2.Bf4 and is D00; the existing g6/Bg7 branch also belongs to the A48 London family.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L55",
+            "https://github.com/lichess-org/chess-openings/blob/master/a.tsv#L637"
+          ],
+          "status": "applied",
+          "resolution": "Đã mở rộng mã ECO để khớp các nhánh đang có."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "London trước ...c5 và ...Qa5+ (Pterodactyl)",
+          "moves": "1.d4 g6 2.Nf3 Bg7 3.Bf4 c5 4.c3 cxd4 5.cxd4 Qa5+",
+          "whyUseful": "Bổ sung cách Đen fianchetto rồi tấn công d4 và chiếu bằng Hậu, khác bố trí ...d6 yên tĩnh hiện có.",
+          "whitePlan": "Đáp lại nước chiếu bằng một nước phát triển thích hợp, bảo vệ d4 và chọn e3/Nc3/Nbd2 theo vị trí; tránh lắp hệ thống một cách máy móc.",
+          "blackPlan": "Dùng ...c5 và ...Qa5+ buộc Trắng giải quyết vấn đề cụ thể ở trung tâm; phát triển Mã và đưa Vua vào an toàn.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L97"
+          ],
+          "sourceRecord": {
+            "name": "Queen's Pawn Game: London System, Pterodactyl Variation",
+            "eco": "D02",
+            "moves": "1. d4 g6 2. Nf3 Bg7 3. Bf4 c5 4. c3 cxd4 5. cxd4 Qa5+"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 10,
+            "finalFen": "rnb1k1nr/pp1pppbp/6p1/q7/3P1B2/5N2/PP2PPPP/RN1QKB1R w KQkq - 1 6"
+          },
+          "implementation": {
+            "studyId": "london-pterodactyl",
+            "file": "src/data/openingExpansions/london-pterodactyl.ts",
+            "route": "#/khai-cuoc/london?bien=london-pterodactyl",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "queens-gambit-declined",
+      "currentCoverage": {
+        "name": "Gambit Hậu từ chối",
+        "nameEn": "Queen's Gambit Declined",
+        "mainLine": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5 10.Bxe7 Qxe7 11.O-O Nxc3 12.Rxc3 e5",
+        "variationCount": 3,
+        "variationNames": [
+          "Phòng thủ Tartakower",
+          "Biến Đổi quân (cấu trúc Carlsbad)",
+          "Phòng thủ Tarrasch"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy Con voi (Elephant Trap)"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "traps[0].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 983
+          },
+          "kind": "pin-terminology",
+          "severity": "medium",
+          "originalText": "Nhưng Mã f6 không bị ghim thật!",
+          "suggestedText": "Đây là ghim tương đối vào Hậu, nên Mã f6 vẫn được phép di chuyển; Đen có đòn ...Bb4+ để lấy lại Hậu.",
+          "rationale": "A queen pin is real but relative. The tactic exploits the ability to move a relatively pinned piece; calling it not a pin teaches the wrong distinction.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Phòng thủ Lasker (đổi quân bằng ...Ne4)",
+          "moves": "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 Ne4 8.Bxe7 Qxe7 9.Qc2 Nf6 10.Bd3 dxc4 11.Bxc4 c5 12.O-O Nc6 13.Rfd1 Bd7",
+          "whyUseful": "Bổ sung ý tưởng ...Ne4 chủ động đổi quân nhẹ, khác ...b6 của Tartakower và ...Nbd7 của Chính thống.",
+          "whitePlan": "Giữ sức ép trung tâm, hoàn tất phát triển và dùng các cột c/d; đánh giá các lần đổi quân theo thế hoạt động còn lại.",
+          "blackPlan": "Đổi bớt quân để giảm sự chật chội, sau đó dùng ...c5 giải phóng trung tâm và phát triển Tượng c8.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L516"
+          ],
+          "sourceRecord": {
+            "name": "Queen's Gambit Declined: Lasker Defense, Russian Variation",
+            "eco": "D56",
+            "moves": "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 8. Bxe7 Qxe7 9. Qc2 Nf6 10. Bd3 dxc4 11. Bxc4 c5 12. O-O Nc6 13. Rfd1 Bd7"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 26,
+            "finalFen": "r4rk1/pp1bqpp1/2n1pn1p/2p5/2BP4/2N1PN2/PPQ2PPP/R2R2K1 w - - 4 14"
+          },
+          "implementation": {
+            "studyId": "qgd-lasker",
+            "file": "src/data/openingExpansions/qgd-lasker.ts",
+            "route": "#/khai-cuoc/queens-gambit-declined?bien=qgd-lasker",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "queens-gambit-accepted",
+      "currentCoverage": {
+        "name": "Gambit Hậu được chấp nhận",
+        "nameEn": "Queen's Gambit Accepted",
+        "mainLine": "1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 e6 5.Bxc4 c5 6.O-O a6 7.a4 Nc6 8.Qe2 cxd4 9.Rd1 Be7 10.exd4 O-O 11.Nc3",
+        "variationCount": 2,
+        "variationNames": [
+          "Biến 7.dxc5 đổi Hậu",
+          "Biến Trung tâm 3.e4"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy giữ tốt bằng ...b5"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "traps[0].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1059
+          },
+          "kind": "over-absolute-wording",
+          "severity": "medium",
+          "originalText": "Cố giữ tốt c4 bằng ...b5 là sai lầm.",
+          "suggestedText": "Trong trình tự này, ...b5 và ...c6 để giữ tốt c4 khiến đường chéo h1–a8 bị khai thác.",
+          "rationale": "The trap is a concrete failure of the displayed move order, not proof that every ...b5 pawn-retention plan is bad. The same entry recommends ...a6–b5, and the official dataset includes the QGA Alekhine/Haberditz setup.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L254"
+          ],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "traps[0].explanation",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1059
+          },
+          "kind": "over-absolute-wording",
+          "severity": "low",
+          "originalText": "Bài học: trong Gambit Hậu, đừng cố giữ tốt thêm!",
+          "suggestedText": "Bài học: chỉ giữ tốt thêm khi đã kiểm tra phát triển quân, an toàn Vua và các đường chéo bị mở.",
+          "rationale": "The lesson should warn against overextension, not categorically prohibit retaining a gambit pawn.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "moveNotes[20]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1018
+          },
+          "kind": "position-description",
+          "severity": "low",
+          "originalText": "Hoàn thành phát triển. Thế cờ tốt cô lập kinh điển: Trắng tấn công (d5, Bg5, Ne5), Đen phong tỏa ô d5.",
+          "suggestedText": "Mã b1 phát triển, nhưng Tượng c1 vẫn cần ra trận. Với tốt d4 cô lập, Trắng tìm hoạt động quân và đột phá d5; Đen nhắm phong tỏa ô d5.",
+          "rationale": "After 11.Nc3 the white c1-bishop has not moved.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Biến Mannheim với 4.Qa4+",
+          "moves": "1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.Qa4+ c6 5.Qxc4 e6 6.Qc2",
+          "whyUseful": "Bổ sung cách lấy lại tốt bằng Hậu thay vì Bxc4, cho thấy cái giá về nhịp của việc ra Hậu sớm.",
+          "whitePlan": "Lấy lại c4 rồi đưa Hậu về vị trí ít bị tấn công; nhanh chóng phát triển quân nhẹ và nhập thành.",
+          "blackPlan": "Dùng ...c6 để chặn chiếu và củng cố d5, phát triển bình tĩnh; tìm ...c5 hoặc ...e5 khi có đủ hỗ trợ.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L258"
+          ],
+          "sourceRecord": {
+            "name": "Queen's Gambit Accepted: Mannheim Variation",
+            "eco": "D23",
+            "moves": "1. d4 d5 2. c4 dxc4 3. Nf3 Nf6 4. Qa4+ c6 5. Qxc4 e6 6. Qc2"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 11,
+            "finalFen": "rnbqkb1r/pp3ppp/2p1pn2/8/3P4/5N2/PPQ1PPPP/RNB1KB1R b KQkq - 1 6"
+          },
+          "implementation": {
+            "studyId": "qga-mannheim",
+            "file": "src/data/openingExpansions/qga-mannheim.ts",
+            "route": "#/khai-cuoc/queens-gambit-accepted?bien=qga-mannheim",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "slav",
+      "currentCoverage": {
+        "name": "Phòng thủ Slav",
+        "nameEn": "Slav Defense",
+        "mainLine": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O Nbd7 9.Qe2 Bg6 10.e4 O-O 11.Bd3 Bh5 12.e5 Nd5",
+        "variationCount": 4,
+        "variationNames": [
+          "Biến Đổi quân",
+          "Semi-Slav – biến Meran",
+          "Semi-Slav – biến Botvinnik",
+          "Biến Chebanenko 4...a6"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "eco",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1068
+          },
+          "kind": "coverage-metadata",
+          "severity": "low",
+          "originalText": "D10–D19",
+          "suggestedText": "D10–D19 / D43–D49",
+          "rationale": "The entry includes Semi-Slav Meran and Botvinnik branches; they fall outside D10–D19.",
+          "evidenceBasis": "Published primary source and/or direct position inspection, as explained in rationale.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv"
+          ],
+          "status": "applied",
+          "resolution": "Đã mở rộng mã ECO để khớp các nhánh đang có."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Biến Schlechter với 4...g6",
+          "moves": "1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 g6 5.cxd5 cxd5 6.Bf4 Bg7 7.e3 O-O",
+          "whyUseful": "Bổ sung phương án fianchetto Tượng f8 trong cấu trúc Slav, khác việc ra Tượng c8 f5 của chính tuyến.",
+          "whitePlan": "Phát triển hài hòa với Bf4 và e3, gây sức ép lên d5 và cột c; cân nhắc e4 khi đã chuẩn bị đủ.",
+          "blackPlan": "Giữ d5 vững chắc, đưa Tượng g7 và Vua vào vị trí an toàn; tìm cách phát triển Tượng c8 và phản công bằng ...e5 khi thích hợp.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L208",
+            "https://www.chess.com/openings/Slav-Defense-Modern-Schlechter-Variation"
+          ],
+          "sourceRecord": {
+            "name": "Slav Defense: Schlechter Variation",
+            "eco": "D15",
+            "moves": "1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 g6"
+          },
+          "sourceScope": "The source confirms the defining opening position. Later moves are an illustrative legal continuation assembled for this audit, not a claim of best play.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 14,
+            "finalFen": "rnbq1rk1/pp2ppbp/5np1/3p4/3P1B2/2N1PN2/PP3PPP/R2QKB1R w KQ - 1 8"
+          },
+          "implementation": {
+            "studyId": "slav-schlechter",
+            "file": "src/data/openingExpansions/slav-schlechter.ts",
+            "route": "#/khai-cuoc/slav?bien=slav-schlechter",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "kings-indian",
+      "currentCoverage": {
+        "name": "Phòng thủ Ấn Độ cổ (King's Indian)",
+        "nameEn": "King's Indian Defense",
+        "mainLine": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Sämisch",
+          "Tấn công Bốn tốt",
+          "Biến Fianchetto"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "moveNotes[23]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1181
+          },
+          "kind": "over-absolute-wording",
+          "severity": "medium",
+          "originalText": "Cuộc đua kinh điển: bên nào nhanh hơn sẽ thắng!",
+          "suggestedText": "Cuộc đua kinh điển ở hai cánh: tính đúng thời điểm mở đường tấn công và khả năng phòng thủ quan trọng hơn chỉ đẩy tốt nhanh.",
+          "rationale": "Speed matters, but central breaks, defensive resources and forced tactical sequences decide whether either attack succeeds.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        },
+        {
+          "field": "typicalPlans[3]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1201
+          },
+          "kind": "position-description",
+          "severity": "medium",
+          "originalText": "Tượng g7 'xấu' sau ...e5 thường được kích hoạt lại qua h6 hoặc sau ...f4.",
+          "suggestedText": "Tượng g7 có thể hoạt động qua h6 hoặc khi các lần đổi tốt mở đường chéo dài; riêng ...f4 chưa làm biến mất các tốt đang chặn đường.",
+          "rationale": "In the displayed closed center, Black still has an e5-pawn and White a d5-pawn after ...f4. That move does not by itself unblock the g7–a1 diagonal.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Biến Averbakh với Be2–Bg5",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Be2 O-O 6.Bg5 c5 7.d5 e6",
+          "whyUseful": "Bổ sung hệ thống đưa Tượng c1 ra g5 trước Nf3 và phản công kiểu Benoni bằng ...c5–...e6.",
+          "whitePlan": "Giữ không gian d5–e4, phát triển Mã g1 phù hợp với cấu trúc; phản ứng với ...exd5 và sức ép lên trung tâm.",
+          "blackPlan": "Tấn công trung tâm bằng ...c5 và ...e6; dùng hoạt động Tượng g7 và các cột mở thay vì mặc định đẩy ...f5 ngay.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/e.tsv#L306"
+          ],
+          "sourceRecord": {
+            "name": "King's Indian Defense: Averbakh Variation, Main Line",
+            "eco": "E75",
+            "moves": "1. d4 Nf6 2. c4 g6 3. Nc3 Bg7 4. e4 d6 5. Be2 O-O 6. Bg5 c5 7. d5 e6"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 14,
+            "finalFen": "rnbq1rk1/pp3pbp/3ppnp1/2pP2B1/2P1P3/2N5/PP2BPPP/R2QK1NR w KQ - 0 8"
+          },
+          "implementation": {
+            "studyId": "kings-indian-averbakh",
+            "file": "src/data/openingExpansions/kings-indian-averbakh.ts",
+            "route": "#/khai-cuoc/kings-indian?bien=kings-indian-averbakh",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "nimzo-indian",
+      "currentCoverage": {
+        "name": "Phòng thủ Nimzo-Ấn Độ",
+        "nameEn": "Nimzo-Indian Defense",
+        "mainLine": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O Nc6 8.a3 Bxc3 9.bxc3 dxc4 10.Bxc4 Qc7",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Cổ điển 4.Qc2",
+          "Biến Sämisch 4.a3",
+          "Biến Kasparov 4.Nf3"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [],
+      "recommendedVariations": [
+        {
+          "name": "Biến Leningrad với 4.Bg5",
+          "moves": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Bg5 h6 5.Bh4 c5 6.d5 d6",
+          "whyUseful": "Bổ sung cách ghim Mã f6 và giành không gian d5; tạo cấu trúc khác Rubinstein, Qc2, Sämisch và fianchetto hiện có.",
+          "whitePlan": "Giữ trung tâm rộng, phát triển quân còn lại và chuẩn bị e4 khi có đủ bảo vệ; theo dõi nguy cơ tốt chồng sau ...Bxc3+.",
+          "blackPlan": "Dùng ...c5, ...d6 và áp lực lên c3/c4 để kiềm chế trung tâm; cân nhắc ...exd5 hoặc ...e5 theo thế quân.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/e.tsv#L167"
+          ],
+          "sourceRecord": {
+            "name": "Nimzo-Indian Defense: Leningrad Variation, Benoni Defense",
+            "eco": "E31",
+            "moves": "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Bg5 h6 5. Bh4 c5 6. d5 d6"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 12,
+            "finalFen": "rnbqk2r/pp3pp1/3ppn1p/2pP4/1bP4B/2N5/PP2PPPP/R2QKBNR w KQkq - 0 7"
+          },
+          "implementation": {
+            "studyId": "nimzo-indian-leningrad",
+            "file": "src/data/openingExpansions/nimzo-indian-leningrad.ts",
+            "route": "#/khai-cuoc/nimzo-indian?bien=nimzo-indian-leningrad",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "grunfeld",
+      "currentCoverage": {
+        "name": "Phòng thủ Grünfeld",
+        "nameEn": "Grünfeld Defense",
+        "mainLine": "1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.cxd5 Nxd5 5.e4 Nxc3 6.bxc3 Bg7 7.Bc4 c5 8.Ne2 Nc6 9.Be3 O-O 10.O-O Bg4 11.f3 Na5 12.Bd3 cxd4 13.cxd4 Be6",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Đổi quân hiện đại (8.Rb1)",
+          "Hệ thống Nga (5.Qb3)",
+          "Biến 4.Bf4"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "typicalPlans[3]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1355
+          },
+          "kind": "over-absolute-wording",
+          "severity": "medium",
+          "originalText": "Tàn cuộc thường có lợi cho Đen nhờ các tốt thông ở cột a và b.",
+          "suggestedText": "Đa số tốt cánh Hậu có thể giúp Đen tạo tốt thông; cần so sánh với trung tâm và hoạt động quân của Trắng trước khi đổi vào tàn cuộc.",
+          "rationale": "The displayed Exchange line leaves Black a queenside majority, not two automatic passed pawns. White still has an a-pawn; an endgame result cannot be inferred from the opening name.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Neo-Grünfeld: fianchetto và đổi d5 muộn",
+          "moves": "1.d4 Nf6 2.c4 g6 3.Nf3 Bg7 4.g3 O-O 5.Bg2 d5 6.cxd5 Nxd5 7.O-O Nb6",
+          "whyUseful": "Bổ sung bố trí Tượng g2, tránh chuỗi e4–d4–c3 của biến Đổi quân; đúng với phạm vi D70–D99 đang dùng.",
+          "whitePlan": "Giữ d4, hoàn tất phát triển và dùng Tượng g2 gây sức ép đường chéo dài; cân nhắc e4 sau khi trung tâm được hỗ trợ.",
+          "blackPlan": "Dùng ...c5 thách thức d4 và phát triển quân nhẹ còn lại; không mong có cùng trung tâm mục tiêu như biến Đổi quân cổ điển.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/d.tsv#L574"
+          ],
+          "sourceRecord": {
+            "name": "Neo-Grünfeld Defense: Delayed Exchange Variation",
+            "eco": "D76",
+            "moves": "1. d4 Nf6 2. c4 g6 3. Nf3 Bg7 4. g3 O-O 5. Bg2 d5 6. cxd5 Nxd5 7. O-O Nb6"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 14,
+            "finalFen": "rnbq1rk1/ppp1ppbp/1n4p1/8/3P4/5NP1/PP2PPBP/RNBQ1RK1 w - - 2 8"
+          },
+          "implementation": {
+            "studyId": "neo-grunfeld",
+            "file": "src/data/openingExpansions/neo-grunfeld.ts",
+            "route": "#/khai-cuoc/grunfeld?bien=neo-grunfeld",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "dutch",
+      "currentCoverage": {
+        "name": "Phòng thủ Hà Lan",
+        "nameEn": "Dutch Defense",
+        "mainLine": "1.d4 f5 2.g3 Nf6 3.Bg2 g6 4.Nf3 Bg7 5.O-O O-O 6.c4 d6 7.Nc3 Qe8 8.d5 a5",
+        "variationCount": 3,
+        "variationNames": [
+          "Hệ thống Stonewall",
+          "Gambit Staunton",
+          "Hà Lan cổ điển"
+        ],
+        "trapCount": 1,
+        "trapNames": [
+          "Bẫy chiếu hết 8.Bg6#"
+        ],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [],
+      "recommendedVariations": [
+        {
+          "name": "Leningrad với Nh3 (Carlsbad)",
+          "moves": "1.d4 f5 2.g3 g6 3.Bg2 Bg7 4.Nh3",
+          "whyUseful": "Bổ sung lựa chọn Mã trắng h3 thay cho Nf3: thay đổi cách kiểm soát f4 và hỗ trợ trung tâm trước Leningrad.",
+          "whitePlan": "Cân nhắc Nf4 để gây áp lực lên d5/e6, phát triển phần cánh Hậu và chọn thời điểm nhập thành; tránh để Mã h3 thiếu ô hoạt động.",
+          "blackPlan": "Phát triển ...Nf6, nhập thành và chuẩn bị ...d6–...e5; theo dõi các ô trắng bị Mã f4 nhắm tới.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/a.tsv#L775"
+          ],
+          "sourceRecord": {
+            "name": "Dutch Defense: Leningrad Variation, Carlsbad Variation",
+            "eco": "A81",
+            "moves": "1. d4 f5 2. g3 g6 3. Bg2 Bg7 4. Nh3"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 7,
+            "finalFen": "rnbqk1nr/ppppp1bp/6p1/5p2/3P4/6PN/PPP1PPBP/RNBQK2R b KQkq - 3 4"
+          },
+          "implementation": {
+            "studyId": "dutch-carlsbad",
+            "file": "src/data/openingExpansions/dutch-carlsbad.ts",
+            "route": "#/khai-cuoc/dutch?bien=dutch-carlsbad",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "openingId": "english",
+      "currentCoverage": {
+        "name": "Khai cuộc Anh (English)",
+        "nameEn": "English Opening",
+        "mainLine": "1.c4 e5 2.Nc3 Nf6 3.Nf3 Nc6 4.g3 d5 5.cxd5 Nxd5 6.Bg2 Nb6 7.O-O Be7 8.d3 O-O 9.a3 Be6 10.b4",
+        "variationCount": 3,
+        "variationNames": [
+          "Biến Đối xứng",
+          "Hệ thống Botvinnik",
+          "Biến Mikėnas–Carls"
+        ],
+        "trapCount": 0,
+        "trapNames": [],
+        "rulesValidation": "passed",
+        "exactDuplicateLines": []
+      },
+      "findings": [
+        {
+          "field": "moveNotes[10]",
+          "location": {
+            "file": "src/data/openings.ts",
+            "lineAtAudit": 1478
+          },
+          "kind": "position-description",
+          "severity": "medium",
+          "originalText": "Tượng tấn công Mã d5 trên đường chéo dài.",
+          "suggestedText": "Tượng lên g2, chuẩn bị gây áp lực trên đường chéo dài khi Mã f3 rời đi; hiện Mã này còn chắn đường tới d5.",
+          "rationale": "At 6.Bg2 White has a knight on f3, so the bishop cannot yet attack d5 through g2–f3–e4–d5.",
+          "evidenceBasis": "Direct inspection of the displayed legal position or a qualification of an over-absolute teaching claim.",
+          "sourceUrls": [],
+          "status": "applied",
+          "resolution": "Đã sửa trong src/data/openings.ts sau khi đối chiếu vị trí và rà soát lời giải thích; câu cuối có thể được biên tập gọn hơn đề xuất."
+        }
+      ],
+      "recommendedVariations": [
+        {
+          "name": "Cấu trúc Con nhím (Hedgehog)",
+          "moves": "1.c4 e6 2.Nf3 c5 3.Nc3 Nf6 4.g3 b6 5.Bg2 Bb7 6.O-O Be7 7.d4 cxd4 8.Qxd4 d6 9.Rd1 a6 10.b3 Nbd7",
+          "whyUseful": "Bổ sung thế trận ...a6–...b6–...d6–...e6, khác Đối xứng fianchetto cánh Vua và các nhánh ...e5 hiện có.",
+          "whitePlan": "Dùng không gian và các cột c/d để gây sức ép, bố trí quân trước khi đẩy tốt; luôn kiểm tra đòn phá ...b5 và ...d5.",
+          "blackPlan": "Giữ đội hình gọn, phối hợp Tượng b7 và các Xe; chỉ phá bằng ...b5 hoặc ...d5 khi các quân đã hỗ trợ đủ.",
+          "sourceUrls": [
+            "https://github.com/lichess-org/chess-openings/blob/master/a.tsv#L458"
+          ],
+          "sourceRecord": {
+            "name": "English Opening: Symmetrical, Hedgehog, Flexible Formation",
+            "eco": "A30",
+            "moves": "1. c4 e6 2. Nf3 c5 3. Nc3 Nf6 4. g3 b6 5. Bg2 Bb7 6. O-O Be7 7. d4 cxd4 8. Qxd4 d6 9. Rd1 a6 10. b3 Nbd7"
+          },
+          "sourceScope": "The complete move sequence is present in the official Lichess opening-name dataset.",
+          "planEvidence": "Editorial strategic synthesis of the cited setup and its legal final position; not engine-verified theory.",
+          "status": "implemented",
+          "verification": {
+            "legal": true,
+            "canonicalSan": true,
+            "plies": 20,
+            "finalFen": "r2qk2r/1b1nbppp/pp1ppn2/8/2PQ4/1PN2NP1/P3PPBP/R1BR2K1 w kq - 1 11"
+          },
+          "implementation": {
+            "studyId": "english-hedgehog",
+            "file": "src/data/openingExpansions/english-hedgehog.ts",
+            "route": "#/khai-cuoc/english?bien=english-hedgehog",
+            "annotatedBranches": 2,
+            "exercises": 2,
+            "trainingSides": [
+              "white",
+              "black"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

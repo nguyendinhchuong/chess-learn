@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+import { expectNoHorizontalOverflow, trackErrors } from './helpers';
+
+test('decision exercises: feedback, retry, reveal, navigation and persisted progress', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/#/hoc/nc-tinh-toan-chon-loc');
+  const practice = page.getByRole('region', { name: 'Bài tập quyết định thực chiến' });
+  await practice.scrollIntoViewIfNeeded();
+  await expect(practice.getByRole('heading', { name: 'Ăn lại ngay hay đổi thứ tự?' })).toBeVisible();
+  await expect(practice.locator('[role="status"]')).toHaveCount(0);
+  await expect(practice.getByTitle('Tiến (→)')).toHaveCount(0);
+  const otherCounter = await page.locator('.study .step-counter').allTextContents();
+  await practice.getByRole('button', { name: /axb3/ }).focus();
+  await page.keyboard.press('ArrowRight');
+  expect(await page.locator('.study .step-counter').allTextContents()).toEqual(otherCounter);
+  await practice.getByRole('button', { name: /axb3/ }).click();
+  await expect(practice.getByRole('status')).toContainText('Chưa đáp ứng mục tiêu');
+  await expect(practice.getByRole('status')).toContainText('không phải nước thua');
+  await practice.getByTitle('Tiến (→)').click();
+  await expect(practice.locator('.decision-turn')).toHaveText('Đen đi · Tính và so sánh');
+  await practice.getByTitle('Đến cuối').click();
+  await expect(practice.locator('.step-counter')).toHaveText('Nước 4/4');
+  await practice.getByRole('button', { name: 'Làm lại' }).click();
+  await expect(practice.getByRole('status')).toHaveCount(0);
+  await practice.getByRole('button', { name: /Nc4/ }).click();
+  await expect(practice.getByRole('status')).toContainText('Đạt mục tiêu');
+  await expect(practice.getByText('Đã tự chọn đúng: 1/3')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('decision-practice.png'), fullPage: false });
+  await practice.getByRole('button', { name: 'Bài 2' }).click();
+  await expect(practice.getByRole('status')).toHaveCount(0);
+  await expect(practice.getByTitle('Tiến (→)')).toHaveCount(0);
+  await practice.getByRole('button', { name: 'Xem lời giải' }).click();
+  await expect(practice.getByRole('status')).toContainText('Đang xem lời giải');
+  await expect(practice.getByText('Đã tự chọn đúng: 1/3')).toBeVisible();
+  await page.reload();
+  await expect(practice.getByText('Đã tự chọn đúng: 1/3')).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});
+
+test('two sound answers are accepted, rook practice works, lesson switch resets', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto('/#/hoc/nc-tinh-toan-chon-loc');
+  let practice = page.getByRole('region', { name: 'Bài tập quyết định thực chiến' });
+  await practice.getByRole('button', { name: 'Bài 3' }).click();
+  await practice.getByRole('button', { name: /Bxf6/ }).click();
+  await expect(practice.getByRole('status')).toContainText('Đạt mục tiêu');
+  await page.goto('/#/hoc/nc-tan-cuoc-xe');
+  practice = page.getByRole('region', { name: 'Bài tập quyết định thực chiến' });
+  await expect(practice.getByRole('heading', { name: 'Vančura: giữ hàng ngang hay chiếu ngay?' })).toBeVisible();
+  await expect(practice.getByRole('status')).toHaveCount(0);
+  await practice.getByRole('button', { name: /Rg6/ }).click();
+  await expect(practice.getByRole('status')).toContainText('Đạt mục tiêu');
+  await expectNoHorizontalOverflow(page);
+  expect(errors).toEqual([]);
+});

@@ -6,11 +6,11 @@ export const LESSONS: Lesson[] = [
     id: 'ct-chia-doi',
     category: 'chien-thuat',
     title: 'Chĩa đôi: một nước, hai mục tiêu',
-    subtitle: 'Đòn chiến thuật phổ biến nhất trong mọi ván cờ',
+    subtitle: 'Một quân cùng lúc tạo nhiều đe dọa',
     level: 2,
     icon: '🍴',
     minutes: 15,
-    intro: `**Chĩa đôi** (fork) là khi một quân tấn công **hai hay nhiều quân** của đối phương cùng lúc. Đối thủ chỉ được đi một nước nên thường chỉ cứu được một quân. Các thống kê cho thấy chĩa đôi là đòn chiến thuật xuất hiện nhiều nhất ở mọi trình độ – từ người mới học đến Đại kiện tướng.`,
+    intro: `**Chĩa đôi** (fork) là khi một quân tấn công **hai hay nhiều quân** của đối phương cùng lúc. Đối thủ thường khó cứu cả hai mục tiêu trong một nước, nhưng vẫn có thể ăn quân chĩa, phản chiếu hoặc tạo đe dọa mạnh hơn. Đây là một mẫu chiến thuật cơ bản cần nhận ra nhanh.`,
     sections: [
       {
         heading: 'Chĩa đôi là gì?',
@@ -60,7 +60,7 @@ Khi Mã chiếu và đồng thời tấn công Hậu lẫn Xe, các kiện tư�
       },
       {
         heading: 'Tốt chĩa đôi – vũ khí rẻ tiền nhất',
-        body: `Tốt có giá trị thấp nhất nên khi nó chĩa vào hai quân nhẹ (hoặc nặng hơn), đối thủ chắc chắn mất quân.
+        body: `Tốt có giá trị thấp nhất nên chĩa vào hai quân nhẹ (hoặc nặng hơn) có thể giúp em thắng vật chất. Trước khi kết luận, hãy kiểm tra đối thủ có thể ăn Tốt, phản chiếu hoặc dùng một nước để cứu cả hai mục tiêu không.
 
 Một mẫu kinh điển trong khai cuộc là **“đòn chĩa đôi giả thí”**: Đen ăn Tốt e4 bằng Mã, chấp nhận mất Mã một nhịp, rồi lấy lại quân bằng nước Tốt d5 chĩa vào Tượng c4 và Mã e4.`,
         diagram: {
@@ -218,7 +218,7 @@ Dưới đây, Hậu đen và Vua đen đứng trên cùng cột e. Trắng ch�
       },
       {
         heading: 'Tấn công quân bị ghim',
-        body: `Nguyên tắc vàng: **“Hãy tấn công quân bị ghim!”** Quân bị ghim không chạy được, nên chỉ cần tấn công nó bằng một quân rẻ hơn (thường là Tốt), hoặc tấn công nó nhiều lần hơn số lần nó được bảo vệ.
+        body: `Nguyên tắc vàng: **“Hãy tấn công quân bị ghim!”** Tăng sức ép bằng quân rẻ hơn hoặc thêm quân tấn công có thể khai thác đòn ghim. Tuy nhiên, hãy kiểm tra đối phương có thể phá ghim, đổi quân ghim hoặc phản công không; với ghim tương đối, quân bị ghim còn có thể rời đi với đe dọa mạnh hơn.
 
 Ở ví dụ dưới, Mã e6 bị Xe e1 ghim tuyệt đối vào Vua e8. Tốt d4 tiến lên d5 tấn công Mã – và Mã không thể trốn.`,
         diagram: {
@@ -249,7 +249,7 @@ Phòng bệnh hơn chữa bệnh: hạn chế để Vua và Hậu đứng trên 
       },
     ],
     keyTakeaways: [
-      'Ghim tuyệt đối (sau lưng là Vua): quân bị ghim không được phép di chuyển.',
+      'Ghim tuyệt đối (sau lưng là Vua): quân bị ghim không được rời đường ghim để lộ Vua bị chiếu.',
       'Ghim tương đối: quân bị ghim vẫn đi được – coi chừng phản đòn kiểu Bẫy con voi.',
       'Hãy tấn công quân bị ghim, đặc biệt bằng Tốt.',
       'Tránh để Vua, Hậu thẳng hàng với quân tầm xa của đối thủ.',
@@ -265,7 +265,7 @@ Phòng bệnh hơn chữa bệnh: hạn chế để Vua và Hậu đứng trên 
     level: 2,
     icon: '🗡️',
     minutes: 12,
-    intro: `**Xiên** (skewer) là “anh em ngược” của ghim: quân tầm xa tấn công một quân **giá trị cao** (thường là Vua hoặc Hậu), phía sau nó là một quân khác trên cùng đường thẳng. Quân phía trước buộc phải tránh đi, để lộ quân phía sau cho đối phương ăn.`,
+    intro: `**Xiên** (skewer) là “anh em ngược” của ghim: quân tầm xa tấn công một quân **giá trị cao** (thường là Vua hoặc Hậu), phía sau nó là một quân khác trên cùng đường thẳng. Khi quân phía trước tránh đi, quân phía sau lộ ra. Hãy kiểm tra cả khả năng chặn đường, ăn quân xiên hoặc phản công trước khi kết luận thắng quân.`,
     sections: [
       {
         heading: 'Xiên bằng Xe: chiếu và ăn Hậu',
@@ -304,7 +304,7 @@ Lưu ý: đòn xiên mạnh nhất khi quân phía sau **không được bảo v
 
 Nếu Vua đen đứng sai chỗ (như f7), Trắng chơi **Rh8!** – nhường đường cho Tốt phong cấp. Khi Xe đen ăn Tốt a7, Xe trắng chiếu từ h7 và **xiên** Xe đen.
 
-Vì vậy trong tàn cuộc này, Vua bên phòng thủ phải đứng ở **g7 hoặc h7** – những ô an toàn trước đòn xiên.`,
+Trong mẫu bố trí này, **g7 hoặc h7** là những ô trú quen thuộc giúp Vua phòng thủ tránh đòn xiên. Đây là chỉ dẫn cho mẫu Xe trước tốt a7, không phải quy tắc chọn ô Vua trong mọi tàn cuộc Xe.`,
         diagram: {
           fen: 'R7/P4k2/8/8/8/6K1/8/r7 w - - 0 1',
           moves: 'Rh8 Rxa7 Rh7+ Kf6 Rxa7',
@@ -332,8 +332,8 @@ Mẹo nhận biết: khi thấy hai quân đối phương thẳng hàng (cùng h
     ],
     keyTakeaways: [
       'Xiên: quân giá trị cao phía trước phải chạy, quân phía sau bị ăn.',
-      'Chiếu Vua là cách xiên mạnh nhất vì đối thủ không có lựa chọn.',
-      'Trong tàn cuộc Xe với Tốt a7, Vua phòng thủ phải đứng ở g7/h7.',
+      'Xiên kèm chiếu buộc đối thủ xử lý chiếu; vẫn kiểm tra nước chặn hoặc ăn quân xiên.',
+      'Trong mẫu Xe bị kẹt trước Tốt a7, g7/h7 thường là ô trú giúp Vua phòng thủ tránh xiên.',
       'Ghim: quân rẻ phía trước. Xiên: quân đắt phía trước.',
     ],
   },
@@ -372,7 +372,7 @@ Ví dụ: Xe d1 nhắm vào Hậu d7 nhưng bị Tượng d3 chắn. Tượng ă
       },
       {
         heading: 'Chiếu mở: đòn chí mạng',
-        body: `Khi quân phía sau chiếu Vua, ta gọi là **chiếu mở**. Quân vừa di chuyển giờ được **tự do** đi bất cứ đâu và tấn công bất cứ quân nào – vì đối thủ còn bận cứu Vua.
+        body: `Khi quân phía sau chiếu Vua, ta gọi là **chiếu mở**. Quân vừa di chuyển có thể tạo thêm đe dọa trong khi đối thủ phải xử lý chiếu. Tuy nhiên, nước đi ấy vẫn phải hợp lệ, và đối thủ đôi khi có thể vừa thoát chiếu vừa bắt quân hoặc cứu mục tiêu.
 
 Cái bẫy nổi tiếng trong **phòng thủ Petrov**: Đen sao chép nước đi của Trắng một cách máy móc và bị chiếu mở mất Hậu.`,
         diagram: {
@@ -427,7 +427,7 @@ Cách phòng thủ: đừng để Vua và Hậu của mình đứng trên đư�
     ],
     keyTakeaways: [
       'Tấn công mở = di chuyển quân chắn để lộ đường tấn công của quân phía sau.',
-      'Chiếu mở cho phép quân vừa đi tự do ăn bất cứ thứ gì.',
+      'Chiếu mở tạo nhịp cho quân vừa đi gây thêm đe dọa; kiểm tra mọi cách đối thủ thoát chiếu.',
       'Chiếu đôi chỉ có thể thoát bằng cách chạy Vua.',
       'Tránh để Vua, Hậu thẳng hàng với quân tầm xa đối phương, dù có quân chắn giữa.',
     ],
@@ -659,7 +659,7 @@ Khi tìm đòn dụ quân, hãy tự hỏi: “Nếu Vua (hoặc Hậu) của đ
     level: 3,
     icon: '🏋️',
     minutes: 12,
-    intro: `Một quân bị **quá tải** (overloaded) khi nó phải làm **hai nhiệm vụ phòng thủ cùng lúc**. Chỉ cần em tấn công một trong hai nhiệm vụ, quân đó sẽ không thể hoàn thành nhiệm vụ còn lại. Giống như một thủ môn phải chặn hai cú sút cùng lúc – chắc chắn sẽ có một bàn thua.`,
+    intro: `Một quân bị **quá tải** (overloaded) khi nó có nhiều nhiệm vụ phòng thủ nhưng **không thể hoàn thành tất cả trước một đòn cụ thể**. Bảo vệ hai mục tiêu chưa đủ để kết luận quá tải: em phải tìm cách buộc nó bỏ một nhiệm vụ và kiểm tra các nước phản công của đối thủ.`,
     sections: [
       {
         heading: 'Nhận diện quân bị quá tải',
@@ -691,7 +691,7 @@ Một quân phải làm hai việc như vậy là **quân quá tải**. Hãy hì
         body: `Để tìm quân quá tải của đối phương:
 
 - Với mỗi quân phòng thủ quan trọng, **liệt kê các nhiệm vụ** của nó: bảo vệ quân nào, canh ô nào, chặn đường nào.
-- Nếu một quân có **từ hai nhiệm vụ trở lên**, hãy tấn công một nhiệm vụ – lý tưởng nhất là bằng nước ăn quân hoặc chiếu.
+- Nếu một quân có **từ hai nhiệm vụ trở lên**, hãy tìm nước tấn công một nhiệm vụ và tính xem nó có thật sự phải bỏ nhiệm vụ kia không – lý tưởng nhất là bằng nước ăn quân hoặc chiếu.
 
 Để phòng tránh cho mình:
 
@@ -702,7 +702,7 @@ Một quân phải làm hai việc như vậy là **quân quá tải**. Hãy hì
       },
     ],
     keyTakeaways: [
-      'Quân quá tải = quân phải làm hai nhiệm vụ phòng thủ cùng lúc.',
+      'Quân quá tải không thể hoàn thành mọi nhiệm vụ phòng thủ trước một đòn cụ thể.',
       'Tấn công một nhiệm vụ để quân đó bỏ dở nhiệm vụ kia.',
       'Phân chia nhiệm vụ phòng thủ cho nhiều quân để tránh bị quá tải.',
     ],
@@ -1235,8 +1235,8 @@ Phương pháp học hiệu quả:
         heading: 'Những nguyên tắc về Tốt thông',
         body: `**Tốt thông** (passed pawn) là Tốt không còn Tốt đối phương nào cản đường hoặc kiểm soát các ô phía trước nó. Những điều kiện tướng luôn ghi nhớ:
 
-- **“Tốt thông phải được đẩy lên”** (Nimzowitsch): càng tiến xa, Tốt càng mạnh và càng khiến đối phương phải dành quân để canh giữ.
-- **Xe nên đứng phía sau Tốt thông** – dù là Tốt của mình hay của đối phương (quy tắc Tarrasch).
+- **Đẩy Tốt thông khi có lợi**: tiến gần ô phong cấp tạo sức ép, nhưng đẩy quá sớm có thể khiến Tốt mất hỗ trợ hoặc bị phong tỏa. Hãy kiểm tra nước đáp của đối phương.
+- **Xe thường nên đứng phía sau Tốt thông** – dù là Tốt của mình hay của đối phương (quy tắc Tarrasch); hoạt động cụ thể của Xe và vị trí hai Vua có thể tạo ngoại lệ.
 - **Phong tỏa Tốt thông** của đối phương bằng quân nhẹ, lý tưởng là **Mã** đứng ngay trước Tốt.
 - **Tốt thông được bảo vệ** (có Tốt khác che chở) là lợi thế rất lớn trong tàn cuộc.
 - **Tốt thông xa** (ở cánh xa Vua đối phương) kéo Vua đối phương đi xa, để Vua mình tấn công cánh còn lại.
@@ -1247,9 +1247,9 @@ Hãy nhớ các đòn chiến thuật đã học – **đánh lạc hướng** q
     ],
     keyTakeaways: [
       'Đột phá Tốt: thí Tốt để phá chuỗi Tốt đối phương, tạo Tốt thông.',
-      'Với ba Tốt chống ba Tốt, Tốt giữa đi trước (b6!).',
+      'Trong mẫu đột phá ba Tốt chống ba Tốt đã học, Tốt giữa đi trước (b6!).',
       'Luôn kiểm tra hòa pat khi phong cấp – đôi khi phải phong Xe hoặc Mã.',
-      'Tốt thông phải được đẩy lên; Xe đứng sau Tốt thông.',
+      'Đẩy Tốt thông khi vẫn giữ được hỗ trợ; Xe thường hoạt động tốt phía sau Tốt thông.',
     ],
   },
 ];

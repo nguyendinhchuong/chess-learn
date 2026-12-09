@@ -272,7 +272,7 @@ Khả năng này khiến Mã trở thành “bậc thầy” của đòn **chĩa
 Luật quan trọng nhất: **Vua không bao giờ được đi vào ô đang bị đối phương tấn công**, và không được ở lại trong tình trạng bị chiếu. Mất Vua là thua cả ván, nên Vua “vô giá”.
 
 - Ở trung cuộc, Vua cần **trốn an toàn** sau hàng Tốt (thường bằng cách nhập thành).
-- Ở tàn cuộc, khi ít quân, Vua trở thành **chiến binh mạnh mẽ** và phải tiến lên trung tâm.`,
+- Ở tàn cuộc, khi ít quân, Vua trở thành **chiến binh mạnh mẽ**: hãy đưa Vua tới nơi cần hỗ trợ tốt hoặc chặn tốt đối phương, thường là trung tâm, nếu đường đi an toàn.`,
         diagram: {
           fen: '7k/8/8/r7/4K3/8/8/8 w - - 0 1',
           arrows: ['a5h5:red'],
@@ -578,7 +578,7 @@ Lưu ý: Vua + hai Mã chống Vua cũng gần như không thể thắng (trừ 
     id: 'nm-gia-tri-quan-co',
     category: 'nhap-mon',
     title: 'Giá trị quân cờ và nghệ thuật trao đổi',
-    subtitle: 'Biết “đếm điểm” để không bao giờ đổi quân thiệt',
+    subtitle: 'Biết “đếm điểm” và kiểm tra trước khi đổi quân',
     level: 2,
     icon: '⚖️',
     minutes: 14,
@@ -630,8 +630,8 @@ Nhưng đừng chỉ đếm điểm! Sau trao đổi, hãy xem ai có **vị tr�
         heading: 'Đếm số quân tấn công và phòng thủ',
         body: `Trước khi ăn một quân, hãy **đếm**: có bao nhiêu quân của em đang tấn công ô đó, và bao nhiêu quân của đối phương đang bảo vệ?
 
-- Nếu **số quân tấn công > số quân phòng thủ**, thường em có thể ăn được.
-- Luôn bắt đầu ăn bằng **quân rẻ nhất** trước.
+- Nếu **số quân tấn công > số quân phòng thủ**, hãy kiểm tra khả năng ăn quân; số lượng chỉ là bước đầu, còn phải xét giá trị quân, quân bị ghim và nước trung gian.
+- Thường nên bắt đầu bằng **quân rẻ nhất**, nhưng hãy tính cả chuỗi đổi quân và các nước chiếu trước khi chọn thứ tự.
 - Một quân **không được bảo vệ** gọi là **quân treo** – mục tiêu số một của mọi đòn chiến thuật.
 
 Ở thế cờ dưới đây, Hậu trắng tấn công cùng lúc Tốt b7 (không được bảo vệ) và Tốt d5 (bị tấn công 2 lần bởi c4 và Hậu, chỉ được Hậu d8 bảo vệ 1 lần).`,
@@ -650,17 +650,17 @@ Nhưng đừng chỉ đếm điểm! Sau trao đổi, hãy xem ai có **vị tr�
         },
       },
       {
-        heading: 'Khi đang hơn quân: hãy đổi quân!',
-        body: `Một nguyên tắc vàng của các kiện tướng: **Khi hơn quân, hãy đổi quân (không đổi Tốt). Khi kém quân, hãy tránh đổi quân.**
+        heading: 'Khi đang hơn quân: cân nhắc đơn giản hóa',
+        body: `Một nguyên tắc hữu ích: **Khi hơn quân, thường nên đổi bớt quân để giảm phản công và giữ đủ Tốt để tạo cơ hội phong cấp.**
 
-Lý do: hơn một Mã khi mỗi bên còn rất nhiều quân thì lợi thế chưa rõ ràng. Nhưng nếu đổi hết các quân khác, chỉ còn Mã + Tốt chống lại vài Tốt – chiến thắng trở nên đơn giản.
+Hơn một Mã thường là ưu thế lớn, nhưng em vẫn cần giữ Vua an toàn. Đổi quân có thể giúp chuyển hóa ưu thế, miễn là thế cờ còn lại thuận lợi: đừng đổi vào một tàn cuộc hòa hoặc để tốt thông đối phương trở nên nguy hiểm.
 
-Ngược lại, bên kém quân nên giữ nhiều quân trên bàn để tạo cơ hội phản công và gây rối.`,
+Bên kém quân thường giữ quân để phản công, hoặc tìm cách đổi vào một tàn cuộc có thể giữ hòa. Trong ví dụ, Trắng đề nghị đổi Xe khi đang hơn Mã. Sau khi Vua Đen ăn lại, Trắng giữ ưu thế quân và đã loại được Xe có thể gây phản công.`,
         diagram: {
-          fen: '3r2k1/5pp1/7p/8/8/5N2/5PPP/3R2K1 w - - 0 1',
-          moves: 'Rxd8+ Kh7',
-          notes: ['Trắng hơn một Mã nên chủ động đổi Xe.', 'Chỉ còn Mã và Tốt chống Tốt – Trắng sẽ đưa Vua lên và thắng dễ dàng.'],
-          caption: 'Đổi Xe giúp đơn giản hóa thế cờ khi đang hơn quân.',
+          fen: '3rk3/5pp1/7p/8/8/5N2/5PPP/3R2K1 w - - 0 1',
+          moves: 'Rxd8+ Kxd8',
+          notes: ['Trắng đổi Xe khi đang hơn Mã, giảm khả năng phản công của Xe đen.', 'Vua Đen ăn lại. Hai bên còn ba tốt, Trắng hơn Mã; cần tiếp tục phối hợp Vua, Mã và tốt để chuyển hóa.'],
+          caption: 'Đổi Xe giữ nguyên ưu thế Mã và giảm lực lượng phản công của Đen.',
         },
       },
       {
@@ -677,8 +677,8 @@ Ngược lại, bên kém quân nên giữ nhiều quân trên bàn để tạo 
     ],
     keyTakeaways: [
       'Tốt 1, Mã 3, Tượng 3, Xe 5, Hậu 9.',
-      'Đếm số quân tấn công và phòng thủ trước khi ăn; ăn bằng quân rẻ trước.',
-      'Hơn quân → đổi quân; kém quân → tránh đổi.',
+      'Đếm quân tấn công và phòng thủ, rồi tính thứ tự ăn quân, ghim và nước trung gian.',
+      'Hơn quân thường nên đơn giản hóa, nhưng phải đánh giá thế cờ sau khi đổi.',
       'Vị trí, hoạt động quân và an toàn Vua có thể quan trọng hơn điểm số.',
     ],
   },
@@ -688,17 +688,17 @@ Ngược lại, bên kém quân nên giữ nhiều quân trên bàn để tạo 
     id: 'nm-nguyen-tac-khai-cuoc',
     category: 'nhap-mon',
     title: 'Những nguyên tắc vàng của khai cuộc',
-    subtitle: 'Mười nước đầu tiên quyết định nửa ván cờ',
+    subtitle: 'Xây nền tảng vững chắc từ những nước đầu',
     level: 2,
     icon: '🚀',
     minutes: 16,
-    intro: `Khai cuộc là giai đoạn **đưa quân ra trận**. Em không cần thuộc hàng nghìn biến thể để chơi tốt khai cuộc – chỉ cần hiểu và làm theo vài nguyên tắc mà mọi Đại kiện tướng đều tuân thủ: **chiếm trung tâm, phát triển quân, bảo vệ Vua**.`,
+    intro: `Khai cuộc là giai đoạn **đưa quân ra trận**. Để bắt đầu chơi khai cuộc tốt, hãy hiểu ba nguyên tắc: **kiểm soát trung tâm, phát triển quân, bảo vệ Vua**. Chúng giúp em chọn nước đi, nhưng vẫn cần kiểm tra đe dọa và tính toán trong từng thế cờ.`,
     sections: [
       {
         heading: 'Nguyên tắc 1: Chiếm và kiểm soát trung tâm',
         body: `Bốn ô trung tâm **d4, e4, d5, e5** là “đỉnh đồi” của bàn cờ. Quân đứng ở trung tâm có tầm hoạt động rộng nhất và có thể nhanh chóng chuyển sang bất cứ cánh nào.
 
-- Nước đi đầu tiên tốt nhất thường là **1.e4** hoặc **1.d4**: vừa chiếm trung tâm, vừa mở đường cho Hậu và Tượng.
+- Hai lựa chọn dễ học là **1.e4** và **1.d4**: vừa chiếm trung tâm, vừa mở đường cho Hậu và Tượng. Các nước như **1.Nf3** hay **1.c4** cũng có thể tranh giành trung tâm theo cách khác.
 - Kiểm soát trung tâm không nhất thiết phải đặt Tốt lên đó – Mã ở f3, c3 cũng “nhìn” vào trung tâm.`,
         diagram: {
           moves: '1.e4 e5 2.Nf3 Nc6 3.d4',
@@ -717,10 +717,10 @@ Ngược lại, bên kém quân nên giữ nhiều quân trên bàn để tạo 
         heading: 'Nguyên tắc 2: Phát triển Mã và Tượng nhanh chóng',
         body: `**Phát triển** nghĩa là đưa quân từ hàng cuối ra vị trí hoạt động. Thứ tự thường gặp:
 
-- **Mã trước Tượng**: vị trí tốt nhất của Mã (f3, c3) gần như luôn rõ ràng, còn Tượng cần chờ xem Tốt đứng đâu.
+- **Mã trước Tượng** là thứ tự thường hữu ích: f3, c3 là các ô tự nhiên cho Mã, còn Tượng có thể cần chờ xem Tốt đứng đâu. Đừng áp dụng máy móc nếu thế cờ đòi hỏi phát triển Tượng trước.
 - Đưa Mã về phía trung tâm, tránh để ở biên (a3, h3).
 - Tượng nhắm vào trung tâm hoặc điểm yếu như **f7/f2** (chỉ được Vua bảo vệ lúc đầu ván).
-- Mục tiêu: phát triển **tất cả quân nhẹ** trong khoảng 6–8 nước đầu.`,
+- Mục tiêu: đưa **các quân nhẹ** vào trận sớm, tránh mất nhịp không cần thiết; không có hạn cố định 6–8 nước cho mọi khai cuộc.`,
         diagram: {
           moves: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5',
           notes: [
@@ -758,7 +758,7 @@ Trong ví dụ, Đen ăn lại Tốt bằng Hậu ở nước 2 (khai cuộc Sca
       },
       {
         heading: 'Nguyên tắc 4: Nhập thành sớm',
-        body: `Vua ở trung tâm (e1, e8) rất nguy hiểm khi các cột trung tâm bị mở ra. Hãy **nhập thành trong khoảng 10 nước đầu**:
+        body: `Vua ở trung tâm (e1, e8) dễ gặp nguy hiểm khi các cột trung tâm bị mở ra. Hãy **chuẩn bị nhập thành sớm**, thường trong khoảng 10 nước đầu, sau khi kiểm tra cánh nhập thành có an toàn không:
 
 - Vua được che chắn sau hàng Tốt f, g, h.
 - Xe được đưa về trung tâm, sẵn sàng chiếm cột mở.
@@ -782,7 +782,7 @@ Trong ví dụ, Đen ăn lại Tốt bằng Hậu ở nước 2 (khai cuộc Sca
       },
       {
         heading: 'Nguyên tắc 5: Đừng làm yếu Vua và đừng tham ăn',
-        body: `Đẩy Tốt f (Tốt che chắn Vua) quá sớm là sai lầm kinh điển, vì nó mở đường chéo e8–h5 cho Hậu đối phương. Ví dụ nổi tiếng là **phòng thủ Damiano** – Đen bảo vệ Tốt e5 bằng 2…f6? và bị trừng phạt ngay.
+        body: `Đẩy Tốt f khi chưa kiểm tra an toàn Vua có thể mở đường tấn công cho đối phương. Ví dụ nổi tiếng là **phòng thủ Damiano** – Đen bảo vệ Tốt e5 bằng 2…f6? nhưng làm yếu đường chéo e8–h5 và bị trừng phạt ngay.
 
 Tương tự, đừng mải ăn Tốt (đặc biệt bằng Hậu) trong khi quân của mình chưa phát triển.`,
         warning: 'Sau 2…f6?, Trắng thí Mã 3.Nxe5! và nếu Đen ăn lại 3…fxe5? thì 4.Qh5+ tạo đòn tấn công hủy diệt.',
@@ -1026,11 +1026,11 @@ Luôn kiểm tra **hòa pat** trước mỗi nước Hậu!`,
     id: 'nm-tu-duy-kien-tuong',
     category: 'nhap-mon',
     title: 'Tư duy như kiện tướng: quy trình cho mỗi nước đi',
-    subtitle: 'Thói quen suy nghĩ giúp em không bao giờ “thả” quân',
+    subtitle: 'Thói quen suy nghĩ giúp giảm sai lầm “thả” quân',
     level: 2,
     icon: '🧠',
     minutes: 15,
-    intro: `Sự khác biệt lớn nhất giữa người mới chơi và kiện tướng không phải là trí nhớ, mà là **quy trình suy nghĩ**. Kiện tướng có thói quen kiểm tra những điều quan trọng trước mỗi nước đi. Hãy luyện quy trình 5 bước dưới đây cho đến khi nó trở thành phản xạ tự nhiên.`,
+    intro: `Kiện tướng kết hợp **vốn mẫu hình đã học**, khả năng tính toán và thói quen kiểm tra thế cờ. Nhận ra một hình quen thuộc giúp tìm ứng viên nhanh hơn; quy trình suy nghĩ giúp kiểm tra xem nó có thật sự phù hợp trong vị trí hiện tại không. Hãy luyện quy trình 5 bước dưới đây cho đến khi nó trở thành phản xạ tự nhiên.`,
     sections: [
       {
         heading: 'Bước 1: Đối thủ vừa đi gì? Họ muốn gì?',
@@ -1071,7 +1071,7 @@ Ví dụ kinh điển: bẫy **Blackburne–Shilling**. Đen để Tốt e5 “t
 - **Ăn quân**: tất cả các nước ăn quân.
 - **Đe dọa**: các nước tấn công quân giá trị hoặc dọa chiếu hết.
 
-Những nước **ép buộc** này thu hẹp lựa chọn của đối thủ, nên đòn chiến thuật hầu như luôn bắt đầu từ chúng. Trong khai cuộc Mã hai (biến Fried Liver), Trắng thí Mã ăn f7 – một nước ăn quân ép buộc – để kéo Vua đen ra giữa bàn cờ.`,
+Những nước **ép buộc** này thường thu hẹp lựa chọn của đối thủ, nên hãy kiểm tra chúng trước. Tuy nhiên, một nước ăn quân có thể bị bỏ qua, và nhiều đòn chiến thuật cần nước yên lặng chuẩn bị. Trong khai cuộc Mã hai (biến Fried Liver), Trắng thí Mã ăn f7; nếu Đen nhận quân, Vua bị kéo ra giữa bàn cờ.`,
         diagram: {
           moves: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3',
           notes: [

@@ -24,7 +24,7 @@ export const LESSONS: Lesson[] = [
 - **Bước 5 – Tính toán & kiểm tra:** tính các biến chính, và luôn hỏi “nước này có để hở quân nào không?”.
 
 Ở thế cờ bên cạnh (Sicilia Najdorf, Tấn công kiểu Anh), hai bên đã nhập thành khác cánh. Chỉ cần nhìn qua, ta đã thấy kế hoạch: Trắng đẩy tốt g và h vào Vua Đen, Đen đẩy tốt a và b vào Vua Trắng. Còn ô **d5** là chiến trường trung tâm mà cả hai bên tranh giành.`,
-        tip: 'Đừng bao giờ bỏ qua Bước 1. Phần lớn các ván thua ở mọi trình độ đều đến từ việc không nhìn thấy đe dọa của đối thủ.',
+        tip: 'Đừng bỏ qua Bước 1. Nhận ra đe dọa của đối thủ giúp em tránh nhiều sai lầm mất quân và chiếu hết.',
         diagram: {
           fen: 'r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12',
           arrows: ['g4g5', 'h2h4', 'b5b4:red', 'a6a5:red'],
@@ -34,7 +34,7 @@ export const LESSONS: Lesson[] = [
       },
       {
         heading: 'Yếu tố 1 – Vật chất (và sự bù đắp)',
-        body: `Hãy đếm quân theo thang điểm quen thuộc: **Tốt = 1, Mã = 3, Tượng = 3 (hơi nhỉnh hơn Mã), Xe = 5, Hậu = 9**. Hơn một Tốt trong tàn cuộc thường đủ để thắng; hơn một quân nhẹ thường thắng ở mọi giai đoạn.
+        body: `Hãy đếm quân theo thang điểm quen thuộc: **Tốt = 1, Mã = 3, Tượng = 3 (hơi nhỉnh hơn Mã), Xe = 5, Hậu = 9**. Hơn một Tốt có thể tạo cơ hội thắng trong tàn cuộc; hơn một quân nhẹ thường là ưu thế lớn. Kết quả còn tùy hoạt động quân, an toàn Vua và khả năng tạo tốt thông.
 
 Nhưng vật chất không phải tất cả. Bên kém quân có thể được **bù đắp** bằng:
 - Phát triển quân nhanh hơn, nhiều quân tham chiến hơn.
@@ -52,7 +52,7 @@ Gambit Đan Mạch bên cạnh là ví dụ kinh điển: Trắng thí hai Tốt
       },
       {
         heading: 'Yếu tố 2 – Cấu trúc tốt',
-        body: `Tốt là “bộ xương” của thế cờ: chúng đi chậm, **không thể đi lùi**, nên mọi điểm yếu của tốt đều gần như vĩnh viễn. Khi đánh giá, hãy tìm:
+        body: `Tốt là “bộ xương” của thế cờ: chúng đi chậm, **không thể đi lùi**, nên điểm yếu cấu trúc thường tồn tại lâu. Tuy vậy, đột phá và đổi tốt có thể làm cấu trúc thay đổi. Khi đánh giá, hãy tìm:
 - **Tốt yếu:** cô lập, chồng, lạc hậu – những mục tiêu lâu dài.
 - **Ô yếu (lỗ hổng):** ô mà tốt đối phương không còn kiểm soát được, nơi quân ta có thể đóng chốt.
 - **Tốt thông:** tốt không còn tốt đối phương nào cản đường – “linh hồn” của tàn cuộc.
@@ -67,7 +67,7 @@ Trong cấu trúc Najdorf bên cạnh, tốt d6 của Đen là **tốt lạc h�
       },
       {
         heading: 'Yếu tố 3 – Hoạt động của quân',
-        body: `Một quân cờ mạnh hay yếu tùy vào **số ô nó kiểm soát** và **vai trò của nó trong kế hoạch**. Mã ở trung tâm mạnh hơn Mã ở góc; Tượng bị tốt mình chắn đường là Tượng “xấu”; Xe phải có cột mở.
+        body: `Một quân cờ mạnh hay yếu tùy vào **các ô hữu ích nó kiểm soát** và **vai trò của nó trong kế hoạch**. Mã thường linh hoạt hơn ở trung tâm; Tượng bị tốt mình chắn đường có thể kém hoạt động; Xe thường cần cột mở, cột nửa mở hoặc một hàng để tham chiến.
 
 Câu hỏi vàng của Đại kiện tướng: **“Quân nào của ta đang đứng tệ nhất?”** Cải thiện quân kém nhất thường là kế hoạch đơn giản và hiệu quả nhất khi chưa có gì cấp bách.
 
@@ -86,7 +86,7 @@ Câu hỏi vàng của Đại kiện tướng: **“Quân nào của ta đang đ
 
 **Không gian:** Bên nào có tốt tiến xa hơn sẽ có nhiều chỗ hơn cho quân di chuyển phía sau. Trong Phòng thủ Ấn Độ cổ (King’s Indian) bên cạnh, chuỗi tốt d5–e4 của Trắng chặn ngang bàn cờ: Trắng có không gian bên cánh Hậu (kế hoạch c4–c5), Đen có không gian bên cánh Vua (kế hoạch …f7–f5).
 
-Quy tắc định hướng quan trọng: **hãy chơi ở cánh mà chuỗi tốt của mình đang hướng tới.**`,
+Quy tắc định hướng hữu ích: **xem xét chơi ở cánh mà chuỗi tốt của mình hướng tới**, rồi kiểm tra các đột phá tốt, hoạt động quân và đe dọa cụ thể.`,
         diagram: {
           fen: 'r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9',
           arrows: ['c4c5', 'b2b4', 'f7f5:red', 'g6g5:red'],
@@ -97,9 +97,9 @@ Quy tắc định hướng quan trọng: **hãy chơi ở cánh mà chuỗi tố
         heading: 'Từ đánh giá đến kế hoạch',
         body: `Một kế hoạch tốt thường có **2–3 bước cụ thể**, ví dụ: “Đưa Xe lên b1, đẩy b4–b5, tạo điểm yếu ở c6, rồi tấn công nó”.
 
-Nguyên tắc của Steinitz – cha đẻ của cờ vua hiện đại:
-- **Bên có ưu thế phải tấn công**, nếu không ưu thế sẽ tan biến.
-- **Bên yếu thế phải phòng thủ** và chờ cơ hội phản công, đừng liều lĩnh vô cớ.
+Một cách vận dụng tư tưởng của Steinitz – cha đẻ của cờ vua hiện đại:
+- **Tận dụng ưu thế đúng lúc**: ưu thế phát triển cần hành động nhanh; ưu thế lâu dài có thể cho phép cải thiện quân trước.
+- **Bên yếu thế cần chống đỡ đe dọa và tìm phản công**; đôi khi phòng thủ chủ động hiệu quả hơn chờ đợi.
 - Hãy tấn công vào **điểm yếu**, không phải vào chỗ đối phương mạnh nhất.
 
 Thế cờ bên cạnh là cấu trúc Carlsbad (Phòng thủ Gambit Hậu, biến đổi tốt). Kế hoạch mẫu của Trắng là **tấn công thiểu số**: dùng hai tốt a và b tấn công ba tốt a, b, c của Đen để tạo ra một điểm yếu. Em sẽ học kỹ ở bài “Tấn công thiểu số”.`,
@@ -115,9 +115,9 @@ Thế cờ bên cạnh là cấu trúc Carlsbad (Phòng thủ Gambit Hậu, bi�
     keyTakeaways: [
       'Luôn bắt đầu bằng câu hỏi: đối thủ vừa đe dọa gì?',
       'Đánh giá thế cờ qua 5 yếu tố: vật chất, cấu trúc tốt, hoạt động quân, an toàn Vua, không gian.',
-      'Chơi ở cánh mà chuỗi tốt của mình hướng tới; tấn công vào điểm yếu của đối phương.',
+      'Dùng hướng chuỗi tốt để gợi ý kế hoạch, rồi kiểm tra đột phá và đe dọa cụ thể.',
       'Khi chưa có gì cấp bách: cải thiện quân đang đứng tệ nhất.',
-      'Bên có ưu thế phải chủ động, nếu không ưu thế sẽ mất dần.',
+      'Tận dụng ưu thế động kịp thời; với ưu thế lâu dài, có thể cải thiện quân trước khi tấn công.',
     ],
   },
 
@@ -157,7 +157,7 @@ Nhưng đừng vội kết luận! Tốt chồng có mặt tích cực:
 - Chúng có thể kiểm soát thêm các ô trung tâm quan trọng.
 
 Bên cạnh: tốt c2–c3 của Trắng (thường gặp trong Phòng thủ Nimzo-Ấn Độ sau khi đổi Tượng lấy Mã c3) kiểm soát b4 và d4. Ở bên Đen, tốt chồng f7–f6 cùng tốt h7 cô lập là cấu trúc rất yếu trong tàn cuộc.`,
-        warning: 'Tốt chồng mà lại bị cô lập (không có tốt bên cạnh) gần như luôn là điểm yếu nặng.',
+        warning: 'Tốt chồng cô lập thường dễ bị tấn công, nhưng hãy xét khả năng phòng thủ và hoạt động quân bù lại trước khi đánh giá.',
         diagram: {
           fen: '4k3/pp3p1p/5p2/8/8/2P5/P1P2PPP/4K3 w - - 0 1',
           highlights: ['c2:yellow', 'c3:yellow', 'f6:red', 'f7:red', 'h7:red'],
@@ -170,7 +170,7 @@ Bên cạnh: tốt c2–c3 của Trắng (thường gặp trong Phòng thủ Nim
 
 Ví dụ kinh điển: cấu trúc Sicilia Najdorf/Sveshnikov với tốt **d6** của Đen. Tốt e5 đã tiến lên, tốt c đã đổi mất, nên d6 không còn tốt nào bảo vệ. Nếu Đen đẩy …d6–d5 sai lúc, tốt sẽ bị bắt.
 
-Đi kèm tốt lạc hậu luôn là một **lỗ hổng**: ô d5. Kế hoạch của Trắng là chiếm d5 bằng quân (lý tưởng nhất là Mã), còn Đen phải chuẩn bị kỹ để thực hiện đột phá …d5.`,
+Trong cấu trúc này, ô **d5** trước tốt lạc hậu cũng là một **lỗ hổng**. Kế hoạch của Trắng là chiếm d5 bằng quân (lý tưởng nhất là Mã), còn Đen phải chuẩn bị kỹ để thực hiện đột phá …d5.`,
         tip: 'Bên có tốt lạc hậu cần tìm thời điểm đẩy nó lên – khi đẩy được an toàn, điểm yếu biến mất.',
         diagram: {
           fen: '4k3/1p3ppp/p2p4/4p3/4P3/8/PPP2PPP/4K3 w - - 0 1',
@@ -216,7 +216,7 @@ Chuỗi tốt cũng chỉ ra hướng tấn công: Trắng (chuỗi hướng v�
         heading: 'Đa số tốt và tốt ứng viên',
         body: `Khi một bên có nhiều tốt hơn ở một cánh, ta gọi đó là **đa số tốt**. Đa số tốt có thể tự tạo ra **tốt thông** – vũ khí chiến thắng trong tàn cuộc.
 
-Cách đẩy đa số tốt đúng: **tốt ứng viên đi trước** – đó là tốt không có tốt đối phương nào đứng chặn cùng cột. Bên cạnh, Trắng có đa số 3–2 bên cánh Hậu; tốt c là tốt ứng viên. Kế hoạch: b4, c4, rồi c5, b5 để tạo tốt thông.
+Cách định hướng thường hữu ích: **ưu tiên chuẩn bị cho tốt ứng viên tiến lên** – đó là tốt không có tốt đối phương nào đứng chặn cùng cột. Thứ tự cụ thể còn tùy các nước bắt tốt và khả năng phong tỏa. Bên cạnh, Trắng có đa số 3–2 bên cánh Hậu; tốt c là tốt ứng viên. Kế hoạch: b4, c4, rồi c5, b5 để tạo tốt thông.
 
 Đa số tốt bên cánh Hậu đặc biệt giá trị vì tốt thông tạo ra sẽ ở **xa Vua đối phương** (thường nhập thành cánh Vua).`,
         tip: 'Đẩy đa số tốt theo đội hình, đừng để tốt đi một mình – các tốt hỗ trợ nhau sẽ khó bị chặn hơn.',
@@ -229,11 +229,11 @@ Cách đẩy đa số tốt đúng: **tốt ứng viên đi trước** – đó 
       },
     ],
     keyTakeaways: [
-      'Tốt không đi lùi: mọi điểm yếu của tốt gần như vĩnh viễn.',
-      'Tốt cô lập, tốt chồng, tốt lạc hậu là mục tiêu; ô trước chúng là chỗ đứng lý tưởng cho quân đối phương.',
-      'Tốt treo mạnh khi đứng cạnh nhau, yếu khi bị ép tiến lên.',
+      'Tốt không đi lùi: điểm yếu cấu trúc thường lâu dài, nhưng đột phá và đổi tốt có thể thay đổi chúng.',
+      'Tốt cô lập, tốt chồng, tốt lạc hậu có thể là mục tiêu; xét xem đối phương có khai thác được không.',
+      'Tốt treo cần hoạt động quân hỗ trợ; chỉ đẩy khi lợi ích vượt các ô yếu để lại.',
       'Tấn công vào gốc của chuỗi tốt (Nimzowitsch).',
-      'Đa số tốt tạo ra tốt thông – hãy để tốt ứng viên đi trước.',
+      'Đa số tốt có thể tạo tốt thông – chuẩn bị cho tốt ứng viên tiến lên và tính thứ tự đổi tốt.',
     ],
   },
 
@@ -273,7 +273,7 @@ Như vậy IQP vừa là **nguồn năng lượng** (không gian, hoạt động
 - **Đột phá d4–d5** vào đúng thời điểm, mở toang trung tâm khi quân Trắng đã sẵn sàng.
 
 Ý tưởng chung: dùng ưu thế không gian và hoạt động **trước khi** điểm yếu của tốt d4 kịp lộ ra.`,
-        tip: 'Với IQP, mỗi lần đổi quân nhẹ đều có lợi cho bên phòng thủ. Hãy hạn chế đổi quân nếu em là bên có IQP.',
+        tip: 'Bên có IQP thường muốn giữ quân nhẹ hoạt động. Tuy nhiên, đổi quân phong tỏa, quân phòng thủ then chốt hoặc đổi để đạt tàn cuộc thuận lợi vẫn có thể có lợi; hãy đánh giá quân còn lại.',
         diagram: {
           fen: 'r1bq1rk1/pp3ppp/2n1pb2/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 w - - 6 11',
           arrows: ['f3e5', 'd1c2:blue', 'd3h7:red', 'e1e3', 'e3h3'],
@@ -283,8 +283,8 @@ Như vậy IQP vừa là **nguồn năng lượng** (không gian, hoạt động
       {
         heading: 'Chơi chống IQP: phong tỏa – đổi quân – tiêu diệt',
         body: `Nimzowitsch đưa ra công thức ba bước để chống tốt cô lập: **kìm hãm, phong tỏa, tiêu diệt**.
-- **Phong tỏa:** đặt một quân (tốt nhất là Mã) ngay trước tốt, ở ô d5. Mã phong tỏa không bị tốt nào đuổi đi và rất khó bị đổi.
-- **Đổi quân:** mỗi cặp quân bị đổi làm giảm sức tấn công của Trắng và làm tốt d4 trở nên yếu hơn.
+- **Phong tỏa:** đặt một quân (thường là Mã) ngay trước tốt, ở ô d5. Tốt Trắng không thể đuổi Mã khỏi d5, nhưng các quân Trắng vẫn có thể tấn công hoặc đổi nó.
+- **Đổi quân có chọn lọc:** đổi bớt quân tấn công của Trắng thường làm tốt d4 dễ bị ép hơn; giữ đủ quân gây áp lực và tránh đổi mất quân phong tỏa quan trọng.
 - **Gây áp lực:** Xe ở cột d, Tượng ở f6 hoặc b6, Mã ở c6/f5 đều nhắm vào d4.
 
 Nhìn thế cờ từ phía Đen: Tượng f6 và Mã c6 đã cùng tấn công d4, Mã d5 phong tỏa. Bước tiếp theo hợp lý là đưa Xe về d8 và tìm cách đổi các quân tấn công của Trắng.`,
@@ -302,8 +302,8 @@ Nhìn thế cờ từ phía Đen: Tượng f6 và Mã c6 đã cùng tấn công 
 
 Đen phòng ngừa đột phá này bằng cách giữ vững ô d5 (Mã d5, Tượng e6/b7, tốt e6) và không để quá nhiều quân Trắng chĩa vào đó.
 
-Ngược lại, nếu đột phá d5 không còn khả thi và nhiều quân đã bị đổi, tốt d4 chỉ còn là một gánh nặng.`,
-        warning: 'Đẩy d5 khi chưa chuẩn bị đủ thường chỉ làm mất một tốt. Hãy đếm số quân tấn công và phòng thủ ô d5 trước khi đẩy.',
+Ngược lại, nếu đột phá d5 không còn khả thi và nhiều quân hoạt động đã bị đổi, tốt d4 có thể trở thành gánh nặng phòng thủ.`,
+        warning: 'Đếm quân tấn công và phòng thủ d5 chỉ là bước đầu. Hãy tính các nước bắt, ghim, chiếu trung gian và hoạt động quân sau khi mở trung tâm; đôi khi đột phá đúng còn bao gồm thí tốt.',
         diagram: {
           fen: 'r2q1rk1/pp2bppp/2n1bn2/8/3P4/2NB1N2/1P3PPP/R1BQR1K1 w - - 0 1',
           arrows: ['d4d5', 'c3d5:blue'],
@@ -312,26 +312,26 @@ Ngược lại, nếu đột phá d5 không còn khả thi và nhiều quân đ�
         },
       },
       {
-        heading: 'Tàn cuộc: IQP chỉ còn là điểm yếu',
-        body: `Khi các quân lớn đã được đổi, những lợi thế động của IQP biến mất, chỉ còn lại điểm yếu tĩnh:
-- Tốt d4 phải được bảo vệ bằng quân → quân Trắng bị trói.
-- Ô d5 là trạm nghỉ hoàn hảo cho Vua hoặc Mã Đen.
-- Vua Đen có thể tiến vào trung tâm qua d5.
+        heading: 'Tàn cuộc: IQP có dễ bị khai thác không?',
+        body: `Khi bớt quân, cơ hội tấn công nhờ IQP thường giảm và điểm yếu tĩnh có thể rõ hơn:
+- Nếu d4 bị gây sức ép, Trắng phải dành quân bảo vệ.
+- Ô d5 có thể là chỗ phong tỏa tốt cho Vua hoặc Mã Đen.
+- Vua Đen có thể tìm đường tiến vào trung tâm khi an toàn.
 
-Đó là lý do bên chống IQP luôn sẵn lòng đổi quân. Thế bên cạnh tuy cân bằng về vật chất, nhưng Đen dễ chơi hơn hẳn: Xe d8 ép d4, Mã f6 nhảy về d5, Vua Đen sẽ tiến về e6–d5.`,
+Tuy nhiên, IQP không tự động khiến tàn cuộc bất lợi: Vua và Xe hoạt động, khả năng đẩy d5 hoặc đổi bớt quân gây áp lực có thể giúp Trắng giữ cân bằng. Trong thế bên cạnh, Đen muốn dùng Xe d8 ép d4 và Mã f6 tới d5; Trắng cần tìm hoạt động chủ động thay vì chỉ đứng giữ tốt.`,
         diagram: {
           fen: '3r2k1/pp3ppp/4pn2/8/3P4/5N2/PP3PPP/3R2K1 w - - 0 1',
           arrows: ['d8d4:red', 'f6d5:blue'],
           highlights: ['d4:red', 'd5:green'],
-          caption: 'Tàn cuộc với IQP: Đen chiếm ô d5 và ép tốt d4, Trắng phải phòng thủ thụ động.',
+          caption: 'Tàn cuộc với IQP: Đen muốn phong tỏa d5 và ép d4; Trắng cần hoạt động quân để chống sức ép.',
         },
       },
     ],
     keyTakeaways: [
       'IQP = năng lượng (không gian, cột nửa mở, tiền đồn e5/c5) + điểm yếu (tốt cần bảo vệ, ô d5).',
-      'Có IQP: tấn công sớm, tránh đổi quân, chuẩn bị đột phá d4–d5.',
-      'Chống IQP: phong tỏa ở d5 (tốt nhất bằng Mã), đổi quân, rồi tấn công tốt.',
-      'Càng gần tàn cuộc, IQP càng yếu.',
+      'Có IQP: tận dụng hoạt động quân, chọn cuộc đổi có lợi và chuẩn bị đột phá d4–d5.',
+      'Chống IQP: phong tỏa d5, đổi bớt quân tấn công nhưng giữ đủ lực lượng gây sức ép.',
+      'Trong tàn cuộc, đánh giá IQP cùng hoạt động Vua, Xe và khả năng đột phá; tốt cô lập không tự động là thế thua.',
     ],
   },
 
@@ -523,7 +523,7 @@ Trong biến Rồng (Dragon), đòn hy sinh **…Rxc3!** là một ý tưởng k
 
 Thế cờ bên cạnh (cấu trúc Phòng thủ Pháp): tốt Đen ở d5, e6 nằm trên ô trắng → Tượng c8 (ô trắng) của Đen là **Tượng xấu**. Tốt Trắng ở d4, e5 nằm trên ô đen → Tượng d1 (ô trắng) của Trắng là **Tượng tốt**.
 
-Lời khuyên: hãy đặt tốt của mình trên **ô khác màu** với Tượng của mình, và đặt chúng trên **ô cùng màu** với Tượng của đối phương để hạn chế nó.`,
+Lời khuyên: đặt tốt trên **ô khác màu** với Tượng mình thường giúp Tượng hoạt động. Tốt trên **ô cùng màu** với Tượng đối phương có thể chặn nó, nhưng cũng có thể trở thành mục tiêu; hãy xét tốt có được bảo vệ và có bị cố định không.`,
         tip: 'Tượng “xấu” vẫn có thể rất có ích nếu nó đứng **bên ngoài** chuỗi tốt (ví dụ Tượng Đen đi ra b7 hoặc a6 trước khi khóa tốt).',
         diagram: {
           fen: '2b3k1/pp3ppp/4p3/3pP3/3P4/8/PP3PPP/3B2K1 w - - 0 1',
@@ -569,11 +569,11 @@ Bên cạnh, Mã d5 của Trắng là ngôi sao, còn Tượng e7 của Đen b�
       {
         heading: 'Khi nào Tượng mạnh hơn Mã?',
         body: `Tượng là quân **tầm xa**, còn Mã là quân **tầm gần**. Vì vậy:
-- **Thế cờ mở** (ít tốt ở trung tâm, đường chéo thông thoáng) → Tượng mạnh hơn.
-- **Tốt ở cả hai cánh** → Tượng có thể chạy từ cánh này sang cánh kia trong một nước, Mã cần nhiều nước. Tượng mạnh hơn.
+- **Thế cờ mở** (ít tốt ở trung tâm, đường chéo thông thoáng) → thường có lợi cho Tượng.
+- **Tốt ở cả hai cánh** → tầm xa thường giúp Tượng chuyển nhiệm vụ nhanh hơn Mã.
 - **Cuộc đua tốt thông** → Tượng chặn tốt thông từ xa tốt hơn.
 
-Ngược lại, **Mã mạnh hơn** khi:
+Ngược lại, **Mã thường được lợi** khi:
 - Thế cờ đóng, tốt bị khóa.
 - Có tiền đồn vững chắc.
 - Tất cả tốt nằm ở một cánh.
@@ -619,7 +619,7 @@ Bên cạnh, Tượng d4 (ô đen) của Trắng cùng Hậu nhắm vào g7 và 
     keyTakeaways: [
       'Tượng xấu là Tượng bị tốt của chính mình chắn đường; hãy đặt tốt trên ô khác màu với Tượng mình.',
       'Tìm cách đổi Tượng xấu lấy Tượng tốt của đối phương.',
-      'Thế mở và tốt hai cánh → Tượng mạnh hơn; thế đóng và có tiền đồn → Mã mạnh hơn.',
+      'Thế mở và tốt hai cánh thường có lợi cho Tượng; thế đóng và tiền đồn vững thường có lợi cho Mã.',
       'Cặp Tượng là ưu thế thật sự trong thế mở – hãy mở thế cờ để tận dụng.',
       'Tượng khác màu: có lợi cho bên tấn công ở trung cuộc, dễ hòa ở tàn cuộc.',
     ],
@@ -639,7 +639,7 @@ Bên cạnh, Tượng d4 (ô đen) của Trắng cùng Hậu nhắm vào g7 và 
     sections: [
       {
         heading: 'Lá chắn tốt',
-        body: `Sau khi nhập thành, ba tốt f, g, h đứng trước Vua là **lá chắn**. Lá chắn tốt nhất là khi cả ba tốt còn ở vị trí ban đầu.
+        body: `Sau khi nhập thành cánh Vua, ba tốt f, g, h thường tạo **lá chắn**. Giữ chúng ở vị trí ban đầu thường hạn chế các đường tấn công, nhưng một nước tốt đúng lúc cũng có thể chặn đòn hoặc tạo ô thoát cho Vua.
 
 Mỗi lần đẩy một tốt trong lá chắn, em tạo ra những ô yếu:
 - Đẩy **g6** → ô f6 và h6 yếu (đặc biệt nguy hiểm nếu mất Tượng ô đen).
@@ -683,10 +683,10 @@ Ví dụ nổi tiếng là đòn **“Gan rán” (Fried Liver)**: sau khi Trắ
       },
       {
         heading: 'Nhập thành khác cánh: cuộc đua',
-        body: `Khi hai Vua nhập thành ở hai cánh khác nhau, thế cờ trở thành **cuộc đua tấn công**. Mỗi bên có thể đẩy tốt về phía Vua đối phương mà **không làm yếu Vua của mình** – vì tốt đó không nằm trong lá chắn của mình.
+        body: `Khi hai Vua nhập thành ở hai cánh khác nhau, thế cờ thường trở thành **cuộc đua tấn công**. Mỗi bên có thể đẩy tốt về phía Vua đối phương mà **không trực tiếp phá lá chắn tốt của Vua mình**. Tuy vậy, vẫn phải tính các đường chéo mở ra và phản công ở trung tâm.
 
 Nguyên tắc của cuộc đua:
-- **Tốc độ là tất cả.** Mỗi nước phòng thủ thừa là một nhịp mất đi.
+- **Tốc độ rất quan trọng.** Hãy phân biệt nước phòng thủ cần thiết với nước mất nhịp không tạo giá trị.
 - **Mở cột** về phía Vua đối phương (thường bằng cách đổi tốt hoặc hy sinh tốt).
 - **Loại bỏ quân phòng thủ** then chốt – Tượng g7 trong Dragon, Mã f6…
 - Đôi khi một nước phòng thủ đúng lúc (như Kb1) giúp tránh các đòn chiếu bất ngờ.
@@ -720,9 +720,9 @@ Hãy để ý: Trắng không ngại cho đi một tốt, vì một cột mở v
       {
         heading: 'Phòng thủ khi bị tấn công',
         body: `Khi Vua của em bị tấn công, hãy nhớ những nguyên tắc vàng:
-- **Phản công ở trung tâm** – câu nói nổi tiếng: “Đòn tấn công ở cánh tốt nhất nên được đáp trả bằng phản công ở trung tâm”.
-- **Đổi quân tấn công** của đối phương, đặc biệt là Hậu.
-- **Đừng đẩy tốt trước Vua** khi bị tấn công – như vậy chỉ mở thêm cột cho đối phương.
+- **Xét phản công ở trung tâm** khi có đột phá khả thi và đủ thời gian; trước hết phải đáp ứng đe dọa trực tiếp, nhất là chiếu hết.
+- **Đổi quân tấn công** của đối phương, đặc biệt là Hậu, nếu thế cờ còn lại an toàn hơn.
+- **Thận trọng khi đẩy tốt trước Vua**: nước tốt có thể mở đường cho đối phương, nhưng đôi khi cần để khóa cánh hoặc tạo ô thoát.
 - **Đưa thêm quân về phòng thủ**: một Mã ở f6 (hoặc f3) là người bảo vệ tốt nhất của Vua.
 
 Trong thế cờ bên cạnh từ phía Đen: nếu Hậu Trắng và Tượng Trắng nhắm vào h7, Mã f6 là quân phòng thủ quan trọng nhất – đừng để nó bị đổi hoặc đuổi đi dễ dàng.`,
@@ -737,10 +737,10 @@ Trong thế cờ bên cạnh từ phía Đen: nếu Hậu Trắng và Tượng T
       },
     ],
     keyTakeaways: [
-      'Lá chắn tốt còn nguyên là lá chắn tốt nhất; mỗi nước tốt trước Vua tạo ra ô yếu.',
+      'Giữ lá chắn tốt vững; cân nhắc cả ô yếu lẫn ô thoát trước mỗi nước tốt gần Vua.',
       'Đừng để Vua kẹt ở trung tâm khi thế cờ có thể mở – hãy nhập thành sớm.',
       'Nhập thành khác cánh = cuộc đua: tốc độ, mở cột và loại bỏ quân phòng thủ.',
-      'Khi bị tấn công ở cánh, hãy phản công ở trung tâm và tìm cách đổi quân.',
+      'Chống đe dọa trực tiếp trước; xét phản công trung tâm và đổi quân khi có đủ thời gian và điều kiện.',
     ],
   },
 
@@ -953,7 +953,7 @@ Thế cờ bên cạnh (Ấn Độ cổ): tốt d5 và c4 của Trắng chiếm 
       },
       {
         heading: 'Khi em có nhiều không gian',
-        body: `- **Tránh đổi quân**: quân càng nhiều trên bàn, đối phương càng chật chội.
+        body: `- **Tránh các cuộc đổi giúp đối phương giải tỏa**; vẫn đổi nếu loại được quân mạnh hoặc đạt thế cờ thuận lợi hơn.
 - **Mở rộng thêm** bằng các nước tốt có tính toán, nhưng đừng đẩy quá xa.
 - **Cơ động quân** sau chuỗi tốt: quân của em có thể chuyển từ cánh này sang cánh kia nhanh hơn đối phương.
 - **Ngăn các nước đột phá** giải tỏa của đối phương.
@@ -969,7 +969,7 @@ Thế khóa Maróczy bên cạnh là ví dụ kinh điển: tốt c4 và e4 củ
       {
         heading: 'Khi em bị chật chội',
         body: `Bên ít không gian có hai “phương thuốc”:
-- **Đổi quân** – mỗi lần đổi, phần không gian ít ỏi lại đủ cho số quân còn lại.
+- **Đổi quân có chọn lọc** – bớt quân thường giúp cơ động dễ hơn, nhưng đừng đổi mất quân giữ ô yếu hoặc tạo phản công.
 - **Đột phá tốt** – thách thức chuỗi tốt của đối phương để giành lại không gian.
 
 Trong Phòng thủ Pháp biến tiến tốt, Đen chật chội nhưng có sẵn hai đột phá: **…c5** (đã đi) đánh vào gốc d4, và **…f6** đánh vào đầu chuỗi e5. Nếu không có các đột phá này, Đen sẽ bị bóp nghẹt.`,
@@ -996,8 +996,8 @@ Nguyên tắc cân bằng: **không gian chỉ có giá trị khi quân của em
     ],
     keyTakeaways: [
       'Không gian = số ô kiểm soát được trong phần sân đối phương.',
-      'Nhiều không gian: tránh đổi quân, cơ động quân, ngăn đột phá giải tỏa.',
-      'Chật chội: đổi quân và chuẩn bị đột phá tốt.',
+      'Nhiều không gian: tránh đổi giúp đối phương giải tỏa, cơ động quân và ngăn đột phá.',
+      'Chật chội: tìm cuộc đổi có lợi và chuẩn bị đột phá tốt.',
       'Đừng đẩy tốt quá xa khi quân chưa kịp hỗ trợ.',
     ],
   },
@@ -1015,11 +1015,11 @@ Nguyên tắc cân bằng: **không gian chỉ có giá trị khi quân của em
       'Mỗi lần đổi quân là một quyết định chiến lược: thế cờ sau khi đổi sẽ tốt hơn hay xấu hơn cho em? Capablanca – bậc thầy tàn cuộc – nổi tiếng vì biết đổi quân đúng lúc để biến ưu thế nhỏ thành tàn cuộc thắng. Bài học này cho em những nguyên tắc cốt lõi.',
     sections: [
       {
-        heading: 'Hơn quân: đổi quân, đừng đổi tốt',
-        body: `Khi em hơn vật chất, mỗi lần đổi quân làm **tỷ lệ ưu thế tăng lên**: hơn một Tốt khi còn 30 quân trên bàn chưa chắc thắng, nhưng hơn một Tốt trong tàn cuộc Tốt thường là thắng.
+        heading: 'Hơn quân: đơn giản hóa có điều kiện',
+        body: `Khi em hơn vật chất, đổi quân thường giúp **giảm phản công**, nhưng tỷ lệ điểm quân không quyết định kết quả. Trước mỗi cuộc đổi, hãy đánh giá hoạt động Vua, tốt thông và khả năng thắng của tàn cuộc còn lại.
 
-- **Bên hơn quân:** đổi quân lớn và quân nhẹ, giữ lại tốt.
-- **Bên kém quân:** tránh đổi quân, tìm cách đổi tốt (để giảm số tốt mà đối phương có thể phong cấp), tạo biến chứng.
+- **Bên hơn quân:** ưu tiên cuộc đổi giữ được ưu thế; giữ đủ tốt tạo cơ hội thắng, nhưng có thể đổi tốt để tạo tốt thông hoặc loại phản công.
+- **Bên kém quân:** giữ cơ hội phản công hoặc đổi vào thế có thể hòa; đổi tốt có thể giảm cơ hội phong cấp của đối phương.
 
 Bên cạnh: Trắng hơn một tốt (tốt a thông bên ngoài). Đổi Xe biến ván cờ thành tàn cuộc Vua + Tốt thắng dễ dàng.`,
         diagram: {
@@ -1048,11 +1048,11 @@ Ví dụ: trong Phòng thủ Pháp, …Ba6 đổi Tượng xấu của Đen lấ
         },
       },
       {
-        heading: 'Bên tấn công tránh đổi, bên phòng thủ tìm đổi',
-        body: `- Khi em đang **tấn công Vua**, mỗi quân là một chiến binh – đừng đổi chúng đi, đặc biệt là Hậu.
-- Khi em đang **bị tấn công**, đổi quân (nhất là đổi Hậu) là cách phòng thủ hiệu quả nhất.
-- Khi em **chật chội**, đổi quân giúp giải tỏa.
-- Khi em có **nhiều không gian**, hãy giữ quân.
+        heading: 'Đổi quân theo nhiệm vụ của từng quân',
+        body: `- Khi em đang **tấn công Vua**, giữ các quân cần cho đòn đánh; đổi quân phòng thủ then chốt hoặc đổi để chuyển sang tàn cuộc thuận lợi vẫn có thể đúng.
+- Khi em đang **bị tấn công**, đổi bớt quân tấn công (nhất là Hậu) thường hữu ích, miễn là không để tàn cuộc còn lại quá bất lợi.
+- Khi em **chật chội**, đổi quân thường giúp giải tỏa, nhưng cần giữ quân phòng thủ và phản công quan trọng.
+- Khi em có **nhiều không gian**, tránh cuộc đổi giúp đối phương thoát chật chội mà không đem lại lợi ích khác.
 
 Trong thế Dragon bên cạnh, Trắng đang tấn công cánh Vua: Trắng muốn đổi Tượng g7 (quân phòng thủ số một của Đen) bằng Bh6, nhưng không muốn đổi các quân tấn công khác.`,
         diagram: {
@@ -1108,9 +1108,9 @@ Ví dụ bên cạnh: tốt a thông bên ngoài kéo Vua Đen sang cánh Hậu,
       },
     ],
     keyTakeaways: [
-      'Hơn quân: đổi quân, giữ tốt. Kém quân: tránh đổi quân, tìm cách đổi tốt.',
+      'Hơn quân thường nên đơn giản hóa, nhưng đánh giá tàn cuộc sau khi đổi; kém quân tìm phản công hoặc thế hòa.',
       'Đổi quân phòng thủ then chốt và quân hoạt động nhất của đối phương; đổi Tượng xấu của mình.',
-      'Đang tấn công: giữ quân. Đang bị tấn công hoặc chật chội: tìm cách đổi.',
+      'Đổi quân theo nhiệm vụ: giữ quân hữu ích và xét lợi ích cụ thể sau mỗi cuộc đổi.',
       'Ưu thế có nhiều dạng – hãy chuyển hóa nó kịp thời.',
       'Tính toán kỹ trước khi vào tàn cuộc Tốt.',
     ],

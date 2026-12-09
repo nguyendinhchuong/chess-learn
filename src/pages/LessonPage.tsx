@@ -8,6 +8,8 @@ import { href, navigate } from '../lib/router';
 import { useStored } from '../lib/storage';
 import { COMPACT, useMedia } from '../lib/media';
 import { START_FEN, Position } from '../engine/board';
+import { DECISION_EXERCISES } from '../data/decisionExercises';
+import { DecisionPractice } from '../components/DecisionPractice';
 
 export function DiagramBoard({ diagram, resetKey, onPractice }: { diagram: Diagram; resetKey: unknown; onPractice?: (fen: string) => void }) {
   const fen0 = diagram.fen ?? START_FEN;
@@ -159,6 +161,13 @@ export function LessonPage({ id }: { id: string }) {
               {isDone && <span className="tag green">✓ Đã hoàn thành</span>}
             </div>
             <RichText text={lesson.intro} className="lesson-intro" />
+            {!!lesson.prerequisites?.length && <div className="small">
+              <b>Kiến thức nền: </b>
+              {lesson.prerequisites.map((prerequisite, i) => <span key={prerequisite}>
+                {i > 0 && ' · '}<a href={href('/hoc/' + prerequisite)}>{ALL_LESSONS.find(l => l.id === prerequisite)?.title}</a>
+              </span>)}
+            </div>}
+            {!!lesson.exerciseIds?.length && <button className="btn small" style={{ marginTop: 12 }} onClick={() => document.querySelector('.decision-practice')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Đến bài tập thực chiến ↓</button>}
           </div>
           {compact && (
             <details className="card tight lesson-toc">
@@ -256,6 +265,10 @@ export function LessonPage({ id }: { id: string }) {
           </div>
         )}
       </div>
+      {!!lesson.exerciseIds?.length && <DecisionPractice key={lesson.id} exercises={lesson.exerciseIds.flatMap(exerciseId => {
+        const exercise = DECISION_EXERCISES.find(e => e.id === exerciseId);
+        return exercise ? [exercise] : [];
+      })} />}
     </div>
   );
 }

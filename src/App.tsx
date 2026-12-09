@@ -18,6 +18,7 @@ import { LandingNotFound, LandingSkeleton, WelcomeSkeleton } from './landing/Ske
 import { BOARD_THEMES, getChessPieces, normalizeChessAppearance } from './lib/chessAppearance';
 import { ChessAppearanceContext } from './components/ChessAppearance';
 import { ChessAppearancePicker } from './components/ChessAppearancePicker';
+import { OPENING_STUDY_CATALOG } from './data/openingStudyCatalog';
 
 // phần cờ tướng và hai trang giới thiệu được tải riêng khi cần
 const XqRoutes = lazy(() => import('./xiangqi/XqRoutes'));
@@ -25,6 +26,8 @@ const Welcome = lazy(() => import('./landing/Welcome'));
 const ChessLanding = lazy(() => import('./landing/ChessLanding'));
 const XqLanding = lazy(() => import('./landing/XqLanding'));
 const ChessAnalysis = lazy(() => import('./analysis/ChessAnalysisRoute'));
+const OpeningStudyPage = lazy(() => import('./pages/OpeningStudyPage'));
+const OpeningExpansionPage = lazy(() => import('./pages/OpeningExpansionPage'));
 const XQ = '/co-tuong';
 
 type Game = 'chess' | 'xq';
@@ -64,6 +67,8 @@ function chessPage(section: string, id: string | undefined, query: URLSearchPara
     case 'hoc':
       return id ? <LessonPage key={id} id={id} /> : <Library category={query.get('muc') ?? undefined} />;
     case 'khai-cuoc':
+      if (id && query.has('bien')) return <Suspense fallback={<div className="empty-state">Đang mở biến khai cuộc…</div>}><OpeningExpansionPage key={id + ':' + query.get('bien')} parentId={id} id={query.get('bien')!} /></Suspense>;
+      if (id && OPENING_STUDY_CATALOG.some(study => study.id === id)) return <Suspense fallback={<div className="empty-state">Đang mở chuyên đề khai cuộc…</div>}><OpeningStudyPage key={id} id={id} /></Suspense>;
       return id ? <OpeningPage key={id} id={id} /> : <Openings />;
     case 'van-co':
       return id ? <GamePage key={id} id={id} /> : <Games />;
@@ -140,7 +145,8 @@ export function App() {
   }, [game, intro]);
 
   // lượt xem trang cho Google Analytics, sau khi đã đặt document.title ở trên
-  const routeKey = route.path.join('/');
+  const variationId = game === 'chess' && section === 'khai-cuoc' ? route.query.get('bien') : null;
+  const routeKey = route.path.join('/') + (variationId !== null ? '?bien=' + encodeURIComponent(variationId) : '');
   useEffect(() => {
     trackPageView();
   }, [routeKey]);
@@ -250,7 +256,7 @@ export function App() {
       </header>
       <main className="main">
         {/* đổi trang thì xóa trạng thái lỗi cũ */}
-        <ErrorBoundary key={route.path.join('/')}>{page}</ErrorBoundary>
+        <ErrorBoundary key={routeKey}>{page}</ErrorBoundary>
       </main>
       <footer className="footer">
         <a href={href('/gioi-thieu/' + (game === 'xq' ? 'co-tuong' : 'co-vua'))}>Giới thiệu Kỳ Đạo</a> · <a href={href('/')}>Chọn môn cờ</a>

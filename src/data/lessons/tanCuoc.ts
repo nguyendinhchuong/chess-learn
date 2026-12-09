@@ -17,7 +17,7 @@ export const LESSONS: Lesson[] = [
         heading: 'Vua trở thành chiến binh',
         body: `Ở khai cuộc và trung cuộc, Vua phải trốn sau lá chắn tốt. Nhưng khi Hậu và phần lớn quân đã được đổi, nguy cơ bị chiếu hết giảm mạnh – lúc đó **Vua trở thành một quân tấn công mạnh**, giá trị tương đương khoảng 4 điểm.
 
-Việc đầu tiên trong hầu hết các tàn cuộc: **đưa Vua về trung tâm**. Từ trung tâm, Vua có thể nhanh chóng đến bất kỳ cánh nào – để hỗ trợ tốt của mình hoặc ăn tốt của đối phương.
+Một ưu tiên trong nhiều tàn cuộc là **kích hoạt Vua**. Trung tâm thường là điểm xuất phát tốt để hỗ trợ tốt hoặc tấn công mục tiêu, nhưng đôi khi Vua cần chặn tốt thông ở cánh hay tránh các đòn chiếu. Đổi Hậu không tự động khiến mọi đường tiến của Vua an toàn.
 
 Ở ví dụ bên cạnh, cả hai bên đều đưa Vua lên. Đen nhanh hơn một nhịp và Vua Đen đã đứng ở d5 – rất hoạt động.`,
         tip: 'Khi bàn cờ đã thưa quân, câu hỏi đầu tiên luôn là: “Vua của mình đã ở đúng chỗ chưa?”',
@@ -38,12 +38,12 @@ Việc đầu tiên trong hầu hết các tàn cuộc: **đưa Vua về trung t
         heading: 'Tốt thông là linh hồn của tàn cuộc',
         body: `**Tốt thông** là tốt không còn tốt đối phương nào cản đường hoặc kiểm soát các ô phía trước nó (trên cột của nó và hai cột bên cạnh). Trong tàn cuộc, tốt thông là vũ khí chiến thắng số một.
 
-Nimzowitsch có câu nổi tiếng: **“Tốt thông phải được đẩy lên!”** Mỗi bước tiến của tốt thông buộc quân đối phương phải lo chặn nó, khiến chúng trở nên thụ động.
+**Tốt thông tiến đúng lúc sẽ tạo sức ép phong cấp.** Trước khi đẩy, hãy kiểm tra tốt có được hỗ trợ không, ô phía trước có bị phong tỏa không, và đối phương có đòn chiếu hoặc phản công nào. Đôi khi giữ tốt lại để cải thiện Vua hoặc Xe hiệu quả hơn.
 
 Ghi nhớ thêm:
 - Tốt thông **càng xa** Vua đối phương càng nguy hiểm.
 - Hai tốt thông **liên kết** (đứng cạnh nhau) cực kỳ mạnh.
-- Quân tốt nhất để **chặn** tốt thông là Mã; tệ nhất là Hậu (quá phí).`,
+- **Mã** thường là quân phong tỏa tốt vì vẫn hoạt động khi đứng trước tốt; chọn quân chặn còn tùy vị trí, đôi khi Vua hoặc Xe phù hợp hơn.`,
         diagram: {
           fen: '6k1/5ppp/8/3P4/8/8/5PPP/6K1 w - - 0 1',
           arrows: ['d5d8'],
@@ -52,8 +52,8 @@ Ghi nhớ thêm:
         },
       },
       {
-        heading: 'Hơn quân thì đổi quân, kém quân thì đổi tốt',
-        body: `Khi em hơn vật chất, hãy **đổi quân** (đặc biệt là quân lớn) để đơn giản hóa – ưu thế sẽ càng rõ rệt. Nhưng **đừng đổi tốt**, vì cuối cùng chính tốt mới phong được Hậu.
+        heading: 'Đổi quân để đạt tàn cuộc thuận lợi',
+        body: `Khi em hơn vật chất, **đổi quân** thường giảm phản công và giúp chuyển hóa ưu thế. Tuy nhiên, hãy tính tàn cuộc còn lại: tránh đổi vào thế hòa, mất hoạt động Vua hoặc để tốt thông đối phương trở nên nguy hiểm. Giữ đủ tốt để tạo cơ hội phong cấp, nhưng vẫn có thể đổi tốt để tạo tốt thông hoặc loại mục tiêu phản công.
 
 Ngược lại, bên kém quân nên **đổi tốt**: nếu bên mạnh hết tốt, nhiều khi họ không thể chiếu hết dù hơn cả một quân nhẹ (ví dụ: Vua + Mã hoặc Vua + Tượng không thể chiếu hết Vua trơ trọi).
 
@@ -87,11 +87,11 @@ Ví dụ bên cạnh: Tượng chống Mã với tốt ở cả hai cánh – T�
       },
       {
         heading: 'Không vội vàng & nguyên tắc hai điểm yếu',
-        body: `Trong tàn cuộc thuận lợi, em thường **không cần vội**. Đối phương không có phản công, nên hãy:
+        body: `Trong tàn cuộc thuận lợi, **nếu đối phương chưa có phản công và ưu thế không mất đi**, em thường không cần vội. Khi đó hãy:
 - Cải thiện tất cả các quân (đặc biệt là Vua) trước khi hành động.
 - Thực hiện các nước “có ích không mất gì” để xem đối phương có mắc sai lầm.
 
-**Nguyên tắc hai điểm yếu:** một điểm yếu thường có thể được phòng thủ. Hãy tạo ra **điểm yếu thứ hai** ở cánh khác – bên phòng thủ sẽ không thể giữ cả hai cùng lúc. Tốt thông bên ngoài chính là một dạng “điểm yếu thứ hai” mà đối phương phải canh chừng.`,
+**Nguyên tắc hai điểm yếu:** một điểm yếu thường có thể được phòng thủ. Tạo thêm **điểm yếu thứ hai** ở cánh khác có thể kéo giãn lực lượng đối phương, nhất là khi quân em chuyển cánh nhanh hơn. Tốt thông bên ngoài là một mục tiêu thứ hai mà đối phương phải canh chừng.`,
         tip: 'Trong tàn cuộc, kiên nhẫn là sức mạnh. Một nước chờ đúng lúc nhiều khi quan trọng hơn một nước tấn công.',
         diagram: {
           fen: '8/8/6p1/P2k3p/8/3K4/6PP/8 w - - 0 1',
@@ -101,11 +101,11 @@ Ví dụ bên cạnh: Tượng chống Mã với tốt ở cả hai cánh – T�
       },
     ],
     keyTakeaways: [
-      'Đưa Vua về trung tâm ngay khi Hậu đã được đổi.',
-      'Tốt thông phải được đẩy; tốt thông càng xa càng mạnh.',
-      'Hơn quân: đổi quân, giữ tốt. Kém quân: đổi tốt.',
+      'Kích hoạt Vua khi an toàn; chọn đường theo mục tiêu và tốt thông, không chỉ theo trung tâm.',
+      'Đẩy tốt thông đúng lúc, giữ hỗ trợ và kiểm tra khả năng phong tỏa của đối phương.',
+      'Đổi quân hoặc tốt theo kết quả tàn cuộc còn lại, không chỉ theo số điểm vật chất.',
       'Tạo điểm yếu thứ hai để kéo căng hàng phòng thủ đối phương.',
-      'Không vội vàng: cải thiện quân trước, hành động sau.',
+      'Khi ưu thế bền vững và đối phương chưa có phản công, cải thiện quân trước khi hành động.',
     ],
   },
 
@@ -119,7 +119,7 @@ Ví dụ bên cạnh: Tượng chống Mã với tốt ở cả hai cánh – T�
     icon: '👸',
     minutes: 10,
     intro:
-      'Vua + Hậu chống Vua trơ trọi là thế thắng chắc chắn – nhưng chỉ khi em biết kỹ thuật! Rất nhiều người chơi đã để hòa vì không biết cách hoặc vô tình để đối thủ hết nước đi (pat). Bài này dạy em một phương pháp đơn giản, dễ nhớ và luôn chiếu hết trong khoảng 10 nước.',
+      'Vua + Hậu chống Vua trơ trọi là thế thắng chắc chắn – nhưng chỉ khi em biết kỹ thuật! Rất nhiều người chơi đã để hòa vì không biết cách hoặc vô tình để đối thủ hết nước đi (pat). Bài này dạy em cách thu hẹp vùng hoạt động của Vua đối phương rồi phối hợp Vua và Hậu để chiếu hết; số nước phụ thuộc vị trí và cách thực hiện.',
     sections: [
       {
         heading: 'Mục tiêu: dồn Vua ra mép bàn',
@@ -910,7 +910,7 @@ Nhưng **1.b6!!** tạo ra tốt thông bằng cách hy sinh hai tốt:
       },
       {
         heading: 'Hai tốt thông liên kết',
-        body: `**Hai tốt thông liên kết** (đứng cạnh nhau) là lực lượng khủng khiếp trong tàn cuộc: chúng bảo vệ lẫn nhau và cùng tiến lên. Một quy tắc đáng nhớ: **hai tốt thông liên kết ở hàng 6 thắng được một Xe** (nếu Vua đối phương không ở gần).
+        body: `**Hai tốt thông liên kết** (ở hai cột cạnh nhau) có thể hỗ trợ nhau tiến lên và tạo sức ép lớn trong tàn cuộc. **Hai tốt thông liên kết ở hàng 6 thường thắng được một Xe** khi Vua đối phương ở xa và Xe không thể bắt ngay một tốt hoặc tạo phản đòn. Hãy kiểm tra lượt đi và các nước chiếu; hai tốt đứng cùng hàng chưa trực tiếp bảo vệ nhau.
 
 Bên cạnh: Xe Đen không thể chặn cả hai tốt. Dù Xe bắt một tốt, tốt còn lại sẽ phong Hậu.`,
         diagram: {
@@ -931,7 +931,7 @@ Bên cạnh: Xe Đen không thể chặn cả hai tốt. Dù Xe bắt một tố
       'Tốt thông bên ngoài kéo Vua đối phương ra xa, mở đường cho Vua mình tấn công.',
       'Đột phá 3 chống 3: đánh vào tốt giữa, rồi hy sinh tốt ở phía bị bắt.',
       'Đột phá chỉ thành công khi Vua đối phương ở ngoài hình vuông.',
-      'Hai tốt thông liên kết ở hàng 6 thắng được một Xe.',
+      'Hai tốt thông liên kết ở hàng 6 thường thắng Xe nếu Vua đối phương ở xa và không có đòn bắt tốt hay phản công ngay.',
     ],
   },
 
@@ -1120,12 +1120,12 @@ Sai lầm phổ biến nhất là **phòng thủ thụ động**: đặt Xe ở 
     id: 'tc-xe-sau-tot-thong',
     category: 'tan-cuoc',
     title: 'Quy tắc Tarrasch & Xe hoạt động',
-    subtitle: '“Xe phải đứng sau tốt thông” – và vì sao Xe cần tự do',
+    subtitle: 'Xe sau tốt thông: một chỉ dẫn hữu ích cần xét theo thế cờ',
     level: 3,
     icon: '🚂',
     minutes: 12,
     intro:
-      'Siegbert Tarrasch, một trong những nhà lý luận vĩ đại nhất, để lại một quy tắc ngắn gọn mà vô cùng hữu ích: **“Xe phải đứng sau tốt thông – dù là tốt của mình hay của đối phương”**. Bài học này giải thích quy tắc ấy và các nguyên tắc về tính hoạt động của Xe trong tàn cuộc.',
+      'Quy tắc Tarrasch khuyên đặt **Xe sau tốt thông – của mình hoặc của đối phương**. Đây là định hướng thường hữu ích, cần kết hợp với vị trí hai Vua, mức tiến của tốt và khả năng chiếu từ bên cạnh. Bài học này giải thích vì sao tính hoạt động của Xe quan trọng trong tàn cuộc.',
     sections: [
       {
         heading: 'Xe sau tốt thông của mình',
@@ -1143,7 +1143,7 @@ Bên cạnh: Xe a1 của Trắng đứng sau tốt a5. Xe a8 của Đen bị tr�
       },
       {
         heading: 'Xe sau tốt thông của đối phương',
-        body: `Quy tắc cũng đúng với bên phòng thủ: **Xe nên đứng sau tốt thông của đối phương**.
+        body: `Bên phòng thủ cũng thường muốn **đặt Xe sau tốt thông của đối phương** để gây sức ép dọc cột; hãy so sánh với cách chặn trước hoặc chiếu ngang trong thế cụ thể.
 
 Bên cạnh là cấu trúc rất hay gặp: tốt a7 của Trắng được Xe a8 hỗ trợ từ phía trước, còn Xe Đen đứng sau ở a2. Kết quả: Xe Trắng **bị kẹt** trước tốt (nếu Xe rời đi, Đen bắt a7), Vua Trắng muốn đến hỗ trợ thì liên tục bị chiếu. Đây là thế phòng thủ rất vững cho Đen.
 
@@ -1191,9 +1191,9 @@ Nhiều kiện tướng sẵn sàng **hy sinh một tốt** để Xe được ho
       },
     ],
     keyTakeaways: [
-      'Xe đứng sau tốt thông – của mình lẫn của đối phương (Tarrasch).',
-      'Xe đứng trước tốt của mình thường bị kẹt; Vua đối phương nên đứng g7/h7 để tránh đòn xiên.',
-      'Xe chủ động đáng giá hơn một tốt; tránh phòng thủ thụ động.',
+      'Xe thường hoạt động tốt sau tốt thông (Tarrasch); kiểm tra vị trí Vua và các đòn chiếu để chọn cách bố trí.',
+      'Trong mẫu Xe kẹt trước tốt a7, g7/h7 là ô trú quen thuộc giúp Vua phòng thủ tránh xiên.',
+      'Hoạt động của Xe có thể bù một tốt; chỉ thí tốt sau khi kiểm tra cách giữ phản công.',
       'Dùng Xe cắt Vua đối phương khỏi tốt thông.',
     ],
   },
@@ -1214,7 +1214,7 @@ Nhiều kiện tướng sẵn sàng **hy sinh một tốt** để Xe được ho
         heading: 'Tượng khác màu: vua của hòa cờ',
         body: `Khi mỗi bên chỉ còn một Tượng và hai Tượng đi trên **ô khác màu**, bên phòng thủ có một vũ khí cực mạnh: Tượng của họ kiểm soát những ô mà Tượng đối phương **không bao giờ** chạm tới được.
 
-Kết quả: hơn một tốt hầu như luôn hòa, và **thậm chí hơn hai tốt** cũng thường hòa nếu bên phòng thủ dựng được pháo đài.
+Vì vậy, trong tàn cuộc chỉ còn Tượng và tốt, bên kém một tốt thường có cơ hội hòa tốt; **thậm chí kém hai tốt** vẫn có thể giữ hòa bằng pháo đài. Kết quả phụ thuộc vị trí Vua, mức tiến và khoảng cách giữa các tốt thông, cùng khả năng dựng phong tỏa.
 
 Bên cạnh: Trắng hơn một tốt, nhưng Đen đặt Vua và Tượng kiểm soát ô **e5** (ô đen). Tượng ô trắng của Trắng không thể đuổi chúng đi. Tốt e4 vĩnh viễn không tiến lên được.`,
         diagram: {
@@ -1227,7 +1227,7 @@ Bên cạnh: Trắng hơn một tốt, nhưng Đen đặt Vua và Tượng kiể
         heading: 'Kỹ thuật phòng thủ với Tượng khác màu',
         body: `- **Vua phòng thủ** đứng chặn trước tốt, trên ô **cùng màu với Tượng của mình** – Tượng đối phương không thể chiếu hay đuổi nó.
 - **Tượng phòng thủ** kiểm soát các ô trên đường tiến của tốt. Nếu cần, sẵn sàng **hy sinh Tượng lấy tốt cuối cùng** – Vua + Tượng không chiếu hết được.
-- Ngay cả khi đối phương hơn hai tốt: nếu hai tốt liền nhau hoặc chỉ cách một cột, bên phòng thủ thường dựng được pháo đài; tốt cách xa nhau (từ hai cột trở lên) mới thật sự nguy hiểm.
+- Khi đối phương hơn hai tốt, tốt thông xa nhau thường khó chặn hơn. Tuy vậy, tốt liên kết đã tiến sâu cũng rất nguy hiểm; phải kiểm tra các ô phong tỏa cụ thể và khả năng hỗ trợ của Vua.
 
 Ngược lại, như em đã học ở bài Tượng: **trong trung cuộc**, Tượng khác màu lại **có lợi cho bên tấn công**.`,
         tip: 'Khi đang thua quân, hãy tìm cách đổi quân để đạt Tượng khác màu – đó là “phao cứu sinh” nổi tiếng.',
@@ -1298,11 +1298,11 @@ Thế cờ y hệt, chỉ khác màu Tượng – nhưng kết quả hoàn toàn
     icon: '🪜',
     minutes: 12,
     intro:
-      'Một tốt đã lên hàng 7, sắp phong cấp, và đối thủ chỉ có một Hậu. Thắng hay hòa? Câu trả lời phụ thuộc vào **loại tốt**: tốt trung tâm và tốt Mã thường thua, còn tốt Xe và tốt Tượng (cột a, c, f, h) thường hòa nhờ những thủ thuật hòa pat tinh tế.',
+      'Một tốt đã lên hàng 7, được Vua hỗ trợ, và bên kia có Hậu cùng Vua. Thắng hay hòa? Khi Hậu kịp kiểm soát phong cấp và Vua bên có Hậu còn xa, **loại tốt** rất quan trọng: tốt trung tâm và tốt Mã thường thua, còn tốt Xe và tốt Tượng (cột a, c, f, h) có những thủ thuật hòa pat. Vị trí cụ thể và lượt đi vẫn quyết định kết quả.',
     sections: [
       {
         heading: 'Ý tưởng: ép Vua đứng trước tốt',
-        body: `Hậu không thể một mình ngăn tốt mãi mãi – cần Vua giúp. Nhưng Vua ở xa, mỗi nhịp đều quý.
+        body: `Hậu thường cần Vua hỗ trợ để ép thắng khi tốt đã ở hàng 7 và được Vua đối phương bảo vệ. Nếu Vua bên có Hậu còn xa, mỗi nhịp đều quý.
 
 Kỹ thuật “**bậc thang**”: Hậu chiếu và ghim liên tục cho tới khi **Vua đối phương buộc phải đứng ngay trước tốt** (ô phong cấp). Lúc đó tốt bị chặn bởi chính Vua của mình – Trắng có **một nhịp** để đưa Vua tiến lên một bước. Lặp lại quá trình này cho tới khi Vua Trắng đến gần, rồi ăn tốt hoặc chiếu hết.`,
         diagram: {
@@ -1364,7 +1364,7 @@ Với **tốt Xe** (cột a, h), tương tự: Vua phòng thủ đứng trong g�
       },
     ],
     keyTakeaways: [
-      'Hậu thắng tốt trung tâm và tốt Mã ở hàng 7 bằng kỹ thuật bậc thang.',
+      'Khi kịp khống chế phong cấp, Hậu thường thắng tốt trung tâm và tốt Mã ở hàng 7 bằng kỹ thuật bậc thang.',
       'Mỗi lần Vua đối phương bị ép đứng trước tốt, Vua mình tiến một bước.',
       'Tốt Tượng và tốt Xe ở hàng 7 thường hòa nhờ thủ thuật hòa pat.',
     ],
@@ -1700,7 +1700,7 @@ Còn nếu đến lượt Đen, Đen không còn nước đi hợp lệ nào và
     sections: [
       {
         heading: 'Tượng tốt và Tượng xấu',
-        body: `Một Tượng bị chính các tốt của mình chặn đường (tốt đứng trên **ô cùng màu** với Tượng) gọi là **Tượng xấu**. Tượng xấu thụ động, gần như chỉ còn làm nhiệm vụ bảo vệ tốt.
+        body: `Một Tượng có các tốt trung tâm cố định trên **ô cùng màu** với nó thường được gọi là **Tượng xấu**. Nó dễ bị hạn chế hoặc phải bảo vệ tốt, nhưng vẫn có thể hữu ích nếu hoạt động ngoài chuỗi tốt, giữ ô quan trọng hoặc dựng pháo đài.
 
 Bên cạnh: mọi tốt Đen (a6, b5, d5, e6, f7, g6, h7) đều nằm trên ô trắng – đúng màu của Tượng c8. Tượng Đen hầu như không có việc gì để làm. Ngược lại, Mã c5 của Trắng đứng trên một **tiền đồn**: không tốt Đen nào đuổi được nó (tốt b và tốt d đã đi qua), và từ đó Mã tấn công a6, e6.`,
         tip: 'Quy tắc vàng: hãy đặt tốt trên **ô khác màu** với Tượng của mình. Khi đó tốt khống chế một màu ô, Tượng khống chế màu còn lại – hai bên bổ sung cho nhau.',
@@ -1730,7 +1730,7 @@ Bên cạnh: chỉ với một nước, Tượng e3 có mặt ở cánh Hậu (c
         body: `Mã thường mạnh hơn Tượng khi:
 - Thế cờ **đóng**: chuỗi tốt khóa chặt các đường chéo của Tượng.
 - Mã có **tiền đồn** – ô được tốt bảo vệ mà tốt đối phương không thể đuổi đi.
-- Tất cả tốt nằm ở **một cánh**: tầm xa của Tượng không còn ý nghĩa, còn Mã tấn công được cả ô trắng lẫn ô đen.
+- Tất cả tốt nằm ở **một cánh**: lợi thế tầm xa của Tượng thường giảm, còn Mã có thể tấn công cả ô trắng lẫn ô đen.
 - Tượng đối phương là **Tượng xấu**.
 
 Ví dụ ở phần 1 hội tụ gần đủ các yếu tố này: Mã ở tiền đồn c5 chống một Tượng bị chính tốt của mình giam cầm.`,

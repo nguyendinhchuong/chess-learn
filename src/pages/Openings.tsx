@@ -7,20 +7,17 @@ import { StepControls, useLine, useArrowKeys, moveLabel, safeLine, GuideBox, use
 import { href, navigate } from '../lib/router';
 import { useStored } from '../lib/storage';
 import { START_FEN } from '../engine/board';
+import { OPENING_STUDY_CATALOG } from '../data/openingStudyCatalog';
+import { OpeningStudyLinks } from '../components/OpeningStudyLinks';
+import { OPENING_EXPANSION_CATALOG, openingExpansionPath } from '../data/openingExpansionCatalog';
+import { OpeningExpansionLinks } from '../components/OpeningExpansionLinks';
+import { OpeningCard } from '../components/OpeningCard';
 
 const FAMILY: Record<Opening['family'], { title: string; desc: string }> = {
   e4: { title: 'Khai cuộc Tốt Vua (1.e4)', desc: 'Thế cờ mở, nhiều chiến thuật – rất tốt để rèn khả năng tấn công.' },
   d4: { title: 'Khai cuộc Tốt Hậu (1.d4)', desc: 'Thế cờ đóng hơn, giàu ý tưởng chiến lược và cấu trúc tốt.' },
   flank: { title: 'Khai cuộc cánh (1.c4, 1.Nf3…)', desc: 'Kiểm soát trung tâm từ xa, linh hoạt chuyển đổi hệ thống.' },
 };
-
-function firstMoves(o: Opening, plies = 6) {
-  const line = safeLine(o.moves);
-  const n = Math.min(plies, line.sans.length);
-  let s = '';
-  for (let i = 0; i < n; i++) s += (i % 2 === 0 ? `${i / 2 + 1}.` : '') + line.sans[i] + ' ';
-  return { text: s.trim(), fen: line.fens[n] };
-}
 
 export function Openings() {
   const [side, setSide] = useState<'all' | 'white' | 'black'>('all');
@@ -47,6 +44,7 @@ export function Openings() {
           </button>
         ))}
       </div>
+      <OpeningStudyLinks studies={OPENING_STUDY_CATALOG.filter(study => side === 'all' || study.forSide === side)} />
       {(Object.keys(FAMILY) as Opening['family'][]).map((fam) => {
         const items = list.filter((o) => o.family === fam);
         if (!items.length) return null;
@@ -59,27 +57,11 @@ export function Openings() {
               </div>
             </div>
             <div className="grid cols-2">
-              {items.map((o) => {
-                const fm = firstMoves(o);
-                return (
-                  <a key={o.id} className="game-card" href={href('/khai-cuoc/' + o.id)}>
-                    <div className="gc-board">
-                      <Board fen={fm.fen} showCoords={false} orientation={o.forSide === 'black' ? 'black' : 'white'} />
-                      <div>
-                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
-                          <span className="tag">{o.eco}</span>
-                          <span className={'tag ' + (o.forSide === 'white' ? 'amber' : 'blue')}>Cho {o.forSide === 'white' ? 'Trắng' : 'Đen'}</span>
-                          {seen.includes(o.id) && <span className="tag green">✓ Đã xem</span>}
-                        </div>
-                        <h3 style={{ margin: '4px 0 0' }}>{o.name}</h3>
-                        <div className="small muted">{o.nameEn}</div>
-                        <div className="line-moves">{fm.text}</div>
-                        <Stars n={o.difficulty} />
-                      </div>
-                    </div>
-                  </a>
-                );
-              })}
+              {items.map(o => <OpeningCard key={o.id}
+                to={'/khai-cuoc/' + o.id} title={o.name} subtitle={o.nameEn}
+                moves={o.moves} previewPlies={6} forSide={o.forSide} badge={o.eco}
+                seen={seen.includes(o.id)} footer={<Stars n={o.difficulty} />}
+              />)}
             </div>
           </section>
         );
@@ -142,7 +124,13 @@ export function OpeningPage({ id }: { id: string }) {
   };
 
   const selValue = sel.kind === 'main' ? 'main' : `${sel.kind}:${sel.i}`;
+  const expansions = OPENING_EXPANSION_CATALOG.filter(item => item.parentId === o.id);
   const pickLine = (v: string, scroll = false) => {
+    if (v.startsWith('study:')) {
+      const study = expansions.find(item => item.id === v.slice(6));
+      if (study) navigate(openingExpansionPath(study));
+      return;
+    }
     if (v === 'main') setSel({ kind: 'main' });
     else {
       const [k, i] = v.split(':');
@@ -181,6 +169,9 @@ export function OpeningPage({ id }: { id: string }) {
             Đang xem:
             <select value={selValue} onChange={(e) => pickLine(e.target.value)} aria-label="Chọn diễn biến">
               <option value="main">📜 Diễn biến chính ({mainLine.sans.length} nửa nước)</option>
+              {expansions.length > 0 && <optgroup label="Biến có bài tập thực chiến">
+                {expansions.map(study => <option key={study.id} value={'study:' + study.id}>{study.title}</option>)}
+              </optgroup>}
               {o.variations.length > 0 && (
                 <optgroup label="Các biến">
                   {o.variations.map((v, i) => (
@@ -241,6 +232,8 @@ export function OpeningPage({ id }: { id: string }) {
       </div>
 
       {/* Kiến thức chung: đặt bên dưới để không làm phân tán khi học từng nước */}
+      <OpeningExpansionLinks openingId={o.id} />
+      <OpeningStudyLinks studies={OPENING_STUDY_CATALOG.filter(study => study.relatedOpeningIds.includes(o.id))} />
       <section className="knowledge">
         <h2>📚 Kiến thức chung về khai cuộc</h2>
         <div className="knowledge-grid">

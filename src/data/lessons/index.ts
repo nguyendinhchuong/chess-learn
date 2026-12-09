@@ -3,8 +3,9 @@ import { LESSONS as NHAP_MON } from './nhapMon';
 import { LESSONS as CHIEN_THUAT } from './chienThuat';
 import { LESSONS as CHIEN_LUOC } from './chienLuoc';
 import { LESSONS as TAN_CUOC } from './tanCuoc';
+import { ADVANCED_LESSONS } from './advanced';
 
-export const ALL_LESSONS: Lesson[] = [...NHAP_MON, ...CHIEN_THUAT, ...CHIEN_LUOC, ...TAN_CUOC];
+export const ALL_LESSONS: Lesson[] = [...NHAP_MON, ...CHIEN_THUAT, ...CHIEN_LUOC, ...TAN_CUOC, ...ADVANCED_LESSONS];
 
 export const CATEGORY_INFO: Record<LessonCategory, { title: string; icon: string; description: string; color: string }> = {
   'nhap-mon': { title: 'Nhập môn', icon: '🌱', description: 'Luật chơi, cách đi quân, giá trị quân và những đòn chiếu hết căn bản.', color: 'green' },

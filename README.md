@@ -36,6 +36,78 @@ Bộ e2e (`e2e/`) mở từng bài học, xem đến nước cuối của mọi 
 - **Chơi với bạn** (`#/phong`, `#/co-tuong/phong`): tạo phòng (chọn màu quân và thời gian: không giới hạn, 3+2 … 30+0), gửi đường dẫn hoặc mã phòng 6 ký tự cho bạn bè rồi chơi trực tuyến. Máy chủ phòng kiểm tra từng nước bằng chính bộ luật cờ của ứng dụng, giữ đồng hồ (hai nước đầu không tính giờ, hết giờ bị xử thua kể cả khi không ai bấm gì), đề nghị hòa, xin thua, ván mới đổi màu. Hết ván hiện hộp thoại kết quả cho cả người chơi lẫn người xem (tỉ số, lý do, thời gian còn lại, số nước; bấm ván mới ngay trong hộp thoại; nút “Kết quả” mở lại). Tải lại trang hay rớt mạng vẫn quay về đúng chỗ ngồi; người thứ ba mở đường dẫn thì được xem. Phòng bỏ không 3 ngày bị xóa. Xem mục **Máy chủ phòng chơi** bên dưới.
 - **Biên bản và phân tích ván** (`#/phong/phan-tich`, `#/co-tuong/phong/phan-tich`): ván “Chơi với bạn” vừa kết thúc có nút **Tải biên bản** (tệp `.pgn`), **Chép** và **Phân tích ván** (trong khung biên bản và hộp thoại kết quả; khi đang chơi thì không có, để không ai nhờ máy giúp). Mỗi ván của người chơi tự lưu vào danh sách “Ván đã chơi gần đây” trên trình duyệt. Biên bản cờ vua là PGN chuẩn kèm đồng hồ từng nước `[%clk]` (mở được ở lichess, chess.com); cờ tướng theo quy ước PGN của xqbase (`[Game "Chinese Chess"]`, nước ICCS `H2-E2`) kèm ký hiệu Việt Nam trong lời bình. Trang phân tích nhận biên bản dán vào, chọn tệp hoặc kéo thả (đọc được PGN của trang khác, ký hiệu Việt Nam `P2-5`, chữ Hán `炮二平五`; biên bản của môn kia tự chuyển sang đúng trang), máy chấm từng thế cờ rồi tổng kết cho **cả hai bên**: độ chính xác chung và theo khai cuộc/trung cuộc/tàn cuộc, số nước theo từng loại, thời gian nghĩ, biểu đồ cơ hội thắng (bấm để nhảy tới nước), bước ngoặt quyết định, diễn biến ván đấu bằng lời, và **bài học rút ra** cho từng người – để mất quân, ăn quân mắc bẫy, bỏ lỡ chiếu hết/đòn ăn quân, để đối thủ chiếu hết, không trừng phạt sai lầm, không chuyển hóa ưu thế, sai lầm khi thiếu giờ hoặc đi vội, xin thua quá sớm, nhập thành muộn/Xe xuất chậm… – mỗi bài học kèm nước ví dụ trong ván (bấm để xem trên bàn cờ với mũi tên nước nên đi và nước đáp của đối thủ), lời khuyên và bài học nên ôn trong thư viện. Kết quả phân tích được lưu đệm nên mở lại không phải chờ.
 
+## Bốn chuyên đề thực chiến nâng cao
+
+Thư viện `#/hoc` có thêm bốn bài cấp 5: tính toán chọn lọc, thời điểm đột phá tốt, phòng thủ thực chiến và tàn cuộc Xe nâng cao (`src/data/lessons/advanced.ts`). Các bài liên kết kiến thức nền hiện có, không dạy lại các định nghĩa chiến thuật, IQP, Carlsbad, Lucena hay Philidor.
+
+Mỗi chuyên đề có một ví dụ phân tích và ba bài tập quyết định (`src/data/decisionExercises.ts`). Người học chọn ứng viên, đọc phản biện, xem từng nước và luyện tiếp với máy. Một bài có thể chấp nhận nhiều đáp án; phương án chưa đạt mục tiêu không nhất thiết là nước thua. Tiến độ lưu trên trình duyệt, riêng với cờ thế thắng/chiếu hết. Có lối vào từ trang `#/co-the`.
+
+Bằng chứng nằm trong `tests/fixtures/advanced-stockfish.json` (24 ứng viên, Stockfish 18 lite, một luồng, độ sâu 18, điểm theo bên đến lượt ở FEN gốc) và `advanced-tablebase.json` (31 vị trí, Lichess Syzygy). Bảng tàn cuộc ghi kết quả theo bên đến lượt ở **mỗi vị trí**, kể cả vị trí sau nước đi; không được đảo nhầm góc nhìn. Kiểm thử thường xuyên phát lại toàn bộ biến, đối chiếu FEN ván gốc, liên kết bài học và kết quả chính xác của các biến tàn cuộc. Điểm máy gần 0 chỉ là ước lượng cân bằng, không được dùng làm chứng minh hòa.
+
+```bash
+npx vitest run tests/data-practical.test.ts
+npx vitest run scripts/verify-practical.test.ts --dir scripts
+# Chỉ khi cần làm mới bằng chứng tàn cuộc; yêu cầu mạng:
+REFRESH_TABLEBASE=1 npx vitest run scripts/verify-practical.test.ts --dir scripts -t refreshes
+# Sau khi làm mới, chạy lại data-practical để đối chiếu kết quả:
+npx vitest run tests/data-practical.test.ts
+npx playwright test e2e/practical-lessons.spec.ts
+```
+
+Các bài nền cũng đã điều chỉnh lời khuyên quá tuyệt đối về đổi quân, tốt cô lập, quân bị ghim, Vua hoạt động và tốt thông: luôn nêu điều kiện áp dụng hoặc ngoại lệ cần tính. Nguồn phương pháp, biên bản và thông tin kiểm chứng được lưu trong dữ liệu để đối chiếu nội bộ. Giao diện chuyên đề chỉ hiển thị nội dung bài học và bài tập; nhánh phân tích được phân biệt với nước thực tế của ván.
+
+## Tám chuyên đề gambit thực chiến
+
+Trang `#/khai-cuoc` liên kết Alien, Martian, Halloween, Vienna, Smith–Morra, Portuguese, Nakhmanson và Stafford. Mỗi chuyên đề có các nhánh minh họa, kế hoạch tấn công/phòng thủ cho cả hai bên và ba bài tập quyết định. Các chuyên đề liên quan được liên kết từ khai cuộc gốc; không thêm bản sao vào danh sách 19 khai cuộc. Dữ liệu chi tiết chỉ tải khi mở chuyên đề.
+
+Danh mục nằm ở `src/data/openingStudyCatalog.ts`, nội dung ở `src/data/openingStudies.ts`. Mỗi bài tập ghi chuỗi nước vào vị trí để tái tạo FEN, ba ứng viên và các biến có lời giảng. Giao diện chỉ trình bày bài học và bài tập; nguồn và bằng chứng phân tích được giữ nội bộ. Các nước đáp tốt khác vẫn được chấp nhận nếu đáp ứng mục tiêu bài tập.
+
+Kiểm chứng toàn bộ ứng viên và cập nhật bằng chứng bằng:
+
+```bash
+REFRESH_OPENING_EVIDENCE=1 npx vitest run scripts/verify-opening-studies.test.ts --dir scripts
+npx vitest run tests/data-opening-studies.test.ts
+npx playwright test e2e/opening-studies.spec.ts
+```
+
+Khi bỏ `REFRESH_OPENING_EVIDENCE`, lệnh kiểm chứng so kết quả mới với `tests/fixtures/opening-studies-stockfish.json`. Độ sâu hữu hạn chỉ cung cấp ước lượng; chuỗi minh họa không có nghĩa mọi nước đều bắt buộc. Báo cáo rà soát 19 khai cuộc nằm ở `docs/research/opening-audit-2026-12-08.json`.
+
+## Mười chín biến bổ sung trong các khai cuộc gốc
+
+Mỗi khai cuộc gốc có một biến bổ sung, mở từ mục **Biến khai cuộc và bài tập** hoặc danh sách **Đang xem**. Địa chỉ giữ quan hệ với khai cuộc gốc, ví dụ `#/khai-cuoc/italian?bien=italian-hungarian`. Mỗi biến có hai nhánh minh họa, cách chơi/phòng thủ của cả hai bên và hai bài tập (một bài cầm Trắng, một bài cầm Đen). Tiến độ bài tập được lưu riêng theo mã bài.
+
+| Khai cuộc | Biến bổ sung |
+|---|---|
+| Italian | Phòng thủ Hungary |
+| Ruy Lopez | Schliemann–Jaenisch |
+| Scotch | Scotland Bốn Mã |
+| King's Gambit | Gambit Tượng, phòng thủ Cổ điển |
+| Philidor | Nimzowitsch–Rellstab với Qd5 |
+| Sicilian | Moscow–Sokolsky với c4 |
+| French | Rubinstein–Fort Knox |
+| Caro-Kann | Tartakower với ...exf6 |
+| Scandinavian | Hậu về d8 (Valencian) |
+| Pirc | Sveshnikov với g3 |
+| London | Chống ...c5 và ...Qa5+ |
+| Queen's Gambit Declined | Lasker |
+| Queen's Gambit Accepted | Mannheim với Qa4+ |
+| Slav | Schlechter với ...g6 |
+| King's Indian | Averbakh |
+| Nimzo-Indian | Leningrad với Bg5 |
+| Grünfeld | Neo-Grünfeld, đổi d5 muộn |
+| Dutch | Leningrad–Carlsbad với Nh3 |
+| English | Hedgehog (Con nhím) |
+
+`openingExpansionCatalog.ts` chỉ chứa thông tin điều hướng; `openingExpansionLoaders.ts` tải riêng nội dung từng bài từ `src/data/openingExpansions/`. `OpeningStudyContent` dùng chung bàn cờ, kế hoạch và bài tập với tám chuyên đề gambit. Danh sách khai cuộc không tạo bản sao của các bài này. Nguồn nghiên cứu và bằng chứng kiểm chứng chỉ lưu nội bộ.
+
+```bash
+npx vitest run tests/data-opening-expansions.test.ts
+REFRESH_EXPANSION_EVIDENCE=1 npx vitest run scripts/verify-opening-expansions.test.ts --dir scripts
+npx playwright test e2e/opening-expansions.spec.ts
+```
+
+Bằng chứng trong `tests/fixtures/opening-expansions-stockfish.json` ghi 38 vị trí bài tập và 114 ứng viên ở độ sâu 18. Kiểm tra dữ liệu đối chiếu chuỗi vào thế cờ, tính hợp lệ của toàn bộ biến, ghi chú từng nước, cả hai màu quân và trùng vị trí với bài tập cũ. Việc gán đáp án phải xét cả mục tiêu câu hỏi và nội dung phản hồi, không suy diễn điểm máy thành kết quả chắc chắn của khai cuộc.
+
 ## Cờ tướng (`#/co-tuong/…`)
 
 Cùng định dạng và chức năng với phần cờ vua, tiến độ được lưu riêng:

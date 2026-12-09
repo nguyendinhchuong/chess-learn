@@ -11,6 +11,7 @@ import { cancelAnalysis, requestAnalysis } from '../engine/client';
 import { ChessPieceImage } from '../components/ChessAppearance';
 import { href } from '../lib/router';
 import { useStored, PuzzleRecord, PuzzleStats } from '../lib/storage';
+import { ALL_LESSONS } from '../data/lessons';
 import { playMoveSound, sounds } from '../lib/sound';
 
 const NO_STATS: PuzzleStats = { streak: 0, best: 0 };
@@ -58,6 +59,12 @@ export function Puzzles({ level: levelParam }: { level?: string }) {
         <p>
           {PUZZLES.length} thế cờ chọn lọc chia thành 6 cấp độ: từ chiếu hết 1 nước cho người mới học đến những bài sáng tác của Morphy, Loyd và đòn phối hợp 5 nước của các nhà vô địch thế giới. Mọi lời giải đều được máy kiểm chứng là duy nhất – hãy tự tính toán trước khi đi quân!
         </p>
+      </div>
+
+      <div className="card" style={{ marginBottom: 18 }}>
+        <h2>Luyện quyết định nâng cao</h2>
+        <p>12 bài chọn kế hoạch, so sánh biến, phòng thủ và giữ hòa; có phản biện cho từng phương án.</p>
+        <div className="btn-row">{ALL_LESSONS.filter(l => l.exerciseIds?.length).map(l => <a key={l.id} className="btn small wrap" href={href('/hoc/' + l.id)}>{l.title} →</a>)}</div>
       </div>
 
       {next && (

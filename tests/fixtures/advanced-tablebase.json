@@ -1,0 +1,2593 @@
+{
+  "provider": "Lichess Syzygy tablebase",
+  "checkedAt": "2026-12-08",
+  "positions": {
+    "8/8/8/4k3/8/4P3/5K2/r3R3 b - - 0 1": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F4k3%2F8%2F4P3%2F5K2%2Fr3R3%20b%20-%20-%200%201",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a1e1",
+          "san": "Rxe1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a2",
+          "san": "Ra2+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5e4",
+          "san": "Ke4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5d5",
+          "san": "Kd5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5f5",
+          "san": "Kf5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5f6",
+          "san": "Kf6",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "8/8/8/4k3/8/4P3/5K2/2r1R3 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F4k3%2F8%2F4P3%2F5K2%2F2r1R3%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 1,
+      "moves": [
+        {
+          "uci": "e1c1",
+          "san": "Rxc1",
+          "category": "loss",
+          "dtz": -4
+        },
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1f1",
+          "san": "Rf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1g1",
+          "san": "Rg1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1e2",
+          "san": "Re2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f1",
+          "san": "Kf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2e2",
+          "san": "Ke2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e1h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g1",
+          "san": "Kg1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g2",
+          "san": "Kg2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2f3",
+          "san": "Kf3",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g3",
+          "san": "Kg3",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "8/8/8/4k3/8/4P3/5K2/2R5 b - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F4k3%2F8%2F4P3%2F5K2%2F2R5%20b%20-%20-%200%202",
+      "category": "loss",
+      "dtz": -4,
+      "moves": [
+        {
+          "uci": "e5d5",
+          "san": "Kd5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5f5",
+          "san": "Kf5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5f6",
+          "san": "Kf6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e5e4",
+          "san": "Ke4",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "8/8/8/4k3/8/4P3/5K2/4r3 w - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F4k3%2F8%2F4P3%2F5K2%2F4r3%20w%20-%20-%200%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "f2e1",
+          "san": "Kxe1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f3",
+          "san": "Kf3",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f2g3",
+          "san": "Kg3",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e3e4",
+          "san": "e4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g2",
+          "san": "Kg2",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "8/8/8/4k3/8/4P3/8/4K3 b - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F4k3%2F8%2F4P3%2F8%2F4K3%20b%20-%20-%200%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "e5e4",
+          "san": "Ke4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e5d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e5f5",
+          "san": "Kf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e5d6",
+          "san": "Kd6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e5e6",
+          "san": "Ke6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e5f6",
+          "san": "Kf6",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "8/8/8/8/4k3/4P3/8/4K3 w - - 1 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F8%2F4k3%2F4P3%2F8%2F4K3%20w%20-%20-%201%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "e1d1",
+          "san": "Kd1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1f1",
+          "san": "Kf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1d2",
+          "san": "Kd2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1e2",
+          "san": "Ke2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1f2",
+          "san": "Kf2",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "8/8/8/8/4k3/4P3/3K4/8 b - - 2 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F8%2F4k3%2F4P3%2F3K4%2F8%20b%20-%20-%202%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "e4d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e4e5",
+          "san": "Ke5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e4f5",
+          "san": "Kf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e4f3",
+          "san": "Kf3",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "8/8/8/8/4k3/4P3/5K2/r3R3 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F8%2F4k3%2F4P3%2F5K2%2Fr3R3%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 1,
+      "moves": [
+        {
+          "uci": "e1a1",
+          "san": "Rxa1",
+          "category": "loss",
+          "dtz": -2
+        },
+        {
+          "uci": "e1f1",
+          "san": "Rf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1g1",
+          "san": "Rg1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1e2",
+          "san": "Re2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f1",
+          "san": "Kf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2e2",
+          "san": "Ke2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e1h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g2",
+          "san": "Kg2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e1b1",
+          "san": "Rb1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e1c1",
+          "san": "Rc1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g1",
+          "san": "Kg1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2g3",
+          "san": "Kg3",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "8/8/8/8/4k3/4P3/5K2/R7 b - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2F8%2F8%2F8%2F4k3%2F4P3%2F5K2%2FR7%20b%20-%20-%200%202",
+      "category": "loss",
+      "dtz": -2,
+      "moves": [
+        {
+          "uci": "e4d5",
+          "san": "Kd5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e4e5",
+          "san": "Ke5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e4f5",
+          "san": "Kf5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e4d3",
+          "san": "Kd3",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "R7/6k1/P4r2/8/3K4/8/8/8 b - - 0 1": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2F6k1%2FP4r2%2F8%2F3K4%2F8%2F8%2F8%20b%20-%20-%200%201",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "f6b6",
+          "san": "Rb6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6c6",
+          "san": "Rc6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6d6",
+          "san": "Rd6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6e6",
+          "san": "Re6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6g6",
+          "san": "Rg6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6h6",
+          "san": "Rh6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f6f4",
+          "san": "Rf4+",
+          "category": "win",
+          "dtz": 21
+        },
+        {
+          "uci": "f6f5",
+          "san": "Rf5",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "f6f1",
+          "san": "Rf1",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "f6f2",
+          "san": "Rf2",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "f6f3",
+          "san": "Rf3",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f6f7",
+          "san": "Rf7",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "g7f7",
+          "san": "Kf7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f6a6",
+          "san": "Rxa6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f6f8",
+          "san": "Rf8",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "R7/6k1/P7/8/3K1r2/8/8/8 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2F6k1%2FP7%2F8%2F3K1r2%2F8%2F8%2F8%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 21,
+      "moves": [
+        {
+          "uci": "d4e5",
+          "san": "Ke5",
+          "category": "loss",
+          "dtz": -20
+        },
+        {
+          "uci": "d4c3",
+          "san": "Kc3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c5",
+          "san": "Kc5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "R7/6k1/P7/4K3/5r2/8/8/8 b - - 2 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2F6k1%2FP7%2F4K3%2F5r2%2F8%2F8%2F8%20b%20-%20-%202%202",
+      "category": "loss",
+      "dtz": -20,
+      "moves": [
+        {
+          "uci": "f4a4",
+          "san": "Ra4",
+          "category": "win",
+          "dtz": 19
+        },
+        {
+          "uci": "f4g4",
+          "san": "Rg4",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "f4f1",
+          "san": "Rf1",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "f4f2",
+          "san": "Rf2",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "f4h4",
+          "san": "Rh4",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "f4f3",
+          "san": "Rf3",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f4c4",
+          "san": "Rc4",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f4b4",
+          "san": "Rb4",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "f4f7",
+          "san": "Rf7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f4f6",
+          "san": "Rf6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f4d4",
+          "san": "Rd4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f4e4",
+          "san": "Re4+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f4f8",
+          "san": "Rf8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7f7",
+          "san": "Kf7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f4f5",
+          "san": "Rf5+",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "R7/5k2/P4r2/8/3K4/8/8/8 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2F5k2%2FP4r2%2F8%2F3K4%2F8%2F8%2F8%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 1,
+      "moves": [
+        {
+          "uci": "a6a7",
+          "san": "a7",
+          "category": "loss",
+          "dtz": -10
+        },
+        {
+          "uci": "d4e5",
+          "san": "Ke5",
+          "category": "loss",
+          "dtz": -4
+        },
+        {
+          "uci": "a8a7",
+          "san": "Ra7+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8b8",
+          "san": "Rb8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8c8",
+          "san": "Rc8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8h8",
+          "san": "Rh8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c3",
+          "san": "Kc3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c4",
+          "san": "Kc4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e4",
+          "san": "Ke4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c5",
+          "san": "Kc5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8g8",
+          "san": "Rg8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8e8",
+          "san": "Re8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8f8",
+          "san": "Rf8+",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "R7/P4k2/5r2/8/3K4/8/8/8 b - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2FP4k2%2F5r2%2F8%2F3K4%2F8%2F8%2F8%20b%20-%20-%200%202",
+      "category": "loss",
+      "dtz": -10,
+      "moves": [
+        {
+          "uci": "f6f4",
+          "san": "Rf4+",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "f6a6",
+          "san": "Ra6",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f6d6",
+          "san": "Rd6+",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "f6f1",
+          "san": "Rf1",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6f2",
+          "san": "Rf2",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f7e7",
+          "san": "Ke7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6g6",
+          "san": "Rg6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6h6",
+          "san": "Rh6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6f5",
+          "san": "Rf5",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6e6",
+          "san": "Re6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f7g7",
+          "san": "Kg7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6b6",
+          "san": "Rb6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6f3",
+          "san": "Rf3",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f7e6",
+          "san": "Ke6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f6c6",
+          "san": "Rc6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "f7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "R7/6k1/P5r1/8/3K4/8/8/8 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2F6k1%2FP5r1%2F8%2F3K4%2F8%2F8%2F8%20w%20-%20-%201%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a6a7",
+          "san": "a7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8a7",
+          "san": "Ra7+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8b8",
+          "san": "Rb8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8c8",
+          "san": "Rc8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8e8",
+          "san": "Re8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c3",
+          "san": "Kc3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c4",
+          "san": "Kc4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e4",
+          "san": "Ke4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c5",
+          "san": "Kc5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e5",
+          "san": "Ke5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8h8",
+          "san": "Rh8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8g8",
+          "san": "Rg8+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8f8",
+          "san": "Rf8",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "R7/P5k1/6r1/8/3K4/8/8/8 b - - 0 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2FP5k1%2F6r1%2F8%2F3K4%2F8%2F8%2F8%20b%20-%20-%200%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "g6a6",
+          "san": "Ra6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g6d6",
+          "san": "Rd6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g6g4",
+          "san": "Rg4+",
+          "category": "win",
+          "dtz": 15
+        },
+        {
+          "uci": "g6g1",
+          "san": "Rg1",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7f7",
+          "san": "Kf7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6g3",
+          "san": "Rg3",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6g5",
+          "san": "Rg5",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6e6",
+          "san": "Re6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6f6",
+          "san": "Rf6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6h6",
+          "san": "Rh6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6b6",
+          "san": "Rb6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6g2",
+          "san": "Rg2",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7f6",
+          "san": "Kf6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g6c6",
+          "san": "Rc6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "R7/P5k1/r7/8/3K4/8/8/8 w - - 1 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=R7%2FP5k1%2Fr7%2F8%2F3K4%2F8%2F8%2F8%20w%20-%20-%201%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a8b8",
+          "san": "Rb8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8c8",
+          "san": "Rc8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8e8",
+          "san": "Re8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c3",
+          "san": "Kc3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d3",
+          "san": "Kd3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e3",
+          "san": "Ke3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c4",
+          "san": "Kc4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e4",
+          "san": "Ke4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4c5",
+          "san": "Kc5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d4e5",
+          "san": "Ke5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8h8",
+          "san": "Rh8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8g8",
+          "san": "Rg8+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8f8",
+          "san": "Rf8",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "5k2/7R/4K3/4P3/8/8/8/r7 b - - 0 1": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=5k2%2F7R%2F4K3%2F4P3%2F8%2F8%2F8%2Fr7%20b%20-%20-%200%201",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f8g8",
+          "san": "Kg8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 25
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f8e8",
+          "san": "Ke8",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "6k1/7R/4K3/4P3/8/8/8/r7 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=6k1%2F7R%2F4K3%2F4P3%2F8%2F8%2F8%2Fr7%20w%20-%20-%201%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "h7h2",
+          "san": "Rh2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h3",
+          "san": "Rh3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h4",
+          "san": "Rh4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h5",
+          "san": "Rh5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7b7",
+          "san": "Rb7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7c7",
+          "san": "Rc7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7d7",
+          "san": "Rd7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7e7",
+          "san": "Re7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7f7",
+          "san": "Rf7",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "h7h6",
+          "san": "Rh6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "h7h8",
+          "san": "Rh8+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6d7",
+          "san": "Kd7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "h7h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "h7a7",
+          "san": "Ra7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6d5",
+          "san": "Kd5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6f5",
+          "san": "Kf5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6f6",
+          "san": "Kf6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "e6e7",
+          "san": "Ke7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "h7g7",
+          "san": "Rg7+",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "6k1/8/4K3/4P2R/8/8/8/r7 b - - 2 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=6k1%2F8%2F4K3%2F4P2R%2F8%2F8%2F8%2Fr7%20b%20-%20-%202%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g8g7",
+          "san": "Kg7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g8f8",
+          "san": "Kf8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "6k1/8/r3K3/4P2R/8/8/8/8 w - - 3 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=6k1%2F8%2Fr3K3%2F4P2R%2F8%2F8%2F8%2F8%20w%20-%20-%203%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "e6d5",
+          "san": "Kd5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6f5",
+          "san": "Kf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6d7",
+          "san": "Kd7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6e7",
+          "san": "Ke7",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "6k1/4K3/r7/4P2R/8/8/8/8 b - - 4 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=6k1%2F4K3%2Fr7%2F4P2R%2F8%2F8%2F8%2F8%20b%20-%20-%204%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a6a7",
+          "san": "Ra7+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "g8g7",
+          "san": "Kg7",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "a6g6",
+          "san": "Rg6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6b6",
+          "san": "Rb6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6a8",
+          "san": "Ra8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "a6a1",
+          "san": "Ra1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6a2",
+          "san": "Ra2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6a3",
+          "san": "Ra3",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6a4",
+          "san": "Ra4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6c6",
+          "san": "Rc6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6d6",
+          "san": "Rd6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6e6",
+          "san": "Re6+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6h6",
+          "san": "Rh6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a6f6",
+          "san": "Rf6",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "5k2/7R/4K3/4P3/8/8/8/3r4 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=5k2%2F7R%2F4K3%2F4P3%2F8%2F8%2F8%2F3r4%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 25,
+      "moves": [
+        {
+          "uci": "h7f7",
+          "san": "Rf7+",
+          "category": "loss",
+          "dtz": -24
+        },
+        {
+          "uci": "h7h2",
+          "san": "Rh2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h3",
+          "san": "Rh3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h4",
+          "san": "Rh4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h5",
+          "san": "Rh5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h6",
+          "san": "Rh6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7a7",
+          "san": "Ra7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7b7",
+          "san": "Rb7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7c7",
+          "san": "Rc7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7d7",
+          "san": "Rd7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7e7",
+          "san": "Re7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h8",
+          "san": "Rh8+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6f5",
+          "san": "Kf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6f6",
+          "san": "Kf6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "h7g7",
+          "san": "Rg7",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "5k2/7R/4K3/r3P3/8/8/8/8 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=5k2%2F7R%2F4K3%2Fr3P3%2F8%2F8%2F8%2F8%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 5,
+      "moves": [
+        {
+          "uci": "e6f6",
+          "san": "Kf6",
+          "category": "loss",
+          "dtz": -4
+        },
+        {
+          "uci": "h7h1",
+          "san": "Rh1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h2",
+          "san": "Rh2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h3",
+          "san": "Rh3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h4",
+          "san": "Rh4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h5",
+          "san": "Rh5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7b7",
+          "san": "Rb7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7c7",
+          "san": "Rc7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7d7",
+          "san": "Rd7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7f7",
+          "san": "Rf7+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7h8",
+          "san": "Rh8+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6f5",
+          "san": "Kf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e6d6",
+          "san": "Kd6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "h7e7",
+          "san": "Re7",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "h7h6",
+          "san": "Rh6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "e6d7",
+          "san": "Kd7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "h7a7",
+          "san": "Ra7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "h7g7",
+          "san": "Rg7",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "4K3/4P1k1/8/8/8/8/5R2/r7 b - - 0 1": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=4K3%2F4P1k1%2F8%2F8%2F8%2F8%2F5R2%2Fr7%20b%20-%20-%200%201",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a1a8",
+          "san": "Ra8+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "win",
+          "dtz": 13
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win",
+          "dtz": 15
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6",
+          "category": "win",
+          "dtz": 7
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "win",
+          "dtz": 5
+        },
+        {
+          "uci": "g7g8",
+          "san": "Kg8",
+          "category": "win",
+          "dtz": 11
+        },
+        {
+          "uci": "g7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "win",
+          "dtz": 3
+        },
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h8",
+          "san": "Kh8",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "4K3/4P3/6k1/8/8/8/5R2/r7 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=4K3%2F4P3%2F6k1%2F8%2F8%2F8%2F5R2%2Fr7%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 3,
+      "moves": [
+        {
+          "uci": "e8f8",
+          "san": "Kf8",
+          "category": "loss",
+          "dtz": -2
+        },
+        {
+          "uci": "f2e2",
+          "san": "Re2",
+          "category": "loss",
+          "dtz": -8
+        },
+        {
+          "uci": "f2g2",
+          "san": "Rg2+",
+          "category": "loss",
+          "dtz": -10
+        },
+        {
+          "uci": "f2d2",
+          "san": "Rd2",
+          "category": "loss",
+          "dtz": -12
+        },
+        {
+          "uci": "f2c2",
+          "san": "Rc2",
+          "category": "loss",
+          "dtz": -14
+        },
+        {
+          "uci": "f2f8",
+          "san": "Rf8",
+          "category": "loss",
+          "dtz": -14
+        },
+        {
+          "uci": "f2f1",
+          "san": "Rf1",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2a2",
+          "san": "Ra2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2b2",
+          "san": "Rb2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2h2",
+          "san": "Rh2",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f3",
+          "san": "Rf3",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f4",
+          "san": "Rf4",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f5",
+          "san": "Rf5",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f6",
+          "san": "Rf6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "e8d8",
+          "san": "Kd8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "f2f7",
+          "san": "Rf7",
+          "category": "win",
+          "dtz": 3
+        }
+      ]
+    },
+    "r3K3/4P1k1/8/8/8/8/5R2/8 w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=r3K3%2F4P1k1%2F8%2F8%2F8%2F8%2F5R2%2F8%20w%20-%20-%201%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "r7/3KP1k1/8/8/8/8/5R2/8 b - - 2 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=r7%2F3KP1k1%2F8%2F8%2F8%2F8%2F5R2%2F8%20b%20-%20-%202%202",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a8a7",
+          "san": "Ra7+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a8b8",
+          "san": "Rb8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8h8",
+          "san": "Rh8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g8",
+          "san": "Kg8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a1",
+          "san": "Ra1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a3",
+          "san": "Ra3",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a4",
+          "san": "Ra4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a6",
+          "san": "Ra6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8g8",
+          "san": "Rg8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h8",
+          "san": "Kh8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8a2",
+          "san": "Ra2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8e8",
+          "san": "Re8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8c8",
+          "san": "Rc8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8f8",
+          "san": "Rf8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a8d8",
+          "san": "Rd8+",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "8/r2KP1k1/8/8/8/8/5R2/8 w - - 3 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2Fr2KP1k1%2F8%2F8%2F8%2F8%2F5R2%2F8%20w%20-%20-%203%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "d7c6",
+          "san": "Kc6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d7d6",
+          "san": "Kd6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d7e6",
+          "san": "Ke6",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d7c8",
+          "san": "Kc8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d7d8",
+          "san": "Kd8",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "d7e8",
+          "san": "Ke8",
+          "category": "draw",
+          "dtz": 0
+        }
+      ]
+    },
+    "8/r3P1k1/3K4/8/8/8/5R2/8 b - - 4 3": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=8%2Fr3P1k1%2F3K4%2F8%2F8%2F8%2F5R2%2F8%20b%20-%20-%204%203",
+      "category": "draw",
+      "dtz": 0,
+      "moves": [
+        {
+          "uci": "a7a6",
+          "san": "Ra6+",
+          "category": "draw",
+          "dtz": 0
+        },
+        {
+          "uci": "a7a8",
+          "san": "Ra8",
+          "category": "win",
+          "dtz": 9
+        },
+        {
+          "uci": "a7e7",
+          "san": "Rxe7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7a1",
+          "san": "Ra1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7a3",
+          "san": "Ra3",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7a4",
+          "san": "Ra4",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7a5",
+          "san": "Ra5",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h6",
+          "san": "Kh6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7b7",
+          "san": "Rb7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h7",
+          "san": "Kh7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7a2",
+          "san": "Ra2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7c7",
+          "san": "Rc7",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g6",
+          "san": "Kg6",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "a7d7",
+          "san": "Rd7+",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7g8",
+          "san": "Kg8",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "g7h8",
+          "san": "Kh8",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    },
+    "4K3/4P1k1/8/8/8/8/5R2/7r w - - 1 2": {
+      "url": "https://tablebase.lichess.ovh/standard?fen=4K3%2F4P1k1%2F8%2F8%2F8%2F8%2F5R2%2F7r%20w%20-%20-%201%202",
+      "category": "win",
+      "dtz": 9,
+      "moves": [
+        {
+          "uci": "f2g2",
+          "san": "Rg2+",
+          "category": "loss",
+          "dtz": -8
+        },
+        {
+          "uci": "f2e2",
+          "san": "Re2",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2d2",
+          "san": "Rd2",
+          "category": "loss",
+          "dtz": -12
+        },
+        {
+          "uci": "f2f7",
+          "san": "Rf7+",
+          "category": "loss",
+          "dtz": -12
+        },
+        {
+          "uci": "f2f4",
+          "san": "Rf4",
+          "category": "loss",
+          "dtz": -14
+        },
+        {
+          "uci": "f2a2",
+          "san": "Ra2",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2b2",
+          "san": "Rb2",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2c2",
+          "san": "Rc2",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2f3",
+          "san": "Rf3",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2f8",
+          "san": "Rf8",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "f2f5",
+          "san": "Rf5",
+          "category": "loss",
+          "dtz": -16
+        },
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "category": "loss",
+          "dtz": -18
+        },
+        {
+          "uci": "e8d8",
+          "san": "Kd8",
+          "category": "loss",
+          "dtz": -18
+        },
+        {
+          "uci": "f2f1",
+          "san": "Rf1",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2h2",
+          "san": "Rh2",
+          "category": "win",
+          "dtz": 1
+        },
+        {
+          "uci": "f2f6",
+          "san": "Rf6",
+          "category": "win",
+          "dtz": 1
+        }
+      ]
+    }
+  }
+}

@@ -47,6 +47,10 @@ export interface Lesson {
   intro: string;
   sections: LessonSection[];
   keyTakeaways: string[];
+  /** Advanced modules link to foundations instead of repeating them. */
+  prerequisites?: string[];
+  exerciseIds?: string[];
+  sources?: { label: string; url: string }[];
 }
 
 export interface OpeningVariation {

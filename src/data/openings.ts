@@ -6,7 +6,7 @@ export const OPENINGS: Opening[] = [
     id: "italian",
     name: "Khai cuộc Ý (Giuoco Piano)",
     nameEn: "Italian Game",
-    eco: "C50–C54",
+    eco: "C50–C59",
     family: "e4",
     forSide: "white",
     difficulty: 1,
@@ -82,7 +82,7 @@ export const OPENINGS: Opening[] = [
         name: "Tấn công 'Gan rán' (Fried Liver)",
         moves: "1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 6.Nxf7 Kxf7 7.Qf3+ Ke6 8.Nc3",
         explanation:
-          "Sau nước sai 5...Nxd5?, Trắng thí Mã ở f7 kéo Vua đen ra giữa bàn cờ. Vua đen ở e6 bị Hậu, Tượng và Mã tấn công dồn dập, còn Mã d5 bị ghim. Cách phòng thủ đúng là 5...Na5!, đuổi Tượng c4 ngay.",
+          "Sau nước sai 5...Nxd5?, Trắng thí Mã ở f7 kéo Vua đen ra giữa bàn cờ. Vua đen ở e6 bị Hậu, Tượng và Mã tấn công dồn dập, còn Mã d5 bị ghim. Một cách phòng thủ tiêu chuẩn là 5...Na5, đuổi Tượng c4 và lấy hoạt động quân bù cho tốt thí.",
       },
       {
         name: "Bẫy Blackburne Shilling",
@@ -187,7 +187,7 @@ export const OPENINGS: Opening[] = [
         name: "Bẫy Mortimer",
         moves: "1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.d3 Ne7 5.Nxe5 c6 6.Ba4 Qa5+",
         explanation:
-          "Nước 4...Ne7 trông như để mất tốt e5. Nếu Trắng ăn 5.Nxe5?, Đen đẩy ...c6 đuổi Tượng rồi 6...Qa5+ chiếu Vua đồng thời tấn công Mã e5 — đòn chĩa đôi, Đen thắng quân.",
+          "Nước 4...Ne7 trông như để mất tốt e5. Sau 5.Nxe5? c6 6.Ba4, Đen có 6...Qa5+ vừa chiếu Vua vừa tấn công Mã e5 để thắng quân. Đen vẫn phải tính đáp trả: nếu Trắng chọn 6.Nc4, cần tránh 6...cxb5? vì 7.Nd6#; phản bẫy này không có nghĩa 5.Nxe5 là nước tốt.",
       },
     ],
     famousPlayers: ["Ruy López de Segura", "José Raúl Capablanca", "Bobby Fischer", "Anatoly Karpov", "Vladimir Kramnik", "Magnus Carlsen"],
@@ -213,18 +213,18 @@ export const OPENINGS: Opening[] = [
       "Biến Mieses: Trắng đổi Mã để làm hỏng cấu trúc tốt của Đen.",
       "Bắt về phía trung tâm; Đen có tốt chồng ở cột c nhưng cột b được mở cho Xe.",
       "Đuổi Mã f6, giành không gian.",
-      "Ghim tốt e5 vào Vua trắng — Trắng không thể để mất tốt này.",
+      "Ghim tốt e5 vào Vua e1, tạo sức ép lên trung tâm trước khi Trắng nhập thành.",
       "Bảo vệ e5 và chặn đường ghim. Đổi lại, Tượng f1 tạm thời bị kẹt.",
       "Mã nhảy vào trung tâm, một ô rất mạnh.",
       "Đuổi Mã khỏi trung tâm.",
       "Phản đòn! Tượng ghim tốt c4 vào Hậu e2, nên Mã d5 tạm thời an toàn.",
-      "Bảo vệ c4, giải ghim.",
+      "Củng cố c4 và chuẩn bị Bb2; tốt c4 vẫn bị ghim tương đối vào Hậu e2.",
       "Chuẩn bị đưa Tượng f8 lên g7 để tấn công tốt e5.",
       "Trắng cũng chuẩn bị fianchetto Tượng f1 để gây áp lực lên Mã d5.",
       "Tượng nhắm thẳng vào tốt e5.",
       "Tượng bảo vệ e5 trên đường chéo dài.",
       "Đen nhập thành, chuẩn bị đưa Xe vào cột e tấn công e5.",
-      "Tượng nhắm vào Mã d5 và tốt c6. Thế cờ cân bằng nhưng căng thẳng: Trắng có không gian, Đen có hoạt động quân.",
+      "Tượng gây sức ép lên Mã d5; nếu Mã rời đi, đường chéo sẽ hướng tới tốt c6. Trắng có không gian, Đen tìm phản công bằng hoạt động quân.",
     ],
     summary:
       "Trắng mở trung tâm ngay ở nước thứ 3, tránh những thế trận đóng phức tạp của khai cuộc Tây Ban Nha. Kasparov đã hồi sinh khai cuộc này vào những năm 1990. Rất hợp với người thích thế cờ mở, rõ ràng, các quân hoạt động tự do.",
@@ -236,7 +236,7 @@ export const OPENINGS: Opening[] = [
     ],
     ideasBlack: [
       "Phản công tốt e4 ngay bằng ...Nf6 hoặc gây áp lực lên Mã d4 bằng ...Bc5.",
-      "Dùng cột b mở và cặp Tượng sau khi bị đổi Mã.",
+      "Dùng cột b nửa mở và cặp Tượng sau khi bị đổi Mã.",
       "Phá tốt e5 bằng ...d6 hoặc ...f6.",
       "Phát triển nhanh để tận dụng việc Trắng đã đổi quân sớm.",
     ],
@@ -321,7 +321,7 @@ export const OPENINGS: Opening[] = [
         name: "Phòng thủ Fischer",
         moves: "1.e4 e5 2.f4 exf4 3.Nf3 d6 4.d4 g5 5.h4 g4 6.Ng1",
         comment:
-          "Bobby Fischer từng viết bài 'Đánh đổ Gambit Vua' với nước 3...d6. Nước nhỏ này lấy mất ô e5 của Mã, nên khi bị tốt g4 đuổi, Mã trắng phải lui về g1 — thế cờ rất phức tạp.",
+          "Bobby Fischer từng viết bài 'Đánh đổ Gambit Vua' với nước 3...d6. Nước nhỏ này lấy mất ô e5 của Mã, nên khi bị tốt g4 đuổi, trong nhánh này, Trắng chọn lui Mã về g1 — thế cờ rất phức tạp.",
       },
       {
         name: "Phản gambit Falkbeer",
@@ -361,9 +361,9 @@ export const OPENINGS: Opening[] = [
       "Phát triển Mã, tấn công e5.",
       "Phòng thủ Philidor: Đen bảo vệ e5 bằng tốt d6 thay vì Mã — vững chắc nhưng hơi thụ động vì Tượng f8 bị hạn chế.",
       "Trắng tấn công trung tâm ngay.",
-      "Phát triển Mã và phản công e4 — trình tự hiện đại, tránh những biến bất lợi.",
+      "Phát triển Mã và phản công e4. Trắng có thể đáp 4.dxe5 để thử thách trung tâm; Đen cần chuẩn bị cho lựa chọn này, ngoài 4.Nc3 trong biến minh họa.",
       "Bảo vệ e4.",
-      "Biến Hanham: Đen giữ tốt e5 bằng mọi giá, xây thế trận kiểu 'pháo đài'.",
+      "Đen xây thế trận kiểu Hanham, tăng cường bảo vệ e5; vẫn cần cân nhắc ...exd4 hoặc ...d5 khi điều kiện cho phép.",
       "Tượng nhắm vào f7.",
       "Phát triển Tượng, chuẩn bị nhập thành.",
       "Trắng nhập thành.",
@@ -434,7 +434,7 @@ export const OPENINGS: Opening[] = [
       "Sicilia mở: Trắng mở trung tâm để tận dụng ưu thế phát triển.",
       "Đổi tốt cánh lấy tốt trung tâm — về lâu dài Đen sẽ có đa số tốt ở trung tâm (d và e).",
       "Mã chiếm trung tâm. Trắng có không gian và phát triển nhanh hơn.",
-      "Phát triển và tấn công e4, buộc Trắng phải đưa Mã ra c3.",
+      "Phát triển và tấn công e4; Nc3 là cách tự nhiên để vừa giữ tốt vừa đưa thêm quân ra.",
       "Bảo vệ e4.",
       "Biến Najdorf! Nước đa năng: kiểm soát ô b5 (không cho Mã, Tượng trắng vào), chuẩn bị ...b5 và giữ linh hoạt giữa ...e5 hoặc ...e6.",
       "Tấn công kiểu Anh (English Attack): Trắng sẽ chơi f3, Qd2, O-O-O rồi đẩy g4–g5.",
@@ -448,9 +448,9 @@ export const OPENINGS: Opening[] = [
       "Trắng nhập thành cánh Hậu — nhập thành khác cánh nghĩa là cuộc đua tấn công bắt đầu!",
       "Mã chuẩn bị ...Nb6 hoặc hỗ trợ ...d5, ...b5.",
       "Trắng đẩy tốt cánh Vua lao vào Vua đen.",
-      "Đen đáp trả bằng cuộc tấn công cánh Hậu: tốc độ là tất cả.",
+      "Đen phản công cánh Hậu; cần so tốc độ tấn công với các đe dọa lên Vua và khả năng mở trung tâm.",
       "Đuổi Mã f6 khỏi vị trí phòng thủ.",
-      "Đuổi Mã c3 và mở đường tới Vua trắng. Bên nào tấn công nhanh hơn sẽ thắng!",
+      "Đuổi Mã c3 và mở đường tới Vua trắng. Tốc độ rất quan trọng, nhưng mỗi bên vẫn phải kiểm tra an toàn Vua và các đòn phản công bắt buộc.",
     ],
     summary:
       "Lựa chọn số một của những kỳ thủ muốn chơi để thắng bằng quân Đen. Với 1...c5, Đen tạo ra thế cờ mất cân bằng: Trắng có ưu thế phát triển và không gian, Đen có đa số tốt trung tâm và cột c nửa mở. Biến Najdorf (5...a6) là biến nổi tiếng nhất — vũ khí của Fischer và Kasparov.",
@@ -467,7 +467,7 @@ export const OPENINGS: Opening[] = [
       "Thí đổi chất lượng ...Rxc3 để phá cấu trúc tốt quanh Vua trắng.",
     ],
     typicalPlans: [
-      "Nhập thành khác cánh: cả hai bên đẩy tốt vào Vua đối phương — tốc độ quyết định tất cả.",
+      "Khi nhập thành khác cánh, cả hai bên thường đẩy tốt mở đường tới Vua đối phương; vẫn cần kiểm tra phòng thủ và phản công trung tâm trước mỗi nước tấn công.",
       "Cuộc chiến ô d5: nếu Trắng đặt được Mã ở d5 mà Đen không đổi được, Trắng có lợi thế lâu dài.",
       "Đen thường thí đổi chất lượng ở c3 — một đòn chiến lược kinh điển của Sicilia.",
       "Đen phá trung tâm bằng ...d5 khi có thể để giải phóng thế cờ.",
@@ -503,7 +503,7 @@ export const OPENINGS: Opening[] = [
         name: "Bẫy Siberia (Gambit Smith-Morra)",
         moves: "1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 Nc6 5.Nf3 e6 6.Bc4 Qc7 7.O-O Nf6 8.Qe2 Ng4 9.h3 Nd4",
         explanation:
-          "Đen dọa ...Qh2# (Hậu c7 nhắm h2, Mã g4 hỗ trợ). Nếu Trắng chủ quan đuổi Mã bằng 9.h3??, Mã nhảy d4 tấn công Hậu e2. Nếu 10.Nxd4 thì 10...Qh2# chiếu hết; nếu 10.hxg4 thì 10...Nxe2+. Trắng buộc phải bỏ Hậu.",
+          "Sau 8...Ng4, Mã f3 vẫn bảo vệ h2 nên ...Qh2 chưa phải đòn chiếu hết. Sai lầm 9.h3? cho phép 9...Nd4! tấn công Hậu e2 và dụ Mã f3 rời nhiệm vụ: 10.Nxd4 Qh2#; còn 10.hxg4 Nxe2+ 11.Bxe2 khiến Trắng phải đổi Hậu lấy hai Mã, với thế bất lợi. Khi gặp phối hợp Hậu c7–Mã g4, cần kiểm tra ...Nd4 trước khi đuổi Mã bằng tốt h.",
       },
     ],
     famousPlayers: ["Miguel Najdorf", "Bobby Fischer", "Garry Kasparov", "Maxime Vachier-Lagrave", "Magnus Carlsen"],
@@ -525,7 +525,7 @@ export const OPENINGS: Opening[] = [
       "Bảo vệ e4 bằng cách phát triển quân.",
       "Biến Cổ điển: tăng áp lực lên e4.",
       "Trắng đẩy tốt, đuổi Mã và tạo chuỗi tốt d4–e5 giành không gian cánh Vua.",
-      "Mã lui về d7, sẵn sàng tấn công gốc chuỗi tốt bằng ...c5 và ...f6.",
+      "Mã lui về d7, chuẩn bị phá gốc chuỗi tốt d4 bằng ...c5 hoặc đầu chuỗi e5 bằng ...f6.",
       "Biến Steinitz: Trắng củng cố tốt e5 bằng tốt f, tạo nên chuỗi tốt mạnh mẽ.",
       "Nguyên tắc vàng: tấn công vào GỐC của chuỗi tốt (tốt d4)!",
       "Bảo vệ d4 và e5.",
@@ -541,7 +541,7 @@ export const OPENINGS: Opening[] = [
       "Trắng đẩy tốt h hướng vào Vua đen. Cuộc đua tấn công bắt đầu!",
     ],
     summary:
-      "Phòng thủ Pháp là lựa chọn của những người chơi kiên nhẫn, thích phản công. Đen chấp nhận thế trận hơi chật nhưng rất vững chắc, rồi đánh vào gốc chuỗi tốt của Trắng bằng ...c5 và ...f6. Đây là trường học tuyệt vời về cấu trúc chuỗi tốt.",
+      "Phòng thủ Pháp phù hợp với người thích phản công từ cấu trúc tốt vững chắc. Đen thường chấp nhận ít không gian hơn, rồi phá gốc d4 bằng ...c5 hoặc đầu chuỗi e5 bằng ...f6. Cần chọn điểm phá dựa trên hoạt động quân và an toàn Vua.",
     ideasWhite: [
       "Đẩy e5 giành không gian, dùng chuỗi tốt d4–e5 làm bàn đạp tấn công cánh Vua.",
       "Củng cố chuỗi tốt bằng f4, c3 và Nf3.",
@@ -549,7 +549,7 @@ export const OPENINGS: Opening[] = [
       "Tấn công Vua đen bằng Bd3, Qg4 hoặc đẩy tốt f5.",
     ],
     ideasBlack: [
-      "Tấn công gốc chuỗi tốt bằng ...c5 (vào d4) và ...f6 (vào e5).",
+      "Tấn công gốc chuỗi tốt d4 bằng ...c5, hoặc phá đầu chuỗi e5 bằng ...f6.",
       "Gây áp lực lên d4 bằng ...Nc6, ...Qb6, ...Bc5.",
       "Giải phóng Tượng c8 bằng ...b6 và ...Ba6, hoặc ...Bd7–e8–h5.",
       "Phản công ở cánh Hậu, nơi Đen có ưu thế không gian.",
@@ -629,7 +629,7 @@ export const OPENINGS: Opening[] = [
       "Chuẩn bị nhập thành cánh Hậu.",
       "Phát triển Mã cuối cùng.",
       "Trắng nhập thành cánh Hậu; tốt h5 giành nhiều không gian ở cánh Vua.",
-      "Đen chuẩn bị nhập thành. Thế cờ cân bằng: Trắng có không gian, Đen vững chắc và không có điểm yếu.",
+      "Đen chuẩn bị nhập thành. Cấu trúc tốt còn lành mạnh, nhưng cần chọn nơi an toàn cho Vua và thời điểm phản công bằng ...c5.",
     ],
     summary:
       "Một trong những phòng thủ chắc chắn nhất trước 1.e4, được Karpov, Anand và Carlsen sử dụng. Đen xây cấu trúc tốt c6–d5 vững như bàn thạch, đưa Tượng c8 ra ngoài rồi mới đóng chuỗi tốt bằng ...e6. Lựa chọn lý tưởng cho người muốn có thế trận an toàn và ít điểm yếu.",
@@ -649,7 +649,7 @@ export const OPENINGS: Opening[] = [
       "Đen chơi ...Qc7, nhập thành (cánh Vua hoặc cánh Hậu) rồi phá bằng ...c5.",
       "Trắng đặt Hậu ở e2 hoặc d3, Xe ở cột e, tìm cơ hội đẩy d5.",
       "Trong biến Tiến: Đen tấn công gốc chuỗi tốt bằng ...c5.",
-      "Kế hoạch dài hạn của Đen: đổi quân và khai thác đa số tốt cánh Hậu.",
+      "Đen cân nhắc đổi quân khi giảm được sức ép và cải thiện hoạt động quân; trong biến Cổ điển minh họa, mỗi bên vẫn có ba tốt cánh Hậu, nên Đen không có đa số tốt ở đó.",
     ],
     variations: [
       {
@@ -708,7 +708,7 @@ export const OPENINGS: Opening[] = [
       "Chuẩn bị nhập thành cánh Hậu và đẩy d5 hoặc Ne5.",
       "Ghim Mã c3, tăng áp lực lên cánh Hậu trắng.",
       "Trắng nhập thành cánh Hậu, Xe vào cột d.",
-      "Đen hoàn thành phát triển: thế trận vững chắc kiểu Caro-Kann, Trắng có ưu thế không gian nhỏ.",
+      "Đen đã phát triển các quân nhẹ, nhưng còn phải đưa Vua vào an toàn. Cấu trúc giống Caro-Kann; Trắng có thêm không gian trung tâm.",
     ],
     summary:
       "Một trong những phòng thủ lâu đời nhất được ghi chép. Đen ép thế cờ ngay từ nước 1 và tránh được khối lý thuyết đồ sộ của các khai cuộc khác. Kế hoạch đơn giản: Hậu ở a5, Tượng ra f5, cấu trúc tốt c6–e6 vững chắc. Rất phù hợp cho người mới học.",
@@ -735,7 +735,7 @@ export const OPENINGS: Opening[] = [
         name: "Biến Hậu d6 hiện đại",
         moves: "1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 4.d4 Nf6 5.Nf3 a6 6.g3",
         comment:
-          "Hậu lui về d6 — vị trí trung tâm, an toàn, khó bị tấn công. Phổ biến ở đỉnh cao những năm gần đây.",
+          "Hậu lui về d6 để giữ thế trận linh hoạt. Đen cần tính trước các nước phát triển đuổi Hậu như Bf4 hoặc Nb5.",
       },
       {
         name: "Biến 2...Nf6",
@@ -831,7 +831,7 @@ export const OPENINGS: Opening[] = [
     id: "london",
     name: "Hệ thống London",
     nameEn: "London System",
-    eco: "D02 / A46",
+    eco: "D00–D02 / A46 / A48",
     family: "d4",
     forSide: "white",
     difficulty: 1,
@@ -858,7 +858,7 @@ export const OPENINGS: Opening[] = [
       "Củng cố Mã e5 bằng tốt f, chuẩn bị tấn công cánh Vua bằng Qf3 và Rf3–h3.",
     ],
     summary:
-      "Một hệ thống khai cuộc hơn là một chuỗi lý thuyết: Trắng đặt quân vào các ô quen thuộc (d4, Bf4, e3, c3, Nf3, Nbd2, Bd3) gần như bất kể Đen đi gì. Dễ học, an toàn, nhiều kế hoạch rõ ràng — lý tưởng cho người mới, và Carlsen vẫn dùng nó ở đỉnh cao.",
+      "Một hệ thống khai cuộc hơn là một chuỗi lý thuyết: Trắng đặt quân vào các ô quen thuộc (d4, Bf4, e3, c3, Nf3, Nbd2, Bd3) nhưng vẫn điều chỉnh thứ tự nước đi theo ...c5, ...Qb6, ...Bf5 hoặc bố trí fianchetto của Đen. Dễ học, an toàn, nhiều kế hoạch rõ ràng — lý tưởng cho người mới, và Carlsen vẫn dùng nó ở đỉnh cao.",
     ideasWhite: [
       "Đưa Tượng c1 ra f4 trước khi đóng chuỗi tốt bằng e3.",
       "Xây 'kim tự tháp' tốt c3–d4–e3 vững chắc.",
@@ -874,7 +874,7 @@ export const OPENINGS: Opening[] = [
     typicalPlans: [
       "Trắng: Ne5, f4, Rf3–h3 — tấn công kiểu 'Stonewall'.",
       "Trắng: nếu Đen đổi Tượng ở g3, bắt lại bằng hxg3 để mở cột h.",
-      "Đen: ...Qb6 tấn công b2, buộc Trắng chơi Qb3 hoặc Qc2.",
+      "Đen: ...Qb6 tấn công b2; Trắng thường cân nhắc Qb3 hoặc Qc2, tùy thế cờ có thể chọn cách bảo vệ hay phản công khác.",
       "Đen: ...c4 khóa cánh Hậu rồi đẩy ...b5–b4.",
     ],
     variations: [
@@ -980,7 +980,7 @@ export const OPENINGS: Opening[] = [
         name: "Bẫy Con voi (Elephant Trap)",
         moves: "1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8",
         explanation:
-          "Trắng tưởng Mã f6 bị ghim nên ăn tốt d5 'miễn phí' bằng 6.Nxd5??. Nhưng Mã f6 không bị ghim thật! Đen ăn Mã; nếu Trắng ăn Hậu 7.Bxd8, thì 7...Bb4+ chiếu, Trắng buộc phải đặt Hậu chặn và mất nó. Kết quả: Đen hơn một quân.",
+          "Trắng tưởng Mã f6 bị ghim nên ăn tốt d5 'miễn phí' bằng 6.Nxd5??. Đây là ghim tương đối vào Hậu, nên Mã f6 vẫn được phép di chuyển; Đen có đòn ...Bb4+ để lấy lại Hậu. Đen ăn Mã; nếu Trắng ăn Hậu 7.Bxd8, thì 7...Bb4+ chiếu, Trắng buộc phải đặt Hậu chặn và mất nó. Kết quả: Đen hơn một quân.",
       },
     ],
     famousPlayers: ["José Raúl Capablanca", "Anatoly Karpov", "Garry Kasparov", "Vladimir Kramnik", "Ding Liren"],
@@ -1015,7 +1015,7 @@ export const OPENINGS: Opening[] = [
       "Phát triển, chuẩn bị nhập thành.",
       "Trắng lấy lại tốt — giờ Trắng có tốt d4 cô lập nhưng các quân rất hoạt động.",
       "Đen nhập thành.",
-      "Hoàn thành phát triển. Thế cờ tốt cô lập kinh điển: Trắng tấn công (d5, Bg5, Ne5), Đen phong tỏa ô d5.",
+      "Mã b1 phát triển, nhưng Tượng c1 vẫn cần ra trận. Với tốt d4 cô lập, Trắng tìm hoạt động quân và đột phá d5; Đen nhắm phong tỏa ô d5.",
     ],
     summary:
       "Đen 'nhận' tốt c4 nhưng không cố giữ, mà dùng thời gian Trắng lấy lại tốt để phát triển và phản công trung tâm bằng ...c5. Thế cờ thường dẫn đến cấu trúc tốt d cô lập — bài học quan trọng mà mọi người chơi cờ cần nắm vững.",
@@ -1056,7 +1056,7 @@ export const OPENINGS: Opening[] = [
         name: "Bẫy giữ tốt bằng ...b5",
         moves: "1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5 6.Qf3",
         explanation:
-          "Cố giữ tốt c4 bằng ...b5 là sai lầm. Sau 4.a4 c6 5.axb5 cxb5, Hậu trắng nhảy f3 tấn công Xe a8 trên đường chéo dài — Đen buộc phải mất quân (chặn bằng Mã c6 hay Tượng b7 đều bị ăn). Bài học: trong Gambit Hậu, đừng cố giữ tốt thêm!",
+          "Trong vị trí này, cố giữ tốt c4 bằng ...b5 khi chưa phát triển quân là sai lầm. Sau 4.a4 c6 5.axb5 cxb5, Hậu trắng lên f3 tấn công Xe a8 trên đường chéo dài; chặn bằng Mã c6 hay Tượng b7 đều tổn thất vật chất. Bài học: chỉ giữ tốt thêm khi đủ thời gian phát triển và bảo vệ cánh Hậu; trả tốt để hoàn tất phát triển thường là lựa chọn hợp lý.",
       },
     ],
     famousPlayers: ["Viswanathan Anand", "Vladimir Kramnik", "Garry Kasparov", "Alexander Grischuk"],
@@ -1065,7 +1065,7 @@ export const OPENINGS: Opening[] = [
     id: "slav",
     name: "Phòng thủ Slav",
     nameEn: "Slav Defense",
-    eco: "D10–D19",
+    eco: "D10–D19 / D43–D49",
     family: "d4",
     forSide: "black",
     difficulty: 3,
@@ -1079,7 +1079,7 @@ export const OPENINGS: Opening[] = [
       "Phát triển Mã, bảo vệ d5.",
       "Tăng áp lực lên d5.",
       "Đen ăn tốt c4 — giờ tốt c6 giúp Đen có thể giữ tốt bằng ...b5.",
-      "Ngăn ...b5 để chắc chắn lấy lại tốt c4.",
+      "Ngăn ...b5 để tạo điều kiện lấy lại tốt c4.",
       "Tượng c8 phát triển ra ngoài — ưu điểm lớn của Slav.",
       "Chuẩn bị lấy lại tốt bằng Tượng.",
       "Mở đường cho Tượng f8.",
@@ -1178,7 +1178,7 @@ export const OPENINGS: Opening[] = [
       "Củng cố e4.",
       "Đuổi Tượng và khóa cánh Vua — chuẩn bị ...g5–g4.",
       "Tượng lui.",
-      "Đen đẩy tốt g lao vào Vua trắng, còn Trắng sẽ tấn công cánh Hậu bằng c5. Cuộc đua kinh điển: bên nào nhanh hơn sẽ thắng!",
+      "Đen đẩy tốt g lao vào Vua trắng, còn Trắng sẽ tấn công cánh Hậu bằng c5. Cuộc đua kinh điển ở hai cánh: tính đúng thời điểm mở đường tấn công và khả năng phòng thủ quan trọng hơn chỉ đẩy tốt nhanh.",
     ],
     summary:
       "Phòng thủ chiến đấu nhất trước 1.d4: Đen cho Trắng xây trung tâm lớn, rồi phản công bằng ...e5 và cuộc tấn công cánh Vua dữ dội với ...f5–f4–g5. Vũ khí của Fischer, Kasparov và Nakamura — dành cho những ai muốn chơi để thắng bằng quân Đen.",
@@ -1198,7 +1198,7 @@ export const OPENINGS: Opening[] = [
       "Trung tâm đóng (d5–e5): Trắng tấn công cánh Hậu, Đen tấn công cánh Vua.",
       "Đen chuyển Xe sang cánh Vua qua f7 (…Rf7, …Rg7).",
       "Trắng mở cột c bằng c5 và xâm nhập vào ô c7.",
-      "Tượng g7 'xấu' sau ...e5 thường được kích hoạt lại qua h6 hoặc sau ...f4.",
+      "Tượng g7 có thể hoạt động qua h6 hoặc khi các lần đổi tốt mở đường chéo dài; riêng ...f4 chưa làm biến mất các tốt đang chặn đường.",
     ],
     variations: [
       {
@@ -1352,7 +1352,7 @@ export const OPENINGS: Opening[] = [
       "Trắng: giữ d4 bằng Be3, Ne2, Rc1; đẩy d5 khi có thể.",
       "Đen: tấn công d4 bằng mọi quân; ...Qa5 hoặc ...Qd7 tùy biến.",
       "Đen thường đổi tốt c lấy tốt d, tạo đa số tốt cánh Hậu.",
-      "Tàn cuộc thường có lợi cho Đen nhờ các tốt thông ở cột a và b.",
+      "Đa số tốt cánh Hậu có thể giúp Đen tạo tốt thông; cần so sánh với trung tâm và hoạt động quân của Trắng trước khi đổi vào tàn cuộc.",
     ],
     variations: [
       {
@@ -1475,7 +1475,7 @@ export const OPENINGS: Opening[] = [
       "Đen chiếm trung tâm giống như Trắng trong Sicilia mở.",
       "Đổi tốt.",
       "Mã bắt lại — thế cờ giống Sicilia Rồng đảo màu.",
-      "Tượng tấn công Mã d5 trên đường chéo dài.",
+      "Tượng phát triển lên đường chéo dài. Mã trắng f3 đang chắn đường tới d5; áp lực lên Mã d5 chỉ xuất hiện sau khi đường chéo được mở.",
       "Mã lui, tránh bị đổi.",
       "Trắng nhập thành.",
       "Phát triển, chuẩn bị nhập thành.",

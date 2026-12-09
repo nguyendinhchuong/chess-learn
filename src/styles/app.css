@@ -3918,3 +3918,41 @@ html.sheet-lock {
   display: inline-flex;
   gap: 4px;
 }
+/* Decision practice keeps its board beside the task on wide screens. */
+.decision-practice { margin-top: 28px; scroll-margin-top: 90px; }
+.decision-layout { display: grid; grid-template-columns: minmax(260px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.decision-board { min-width: 0; }
+.decision-board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.decision-question { min-width: 0; }
+.decision-question h3 { margin-top: 0; }
+.decision-nav { margin-bottom: 20px; }
+.decision-choices { display: grid; gap: 10px; margin: 16px 0; }
+.decision-choice { display: flex; gap: 14px; justify-content: flex-start; text-align: left; white-space: normal; }
+.decision-choice b { min-width: 62px; }
+.decision-choice.selected { border-color: var(--accent); background: var(--surface); }
+.decision-note { min-height: 100px; padding: 12px 0; }
+.opening-study-links { margin: 28px 0; }
+.opening-card-content { min-width: 0; }
+.opening-card-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.opening-card h3 { margin: 4px 0 0; }
+.opening-card-description { margin: 4px 0; }
+.opening-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.opening-study-use { margin: 24px 0; }
+.opening-study-toolbar { display: flex; align-items: end; gap: 16px; margin-bottom: 16px; }
+.opening-study-toolbar .line-select { flex: 1; min-width: 0; }
+.opening-study-toolbar select { width: 100%; }
+.opening-study-stage .stage-board:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.opening-study-stage .stage-panel { height: auto; min-height: var(--stage-size); }
+.opening-study-stage .stage-panel .movelist { max-height: 240px; }
+.opening-study-takeaways { margin-top: 20px; }
+@media (max-width: 900px) {
+  .opening-study-stage .stage-panel { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .opening-study-toolbar { align-items: stretch; flex-direction: column; }
+  .opening-study .knowledge h2 { font-size: 1.15rem; }
+}
+@media (max-width: 760px) {
+  .decision-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .decision-board { width: 100%; max-width: 420px; margin-inline: auto; }
+}
