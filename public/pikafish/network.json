@@ -1,0 +1,26 @@
+{
+  "sha256": "7d13d73569a9b571ba0eb20cf1596247bc2a42738967e61afef6482b231e900e",
+  "size": 50706378,
+  "parts": [
+    {
+      "file": "pikafish-7d13d735.nnue.part0",
+      "size": 16777216,
+      "sha256": "af60d2020768f1139f01a05c1e00fba2868d8cad22f5868d90ec08475c1c6e0e"
+    },
+    {
+      "file": "pikafish-7d13d735.nnue.part1",
+      "size": 16777216,
+      "sha256": "4c999d246dae69245c8318ddfaaff62975f77bec84889e367765139cfd4433f5"
+    },
+    {
+      "file": "pikafish-7d13d735.nnue.part2",
+      "size": 16777216,
+      "sha256": "98008f692b60f757e9df238f844ad92f0843544b546231dc90fdf99d8a0aa6cc"
+    },
+    {
+      "file": "pikafish-7d13d735.nnue.part3",
+      "size": 374730,
+      "sha256": "ae685aa95ea756c7948cbf39edbc378a21aae3aba63a0c92ff5f1364685a2daa"
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 // Phía giao diện: gửi yêu cầu tới Web Worker và nhận kết quả dưới dạng Promise.
 import EngineWorker from './worker?worker';
-import { StockfishEngine, type AnalyzeRequest } from './stockfish';
+import { StockfishEngine, STOCKFISH_PATH, type AnalyzeRequest } from './stockfish';
+import { UciBotEngine } from './uci-bot';
+import { rebuild } from './analyze';
+import { BOTS } from './bots';
 import type { AnalysisResult, BotMoveResult, WorkerRequest, WorkerResponse } from './protocol';
 
 type DistributiveOmit<T, K extends keyof any> = T extends any ? Omit<T, K> : never;
@@ -79,14 +82,33 @@ class EngineHandle {
 const botEngine = new EngineHandle();
 const analysisEngine = new EngineHandle();
 // Phân tích và gợi ý dùng Stockfish; bộ máy JavaScript (analysisEngine) là phương án dự phòng
-// khi trình duyệt không tải được WebAssembly. Các cấp độ máy vẫn dùng bộ máy JavaScript.
+// khi trình duyệt không tải được WebAssembly. Rồng Thần có Worker riêng để không chặn phân tích.
 const stockfish = new StockfishEngine();
+const dragon = new UciBotEngine({ name: 'stockfish', path: STOCKFISH_PATH });
+let botGeneration = 0;
 
-export function requestBotMove(fen: string, moves: string[], level: number) {
-  return botEngine.request<BotMoveResult>({ type: 'bot', fen, moves, level }, 'bot');
+export async function requestBotMove(fen: string, moves: string[], level: number): Promise<BotMoveResult | null> {
+  const generation = ++botGeneration;
+  const fallback = async () => {
+    if (generation !== botGeneration) return null;
+    const r = await botEngine.request<BotMoveResult>({ type: 'bot', fen, moves, level }, 'bot');
+    return r && generation === botGeneration ? { ...r, engine: 'js' as const, fallback: level === 6 } : null;
+  };
+  if (level !== 6 || !dragon.usable) return fallback();
+  try {
+    const pos = rebuild(fen, moves);
+    if (pos.status().over) return null;
+    const r = await dragon.request(fen, moves, BOTS[5].search.timeMs);
+    if (!r || generation !== botGeneration) return null;
+    const move = pos.moveFromUci(r.uci);
+    if (!move) throw new Error('Stockfish trả về nước không hợp lệ');
+    return { ...r, san: pos.moveToSan(move), engine: 'stockfish' };
+  } catch { return fallback(); }
 }
 
 export function cancelBot() {
+  botGeneration++;
+  dragon.cancelAll();
   botEngine.cancelAll();
 }
 

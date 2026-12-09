@@ -1,0 +1,13 @@
+[Event "Dragon full strength vs original JS level 6"]
+[Site "Local Node WASM"]
+[Date "2026.12.09"]
+[Round "3"]
+[White "Stockfish 18 lite full"]
+[Black "Original JS level 6"]
+[Result "1-0"]
+[Opening "Queens Gambit Declined"]
+[SearchTimeMs "4000"]
+[Termination "checkmate"]
+[BookSeed "20261210"]
+
+1. d4 d5 2. c4 e6 3. Nf3 Nf6 4. g3 dxc4 5. Bg2 Nc6 6. Qa4 Qd5 7. O-O b5 8. Qd1 Bb4 9. a3 Ba5 10. a4 Bb7 11. Nfd2 Qh5 12. axb5 Qxb5 13. Na3 Qb4 14. Ndxc4 O-O-O 15. Bxc6 Bxc6 16. Bd2 Rxd4 17. Bxb4 Rxd1 18. Nxa5 Rxf1+ 19. Kxf1 Bd5 20. Bc3 h5 21. f3 h4 22. g4 Rg8 23. Nc2 h3 24. Ne3 a6 25. Kf2 Re8 26. g5 Nd7 27. Rg1 f6 28. gxf6 gxf6 29. Rg6 f5 30. Rh6 Ba2 31. Rxh3 f4 32. Ng4 Bb1 33. Nf6 Rf8 34. Nxd7 Kxd7 35. Rh5 Ke8 36. Rh8 Rxh8 37. Bxh8 Bg6 38. Be5 Kd7 39. Bxf4 Bh7 40. e4 Bg6 41. Kg3 Bh5 42. Be5 c6 43. Nc4 c5 44. Bc3 Be8 45. Kh4 Ke7 46. Kg5 Ba4 47. h4 Kf7 48. Ne5+ Kg7 49. h5 Kg8 50. h6 Bb5 51. Ng4 e5 52. Nxe5 Be8 53. f4 Ba4 54. Ng4 Bc2 55. Nf6+ Kf7 56. h7 Kg7 57. Be5 Bxe4 58. h8=Q+ Kxh8 59. Kh6 Bf3 60. Bd6 c4 61. Bf8 a5 62. Bg7# 1-0

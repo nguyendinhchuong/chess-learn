@@ -126,7 +126,7 @@ interface BotInfo {
   level: number;
   name: string;
   title: string;
-  elo: number;
+  elo: number | null;
   avatar: string;
   color: string;
   description: string;
@@ -190,7 +190,7 @@ export function BotStep({ bots, level, stats, onPick }: { bots: BotInfo[]; level
             <span className="bot-pick-text">
               <b>{bot.name}</b>
               <span>
-                Cấp {bot.level} · {bot.title} · ~{bot.elo} Elo
+                Cấp {bot.level} · {bot.title} · {bot.elo === null ? 'Toàn lực' : `${bot.level === 6 ? 'Mục tiêu ' : ''}~${bot.elo} Elo`}
               </span>
             </span>
             <span className="bot-pick-change">
@@ -211,7 +211,7 @@ export function BotStep({ bots, level, stats, onPick }: { bots: BotInfo[]; level
                   <div className="bot-avatar">{b.avatar}</div>
                   <h3>{b.name}</h3>
                   <div className="elo">
-                    {b.title} · ~{b.elo} Elo
+                    {b.title} · {b.elo === null ? 'Toàn lực' : `${b.level === 6 ? 'Mục tiêu ' : ''}~${b.elo} Elo`}
                   </div>
                   <p>{b.description}</p>
                   <div className={'record' + (s ? '' : ' none')}>{s ? `Thành tích: ${s.win} thắng · ${s.draw} hòa · ${s.loss} thua` : 'Chưa đấu lần nào'}</div>
