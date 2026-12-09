@@ -262,8 +262,8 @@ export function App() {
         <a href={href('/gioi-thieu/' + (game === 'xq' ? 'co-tuong' : 'co-vua'))}>Giới thiệu Kỳ Đạo</a> · <a href={href('/')}>Chọn môn cờ</a>
         <br />
         {game === 'xq'
-          ? 'Kỳ Đạo – ứng dụng học cờ tướng bằng tiếng Việt. Máy đấu, phân tích và gợi ý dùng bộ máy cờ tướng viết riêng (alpha-beta, bảng chuyển vị, tìm kiếm tĩnh, luật chiếu dai); mọi bài cờ thế được bộ giải sát cục chính xác kiểm chứng.'
-          : 'Kỳ Đạo – ứng dụng học cờ vua bằng tiếng Việt. Các cấp độ máy dùng bộ máy cờ viết riêng (alpha-beta, bảng chuyển vị, tìm kiếm tĩnh); phân tích và gợi ý dùng Stockfish 18 (GPLv3). Hình quân cờ “cburnett” © Colin M.L. Burnett (GPLv2+).'}
+          ? 'Kỳ Đạo – ứng dụng học cờ tướng bằng tiếng Việt. Rồng Thần dùng Pikafish NNUE; cấp 1–5, phân tích và gợi ý dùng bộ máy cờ tướng viết riêng. Mọi bài cờ thế được bộ giải sát cục chính xác kiểm chứng.'
+          : 'Kỳ Đạo – ứng dụng học cờ vua bằng tiếng Việt. Cấp 1–5 dùng bộ máy cờ viết riêng; Rồng Thần, phân tích và gợi ý dùng Stockfish 18 (GPLv3). Hình quân cờ “cburnett” © Colin M.L. Burnett (GPLv2+).'}
       </footer>
       {appearanceOpen && game === 'chess' && <ChessAppearancePicker onChange={changeAppearance} onClose={closeAppearance} />}
     </div>

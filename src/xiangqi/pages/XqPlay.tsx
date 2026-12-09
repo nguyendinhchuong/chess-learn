@@ -338,6 +338,7 @@ function GameScreen({ setup, onNew, onRestart }: { setup: GameSetup; onNew: () =
   const [, setSavedGame] = useStored<SavedGame | null>('xq-current-game', null);
   const [analyses, setAnalyses] = useState<Map<string, AnalysisResult>>(new Map());
   const [thinking, setThinking] = useState(false);
+  const [botFallback, setBotFallback] = useState(false);
   const [viewPly, setViewPly] = useState<number | null>(null);
   const [flip, setFlip] = useState(setup.playerColor === 'b');
   const [coach, setCoach] = useState<CoachSettings>(setup.coach);
@@ -432,14 +433,20 @@ function GameScreen({ setup, onNew, onRestart }: { setup: GameSetup; onNew: () =
       if (bot.bookChance > 0 && Math.random() < bot.bookChance) uci = pickBookMove(pos);
       if (!uci) {
         const r = await requestBotMove(setup.startFen, moves, setup.level);
+        if (cancelled) return;
+        if (r) setBotFallback(!!r.fallback);
         uci = r?.uci ?? null;
       }
       const wait = bot.thinkMinMs + Math.random() * 500 - (performance.now() - t0);
       if (wait > 0) await sleep(wait);
-      if (cancelled || !uci) return;
+      if (cancelled) return;
       setThinking(false);
-      applyMove(uci);
-    })();
+      if (uci) applyMove(uci);
+    })().catch(() => {
+      if (cancelled) return;
+      setThinking(false);
+      setToast('Không thể tính nước đi. Hãy đi lại hoặc bắt đầu ván mới.');
+    });
     return () => {
       cancelled = true;
     };
@@ -694,7 +701,8 @@ function GameScreen({ setup, onNew, onRestart }: { setup: GameSetup; onNew: () =
               </span>
             )}
           </div>
-          <div className="ps">{isBot ? `Cấp ${bot.level} · ${bot.title} · ~${bot.elo}` : c === 0 ? 'Cầm quân Đỏ' : 'Cầm quân Đen'}</div>
+          <div className="ps">{isBot ? `Cấp ${bot.level} · ${bot.title} · ${botFallback ? 'Dự phòng' : `${bot.level === 6 ? 'Mục tiêu ' : ''}~${bot.elo}`}` : c === 0 ? 'Cầm quân Đỏ' : 'Cầm quân Đen'}</div>
+          {isBot && bot.level === 6 && <div className="ps" role="status">{botFallback ? 'Bộ máy dự phòng · sức mạnh giảm' : thinking ? 'Pikafish đang tải hoặc tính nước…' : 'Pikafish NNUE'}</div>}
         </div>
         <div className="captured">
           {lost.map((code, i) => (

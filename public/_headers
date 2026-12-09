@@ -1,0 +1,6 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+
+/pikafish/pikafish-7d13d735.nnue.part*
+  Cache-Control: public, max-age=31536000, immutable

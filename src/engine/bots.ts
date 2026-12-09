@@ -7,7 +7,7 @@ export interface BotProfile {
   level: number;
   name: string;
   title: string;
-  elo: number;
+  elo: number | null;
   avatar: string;
   color: string;
   description: string;
@@ -103,15 +103,15 @@ export const BOTS: BotProfile[] = [
     level: 6,
     name: 'Rồng Thần',
     title: 'Đại kiện tướng',
-    elo: 2200,
+    elo: null,
     avatar: '🐉',
     color: '#9c36b5',
-    description: 'Toàn lực của bộ máy: sách khai cuộc, tìm kiếm sâu nhất, không khoan nhượng.',
-    style: 'Dùng toàn bộ sức mạnh tìm kiếm trong ~4 giây mỗi nước.',
+    description: 'Stockfish 18 toàn lực, không giới hạn Elo. Tính sâu, sắc bén từ khai cuộc đến tàn cuộc.',
+    style: 'Stockfish tính ~4 giây/nước, không chủ động giảm sức mạnh. Elo chưa được đo bằng thi đấu.',
     search: { maxDepth: 64, timeMs: 4000, evalMode: 'full', quiescence: true, multiPV: 1 },
     noise: 0,
     randomChance: 0,
-    bookChance: 1,
+    bookChance: 0,
     thinkMinMs: 400,
   },
 ];

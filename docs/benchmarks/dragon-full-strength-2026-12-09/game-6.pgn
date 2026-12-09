@@ -1,0 +1,13 @@
+[Event "Dragon full strength vs original JS level 6"]
+[Site "Local Node WASM"]
+[Date "2026.12.09"]
+[Round "6"]
+[White "Original JS level 6"]
+[Black "Stockfish 18 lite full"]
+[Result "0-1"]
+[Opening "Sicilian Defence"]
+[SearchTimeMs "4000"]
+[Termination "checkmate"]
+[BookSeed "20261211"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 Ng4 7. Bg5 h6 8. Bh4 g5 9. Bg3 Bg7 10. Be2 h5 11. h4 gxh4 12. Bxh4 Nc6 13. Nxc6 bxc6 14. Qd2 Qa5 15. f3 Qb4 16. Nd1 Qxd2+ 17. Kxd2 Bh6+ 18. Ke1 Ne5 19. Bf2 h4 20. Ne3 Ng6 21. Rb1 Bg5 22. Nf5 a5 23. Bd4 f6 24. Rd1 a4 25. Kf2 Bxf5 26. exf5 Nf4 27. Bc4 d5 28. Bf1 Nh5 29. Rh3 Bf4 30. Kg1 Ng3 31. Bd3 Bd6 32. Be3 Kd7 33. Kf2 Nh5 34. Rdh1 Bg3+ 35. Ke2 c5 36. b3 Rag8 37. Kf1 Kd6 38. Kg1 Ra8 39. Kf1 Ke5 40. Ke2 Nf4+ 41. Bxf4+ Kxf4 42. Rb1 Rhb8 43. Rhh1 Kg5 44. Ke3 Rb6 45. Rhf1 e5 46. Rh1 Rb4 47. Ra1 Bf4+ 48. Ke2 c4 49. bxc4 e4 50. cxd5 exd3+ 51. Kxd3 Rc8 52. c3 Rbc4 53. Ke2 Rxc3 54. Rhd1 Rc2+ 55. Kf1 h3 56. gxh3 Rh8 57. Rac1 Bxc1 58. Rxc1 Rxc1+ 59. Ke2 Re8+ 60. Kd2 Ree1 61. d6 Kf4 62. d7 Kxf3 63. d8=Q Red1# 0-1

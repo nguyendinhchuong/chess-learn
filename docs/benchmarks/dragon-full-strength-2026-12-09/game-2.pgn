@@ -1,0 +1,13 @@
+[Event "Dragon full strength vs original JS level 6"]
+[Site "Local Node WASM"]
+[Date "2026.12.09"]
+[Round "2"]
+[White "Original JS level 6"]
+[Black "Stockfish 18 lite full"]
+[Result "0-1"]
+[Opening "Open game"]
+[SearchTimeMs "4000"]
+[Termination "checkmate"]
+[BookSeed "20261209"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. c3 Na5 9. Nxe5 Nxb3 10. Qxb3 Bb7 11. d3 d5 12. Nd2 Bd6 13. Nef3 dxe4 14. Nxe4 Nxe4 15. dxe4 Re8 16. Qc2 Qf6 17. a4 b4 18. cxb4 Qg6 19. Nd2 Bxb4 20. Qxc7 Re7 21. Qc2 Rd8 22. Rd1 Red7 23. f3 Qb6+ 24. Kh1 a5 25. b3 Ba6 26. Ra2 Qf2 27. Rg1 Rxd2 28. Bxd2 Rxd2 29. Qc6 Rxa2 30. Qxa6 g6 31. Qb7 Bf8 32. Qb5 Re2 33. Qxa5 Bc5 34. Qd8+ Kg7 35. Qd1 Qxg1+ 36. Qxg1 Bxg1 37. Kxg1 Rb2 38. e5 Rxb3 39. h4 Ra3 40. Kf2 Rxa4 41. Kg3 h5 42. Kh3 Kf8 43. Kg3 Ke7 44. Kf2 Ke6 45. Ke3 Kxe5 46. g3 Ra3+ 47. Kf2 Kd4 48. g4 Ra2+ 49. Kg3 Ke3 50. g5 Rc2 51. f4 Ra2 52. f5 gxf5 53. Kh3 Kf2 54. Kh2 Ra1 55. g6 fxg6 56. Kh3 Rh1# 0-1

@@ -13,6 +13,8 @@
     "preview": "vite preview",
     "test": "vitest run tests",
     "bench:bots": "vitest run scripts/selfplay.test.ts --dir scripts",
+    "bench:dragon": "vite-node scripts/dragon-match.ts",
+    "bench:dragon:report": "vite-node scripts/dragon-match-report.ts",
     "bench:hint": "vitest run scripts/hint-strength.test.ts --dir scripts",
     "validate": "vitest run tests/data-",
     "test:e2e": "playwright test"

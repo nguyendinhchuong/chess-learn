@@ -40,6 +40,9 @@ export interface BotMoveResult {
   score: number;
   depth: number;
   random?: boolean;
+  engine?: 'stockfish' | 'pikafish' | 'js';
+  /** Cấp 6 đang dùng bộ máy dự phòng, không còn mức sức mạnh mục tiêu. */
+  fallback?: boolean;
 }
 
 export type WorkerRequest =

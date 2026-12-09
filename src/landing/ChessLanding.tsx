@@ -189,7 +189,7 @@ const CONFIG: LandingConfig = {
         rail: 'Đấu máy',
         kicker: 'Đấu với máy',
         title: 'Sáu đối thủ, từ Gà\u00a0Con đến Rồng\u00a0Thần',
-        text: `Máy có ${BOTS.length} cấp với Elo ước tính từ ${BOTS[0].elo} đến ${BOTS[BOTS.length - 1].elo}. Trong lúc bạn chơi, huấn luyện viên chấm từng nước, cảnh báo đe dọa, gợi ý theo hai bước và tổng kết độ chính xác cuối ván.`,
+        text: `Máy có ${BOTS.length} cấp, từ người mới đến Rồng Thần dùng Stockfish toàn lực. Trong lúc bạn chơi, huấn luyện viên chấm từng nước, cảnh báo đe dọa, gợi ý theo hai bước và tổng kết độ chính xác cuối ván.`,
         link: { label: 'Chọn đối thủ', to: '/luyen-tap' },
         height: 150,
         Visual: LadderVisual,

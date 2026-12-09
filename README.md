@@ -187,7 +187,15 @@ Nếu trang web và máy chủ phòng cùng một tên miền (ví dụ đặt W
 | `src/engine/book.ts` | Sách khai cuộc dựng từ dữ liệu khai cuộc |
 | `src/data/` | Nội dung bài học, khai cuộc, ván cờ (được kiểm tra tự động bởi `tests/data-*.test.ts`) |
 
-Các cấp độ máy có Elo ước tính; cấp cao nhất là sức mạnh tối đa của bộ máy viết bằng JavaScript trong ~4 giây/nước, chưa phải trình độ đại kiện tướng thật. Gợi ý và phân tích thì dùng Stockfish 18 (độ sâu khoảng 18–20 trong 1,5 giây), mạnh hơn nhiều so với đại kiện tướng.
+Các cấp 1–5 có Elo ước tính và dùng bộ máy JavaScript. **Rồng Thần cờ vua (cấp 6) chạy Stockfish 18 lite WASM toàn lực**: `UCI_LimitStrength=false`, `Skill Level=20`, không đặt `UCI_Elo`. Nhãn “Toàn lực” nghĩa là bỏ cơ chế chủ động giảm sức mạnh; vẫn dùng bản lite một luồng, Hash 32 MB và khoảng 4 giây/nước. **Rồng Thần cờ tướng** dùng Pikafish NNUE toàn lực, giữ mục tiêu ~2700 chưa được hiệu chuẩn. Cả hai dùng Worker riêng và tự chọn cả khai cuộc. Chưa có Elo đo được trên một thang đấu chuẩn; kết quả vài ván đối chứng không xác định Elo FIDE. Gợi ý/phân tích cờ vua tiếp tục dùng Stockfish độc lập với bot.
+
+Đấu đối chứng cờ vua với bot JavaScript cấp 6 cũ: `npm run bench:dragon` (6 ván, 3 khai cuộc đổi màu, 4 giây/nước). Đặt `OUT_DIR` để lưu bộ kết quả mới, rồi chạy `npm run bench:dragon:report` với cùng thư mục để phát lại và kiểm tra biên bản. Xem [kết quả và điều kiện đo](docs/benchmarks/dragon-full-strength-2026-12-09/README.md).
+
+Pikafish tải thêm khoảng 51 MB NNUE khi chơi Rồng Thần lần đầu. Dữ liệu được ghim phiên bản, kiểm tra SHA-256 và chia thành các phần tối đa 16 MiB. Xem nguồn, cách kiểm tra/tái tạo và giấy phép trong [public/pikafish/README.md](public/pikafish/README.md). **Mạng NNUE có điều kiện riêng: sử dụng thương mại cần sự cho phép của nhóm Pikafish.**
+
+Pikafish cần HTTPS, WASM SIMD và cross-origin isolation. Vite dev/preview đã có header; `public/_headers` hỗ trợ Cloudflare Pages/Netlify. Với host khác, cấu hình `Cross-Origin-Opener-Policy: same-origin` và `Cross-Origin-Embedder-Policy: require-corp` cho trang/Worker. Nếu thiếu hỗ trợ hoặc tải engine lỗi, ván tiếp tục bằng bộ máy JavaScript, hiển thị “Dự phòng · sức mạnh giảm” và bỏ nhãn 2700 trong ván. Lần tải đầu có thể lâu hơn ngân sách tính 4 giây. Thiết bị ít RAM có thể không chạy được Pikafish.
+
+Kiểm tra tài nguyên: `node scripts/verify-pikafish.mjs`. Kiểm thử engine thật, nước chiếu hết, lịch sử nước đi, hủy lượt và dự phòng: `npx playwright test e2e/dragon-engines.spec.ts --workers=1`. Đây là kiểm thử chức năng, không phải giải đấu hiệu chuẩn Elo.
 
 ## Giấy phép
 

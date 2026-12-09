@@ -159,7 +159,7 @@ export function GameStage({
 export interface BotRung {
   name: string;
   title: string;
-  elo: number;
+  elo: number | null;
 }
 export interface Review {
   label: string;
@@ -187,10 +187,10 @@ export function LadderStage({ bots, reviews, hopper, kind, coach, progress }: St
               </span>
               <span className="ld-rung-elo">
                 {level < step ? <CheckCircle size={16} weight="fill" aria-label="Đã thắng" /> : null}
-                {b.elo}
+                {b.elo ?? 'Toàn lực'}
               </span>
               <span className="ld-rung-bar" aria-hidden="true">
-                <span style={{ transform: `scaleX(${b.elo / 2400})` }} />
+                <span style={{ transform: `scaleX(${b.elo === null ? 1 : b.elo / 2400})` }} />
               </span>
             </li>
           );
