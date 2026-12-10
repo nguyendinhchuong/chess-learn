@@ -188,7 +188,7 @@ export function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="logo" href={href(LANDING[game])}>
-            <span className="logo-mark">{game === 'xq' ? <span className="xq-logo">帥</span> : <img src={PIECE_SVG.wn} alt="" />}</span>
+            <span className={'logo-mark' + (game === 'chess' ? ' moc-may-logo' : '')}>{game === 'xq' ? <span className="xq-logo">帥</span> : <img src={`${import.meta.env.BASE_URL}logo.svg`} width="36" height="36" alt="" />}</span>
             <span>
               Kỳ Đạo
               <small>{game === 'xq' ? 'Học cờ tướng như đại kiện tướng' : 'Học cờ vua như kiện tướng'}</small>

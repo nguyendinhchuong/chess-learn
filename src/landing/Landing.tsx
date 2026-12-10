@@ -88,8 +88,8 @@ function scrollToId(id: string) {
 function Brand({ k, kind }: { k: string; kind: Kind }) {
   return (
     <a className="ld-brand" href={href('/')} aria-label="Kỳ Đạo, về trang chọn môn cờ">
-      <span className={'ld-brand-mark ' + kind} aria-hidden="true">
-        <PieceFace k={k} kind={kind} />
+      <span className={'ld-brand-mark ' + kind + (kind === 'chess' ? ' moc-may-logo' : '')} aria-hidden="true">
+        {kind === 'chess' ? <img src={`${import.meta.env.BASE_URL}logo.svg`} width="32" height="32" alt="" /> : <PieceFace k={k} kind={kind} />}
       </span>
       <span>Kỳ Đạo</span>
     </a>

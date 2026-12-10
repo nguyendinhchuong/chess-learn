@@ -212,6 +212,14 @@ p {
   width: 26px;
   height: 26px;
 }
+.logo-mark.moc-may-logo {
+  background: transparent;
+}
+.logo-mark.moc-may-logo img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
 .logo small {
   display: block;
   font-size: 12px;

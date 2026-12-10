@@ -494,6 +494,14 @@ html.ld-lock {
   width: 24px;
   height: 24px;
 }
+.ld-brand-mark.moc-may-logo {
+  background: transparent;
+}
+.ld-brand-mark.moc-may-logo img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
 .ld-brand-mark .ld-disc {
   width: 28px;
   height: 28px;

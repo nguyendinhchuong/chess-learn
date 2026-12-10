@@ -172,8 +172,8 @@ export default function Welcome() {
       <Field />
       <header className="ld-welcome-top ld-enter" style={{ animationDelay: '40ms' }}>
         <span className="ld-brand">
-          <span className="ld-brand-mark chess" aria-hidden="true">
-            <PieceFace k="wn" kind="chess" />
+          <span className="ld-brand-mark chess moc-may-logo" aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}logo.svg`} width="32" height="32" alt="" />
           </span>
           <span>Kỳ Đạo</span>
         </span>

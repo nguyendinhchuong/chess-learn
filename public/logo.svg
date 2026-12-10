@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <title>Kỳ Đạo — Quân mã Mộc Mây</title>
+  <defs>
+    <radialGradient id="clay" cx="30%" cy="20%" r="85%">
+      <stop stop-color="#fff8e9"/>
+      <stop offset=".6" stop-color="#ebd5af"/>
+      <stop offset="1" stop-color="#c69e70"/>
+    </radialGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#c49a6c"/>
+      <stop offset="1" stop-color="#946b49"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="94" height="94" rx="30" fill="#efe4cf"/>
+  <rect x="3" y="3" width="94" height="94" rx="30" fill="none" stroke="#bda584" stroke-opacity=".45" stroke-width="2"/>
+  <g stroke="#604b39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 25C50 16 63 17 67 28C77 26 84 35 79 44C89 50 84 61 77 64C81 73 73 79 65 76L45 53Z" fill="#b58d65"/>
+    <path d="M37 28C34 19 38 14 44 18C54 24 62 33 67 43C72 54 73 64 74 74C75 80 66 82 50 81C34 81 25 79 27 73C30 65 39 59 44 51C37 56 30 59 24 56C17 53 15 46 19 40C23 34 30 29 37 25Z" fill="url(#clay)"/>
+    <path d="M44 51C47 49 49 46 50 43" fill="none"/>
+    <circle cx="36" cy="37" r="2.7" fill="#604b39" stroke="none"/>
+    <path d="M25 42L30 37M43 25C47 28 51 32 53 36" fill="none" stroke="#fffaf0" stroke-width="2.7"/>
+    <path d="M28 77C38 74 64 74 74 77C80 79 80 85 74 87C63 90 37 90 26 87C20 85 22 79 28 77Z" fill="url(#wood)"/>
+    <path d="M31 81C42 79 60 79 70 81" fill="none" stroke="#e3c79d" stroke-width="2"/>
+  </g>
+</svg>
